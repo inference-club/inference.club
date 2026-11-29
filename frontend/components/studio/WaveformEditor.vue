@@ -430,7 +430,7 @@ defineExpose({ seek, togglePlay, addRegionAt })
         <component :is="playing ? Pause : Play" class="size-3.5" />
       </button>
       <span class="tabular-nums text-muted-foreground">{{ fmt(currentTime) }} / {{ fmt(dur) }}</span>
-      <span class="hidden text-[10px] text-muted-foreground sm:inline" title="Keyboard: k or space to play/pause, Esc to undo the last cut">
+      <span v-if="!readonly" class="hidden text-[10px] text-muted-foreground sm:inline" title="Keyboard: k or space to play/pause, Esc to undo the last cut">
         <kbd class="rounded border px-1">k</kbd> play · <kbd class="rounded border px-1">esc</kbd> undo cut
       </span>
 

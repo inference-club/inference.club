@@ -161,6 +161,7 @@ const play = () => {
 
     <!-- Fixes -->
     <div v-if="open" class="space-y-3 border-t p-3 font-normal">
+      <NarrateTakeCheck v-if="take && take.transcript" :take="take" :script="take.text || segment.text" />
       <p v-if="take?.grade?.reason && segment.status === 'flagged'" class="text-xs text-amber-600 dark:text-amber-400">
         {{ take.grade.reason }}
       </p>

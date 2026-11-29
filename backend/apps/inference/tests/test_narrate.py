@@ -2,6 +2,8 @@
 notes that are allowed through, fair grading of numbers and acronyms, and the
 API's front door."""
 
+import json
+
 import pytest
 from django.contrib.auth import get_user_model
 from rest_framework.test import APIClient
@@ -50,6 +52,24 @@ def test_lexicon_keeps_only_safe_entries():
     assert narrate.clean_lexicon("not json", text) == {}
 
 
+def test_lexicon_drops_the_planners_measured_mistakes():
+    # A real planner answer for an article about 3D models (narration lab, 2026-11-29).
+    text = ("NVIDIA RTX cards and ComfyUI made charcoal, matte and stop-motion looks; "
+            "Onix and AI were in it too.")
+    raw = json.dumps({"NVIDIA": "N V I D I A", "RTX": "R T X", "ComfyUI": "Comfy you I",
+                      "charcoal": "Char coal", "matte": "Mat", "stop-motion": "Stop motion",
+                      "Onix": "Oh nine x", "AI": "A I"})
+    assert narrate.clean_lexicon(raw, text) == {
+        "RTX": "R T X", "ComfyUI": "Comfy you I", "Onix": "Oh nine x", "AI": "A I"}
+    assert narrate.lexicon_rejection("NVIDIA", "N V I D I A") == "said as a word"
+    assert narrate.lexicon_rejection("matte", "Mat") == "ordinary word"
+    assert narrate.lexicon_rejection("Stop-Motion", "Stop motion") == "same word, re-spaced"
+    assert narrate.lexicon_rejection("InvokeAI", "Invoke A I") is None  # spells out the A I
+    # From a real article's list: the model's name is a word, the site's is letters.
+    assert narrate.lexicon_rejection("dia", "D I A") == "ordinary word"
+    assert narrate.lexicon_rejection("hnfm", "H N F M") is None
+
+
 def test_numbers_dates_and_acronyms_are_not_speaking_mistakes():
     said = "A I focused P Ms now make $245,000, up 20% since 2023, on the 24th."
     heard = "AI focused PMs now make two hundred and forty five thousand dollars, up twenty percent since twenty twenty three on the twenty fourth"
@@ -89,3 +109,46 @@ def test_summary_reports_stage_and_fraction():
     assert s["stage"] == "voicing" and s["active"] is True
     assert s["counts"] == {"total": 4, "ready": 1, "flagged": 1, "error": 0, "working": 0, "waiting": 2}
     assert 0.5 < s["fraction"] < 0.6
+
+
+@pytest.mark.django_db
+def test_a_redelivered_run_does_not_plan_again(monkeypatch):
+    """The broker redelivered an hour-long narration and a second run planned
+    every piece again (83 became 166). A planned episode is never re-planned,
+    and a run in progress holds a lease that a second delivery respects."""
+    from django.core.cache import cache
+
+    from apps.inference.models import Episode, Segment
+
+    user = User.objects.create_user(email="lease@example.com", password="pw")
+    ep = Episode.objects.create(user=user, title="T", production={"stage": "voicing", "events": [],
+                                                                  "request": {"text": "One. Two."}})
+    Segment.objects.create(episode=ep, position=0, text="One.")
+    monkeypatch.setattr(narrate.article_mod, "article_from_text",
+                        lambda *a, **k: pytest.fail("the article must not be read again"))
+    narrate._run(ep)
+    assert ep.segments.count() == 1
+
+    calls = []
+    monkeypatch.setattr(narrate, "_run", lambda e: calls.append(e.id))
+    cache.add(narrate._lease_key(ep), 1, timeout=60)
+    narrate.run(ep)
+    assert calls == []  # someone else holds the lease
+    cache.delete(narrate._lease_key(ep))
+    narrate.run(ep)
+    assert calls == [ep.id] and cache.get(narrate._lease_key(ep)) is None
+
+
+@pytest.mark.django_db
+def test_stop_pressed_during_a_piece_is_not_undone_by_the_next_log_line():
+    from apps.inference.models import Episode
+
+    user = User.objects.create_user(email="stop@example.com", password="pw")
+    ep = Episode.objects.create(user=user, title="T", production={"stage": "voicing", "events": []})
+    running = Episode.objects.get(id=ep.id)       # the run's own copy, loaded before the Stop
+    narrate._save(Episode.objects.get(id=ep.id), cancel=True)  # the Stop button
+    narrate._log(running, "Piece 1 of 9 voiced")  # the run carries on with its stale copy
+    ep.refresh_from_db()
+    assert ep.production["cancel"] is True
+    assert [e["message"] for e in ep.production["events"]] == ["Piece 1 of 9 voiced"]
+    assert narrate._cancelled(running)

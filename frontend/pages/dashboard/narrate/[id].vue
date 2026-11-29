@@ -262,6 +262,9 @@ useHead(() => ({ title: item.value?.title }))
         </span>
       </p>
 
+      <!-- How it was made -->
+      <NarrateMadeOf v-if="n && !live && ['done', 'stopped'].includes(n.stage)" :item="item" />
+
       <!-- Every piece -->
       <section v-if="segments.length">
         <h2 class="mb-2 text-sm font-semibold">{{ t('narrate.pieces', { n: segments.length }, segments.length) }}</h2>

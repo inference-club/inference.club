@@ -576,6 +576,35 @@ def _normalize_for_similarity(text: str) -> str:
     return " ".join(w for w, _ in out)
 
 
+MISSING_RUN_MAX = 2      # this many script words in a row may go unheard; more is a dropped phrase
+COVERAGE_MIN = 0.9       # at least this share of the script's words must be heard
+COVERAGE_CAP = 6.0       # a take that fails either test scores at most this
+
+
+def word_coverage(original: str, transcript: str) -> dict:
+    """How much of the script the ear actually heard, word by word, without
+    asking a model: ``{coverage, missing_run, missing}``. A judge model will
+    call a dropped clause "a minor omission" and pass it (measured: four
+    missing words out of twenty-two scored 9 of 10); this does not."""
+    a = _normalize_for_similarity(strip_speaker_tags(original)).split()
+    b = _normalize_for_similarity(transcript).split()
+    if not a:
+        return {"coverage": 1.0, "missing_run": 0, "missing": []}
+    sm = SequenceMatcher(None, a, b, autojunk=False)
+    # Only words with nothing heard in their place count as missing: a name
+    # heard as another word ("Qwen" as "Quinn") is a spelling problem of the
+    # ear, and a retake would not change it.
+    unheard, missing, run = 0, [], 0
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        gone = (i2 - i1) if tag == "delete" else max(0, (i2 - i1) - (j2 - j1)) if tag == "replace" else 0
+        if gone:
+            unheard += gone
+            run = max(run, gone)
+            missing.append(" ".join(a[i1:i2]))
+    heard = len(a) - unheard
+    return {"coverage": round(heard / len(a), 3), "missing_run": run, "missing": missing[:6]}
+
+
 def fallback_grade(original: str, transcript: str) -> dict:
     """No-LLM grade: normalized string similarity → 0–10."""
     ratio = SequenceMatcher(
@@ -866,6 +895,13 @@ def process_segment(segment):
     # the take with the fresh grade, pace and duration.
     prior = variant.grade or {}
     grade = {**{k: prior[k] for k in ("attempt", "seed") if k in prior}, **grade}
+    # The ear's own count of what was heard, next to the judge's opinion.
+    cov = word_coverage(variant.text or segment.text, text)
+    grade.update(coverage=cov["coverage"], missing_run=cov["missing_run"], missing=cov["missing"])
+    if cov["coverage"] < COVERAGE_MIN or cov["missing_run"] > MISSING_RUN_MAX:
+        grade["should_regenerate"] = True
+        grade["reason"] = (f"Words not heard: {'; '.join(cov['missing'][:3])}. "
+                           + (grade.get("reason") or "")).strip()[:200]
     variant.grade = grade
     variant.duration_seconds = out_dur
     variant.words = words_out
@@ -1293,9 +1329,14 @@ def take_score(variant, cfg) -> dict:
     else:
         penalty = 5.0
     total = max(0.0, round(score - penalty, 2))
+    # A dropped phrase fails the take whatever the judge said.
+    cov = grade.get("coverage")
+    dropped = cov is not None and (cov < COVERAGE_MIN or grade.get("missing_run", 0) > MISSING_RUN_MAX)
+    if dropped:
+        total = min(total, COVERAGE_CAP)
     return {"take_score": total, "grade_score": score, "wps": round(wps, 2),
-            "pace_penalty": round(penalty, 2),
-            "accepted": total >= cfg["accept_score"] and not grade.get("should_regenerate")}
+            "pace_penalty": round(penalty, 2), "dropped_words": dropped,
+            "accepted": total >= cfg["accept_score"] and not grade.get("should_regenerate") and not dropped}
 
 
 def _seed_of(variant):

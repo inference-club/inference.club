@@ -61,6 +61,21 @@ while anything is running.
   acronyms, and ordinals compare equal, and the judge is told the same.
   Proper names still score a little low.
 - Narrations accept a take at 8 of 10; the Studio default is 8.5.
+- A word check runs beside the judge (`narration.word_coverage`): if under 90%
+  of the script's words were heard, or more than two in a row are missing, the
+  take scores at most 6.0 and is retaken. The judge alone passed a take that
+  never said its first four words ("minor omission", 9.0). A word heard as a
+  different word does not count as missing.
+- The planner's pronunciation list drops ordinary lowercase words, respellings
+  that only move spaces, and spelled-out acronyms that are said as words
+  (`narrate.lexicon_rejection`, list from hn.fm). "Onix" as "Oh nine x" still
+  passes: the word check compares against the respelled text, so it cannot
+  see a wrong respelling.
+- Each piece on the narrate page opens to its take check: the cleaned take as a
+  waveform with every cut, what was heard against the script word by word,
+  coverage, pace and score. A finished narration shows how it was made.
+- Measurements behind these numbers (engines, seeds, pronunciation, digits vs
+  words) are in the narration lab: briancaffey.github.io, `video/dia-narration/lab`.
 - With no voice sample, the first accepted take is saved as the voice and
   cloned for the rest, so the narrator does not change mid-piece.
 - Direct fetches refuse private addresses (`article._check_public`).

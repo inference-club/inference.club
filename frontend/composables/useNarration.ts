@@ -131,3 +131,81 @@ export function clock(seconds?: number | null): string {
   const r = String(s % 60).padStart(2, '0')
   return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`
 }
+
+export type CutKind = 'lead' | 'pause' | 'tail' | 'stray'
+export interface Cut { start: number; end: number; kind: CutKind }
+
+/** What a take's trim removed, from its keep-ranges on the untrimmed
+ * timeline: the lead-in, pauses between keep-ranges, and the tail. When the
+ * pipeline also cut stray sound after the last word (`strayCut` seconds), the
+ * last that many seconds of the tail are labelled as such. */
+export function cutsOf(keep: [number, number][] | null | undefined, duration: number, strayCut = 0): Cut[] {
+  const ranges = (keep ?? []).filter((r) => r[1] > r[0]).sort((a, b) => a[0] - b[0])
+  if (!ranges.length || duration <= 0) return []
+  const out: Cut[] = []
+  if (ranges[0][0] > 0.01) out.push({ start: 0, end: ranges[0][0], kind: 'lead' })
+  for (let i = 1; i < ranges.length; i++) {
+    const a = ranges[i - 1][1]
+    const b = ranges[i][0]
+    if (b - a > 0.01) out.push({ start: a, end: b, kind: i === ranges.length - 1 && strayCut > 0 && b - a >= strayCut - 0.05 ? 'stray' : 'pause' })
+  }
+  const last = ranges[ranges.length - 1][1]
+  if (duration - last > 0.01) {
+    if (strayCut > 0.01 && !out.some((c) => c.kind === 'stray')) {
+      const split = Math.max(last, duration - strayCut)
+      if (split - last > 0.01) out.push({ start: last, end: split, kind: 'tail' })
+      out.push({ start: split, end: duration, kind: 'stray' })
+    } else {
+      out.push({ start: last, end: duration, kind: 'tail' })
+    }
+  }
+  return out
+}
+
+const _norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '')
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ')
+const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+/** 0-9999 as spoken words, the way recognition writes numbers out. */
+function numberWords(n: number): string[] {
+  if (n < 20) return [ONES[n]]
+  if (n < 100) return [TENS[Math.floor(n / 10)], ...(n % 10 ? [ONES[n % 10]] : [])]
+  if (n < 1000) return [ONES[Math.floor(n / 100)], 'hundred', ...(n % 100 ? numberWords(n % 100) : [])]
+  if (n >= 1100 && n < 10000 && n % 100 !== 0 && Math.floor(n / 100) % 10 !== 0)
+    return [...numberWords(Math.floor(n / 100)), ...numberWords(n % 100)] // 2027 -> twenty twenty seven
+  return [...numberWords(Math.floor(n / 1000)), 'thousand', ...(n % 1000 ? numberWords(n % 1000) : [])]
+}
+/** Script words as the ear would write them: digits spelled out, a hyphen
+ * splitting two words. Each spoken token keeps the written word for display. */
+function spokenTokens(word: string): Array<{ show: string; norm: string }> {
+  const bare = word.replace(/[^\p{L}\p{N}-]+/gu, '')
+  if (/^\d{1,4}$/.test(bare)) return numberWords(Number(bare)).map((w, i) => ({ show: i ? '' : word, norm: w }))
+  if (bare.includes('-')) return bare.split('-').filter(Boolean).map((w, i) => ({ show: i ? '' : word, norm: _norm(w) }))
+  return [{ show: word, norm: _norm(word) }]
+}
+
+/** Word-by-word comparison of what was meant with what was heard (longest
+ * common subsequence over normalised words). Heard words are returned in
+ * order; words the script had but the ear missed are slotted in as 'missed'. */
+export function wordDiff(script: string, heard: string): Array<{ word: string; kind: 'same' | 'extra' | 'missed' }> {
+  const toks = script.replace(/\[S\d\]/g, ' ').split(/\s+/).filter(Boolean).flatMap(spokenTokens)
+  const a = toks.map((x) => x.show)
+  const b = heard.split(/\s+/).filter(Boolean).flatMap((w) => w.split('-').filter(Boolean))
+  const na = toks.map((x) => x.norm)
+  const nb = b.map(_norm)
+  const m = a.length
+  const n = b.length
+  if (!n) return []
+  const L: number[][] = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0))
+  for (let i = m - 1; i >= 0; i--)
+    for (let j = n - 1; j >= 0; j--)
+      L[i][j] = na[i] && na[i] === nb[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1])
+  const out: Array<{ word: string; kind: 'same' | 'extra' | 'missed' }> = []
+  let i = 0
+  let j = 0
+  while (i < m || j < n) {
+    if (i < m && j < n && na[i] && na[i] === nb[j]) { out.push({ word: b[j], kind: 'same' }); i++; j++ }
+    else if (j < n && (i >= m || L[i][j + 1] >= L[i + 1][j])) { out.push({ word: b[j], kind: _norm(b[j]) ? 'extra' : 'same' }); j++ }
+    else { if (na[i] && a[i]) out.push({ word: a[i], kind: 'missed' }); i++ }
+  }
+  return out
+}

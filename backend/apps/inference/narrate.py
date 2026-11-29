@@ -53,16 +53,28 @@ ACTIVE = ("reading", "planning", "voicing", "mixing")
 # --- Progress ---------------------------------------------------------------
 
 
-def _save(ep, **patch):
-    ep.production = {**(ep.production or {}), **patch}
-    ep.save(update_fields=["production", "modified_on"])
+def _save(ep, _event=None, **patch):
+    """Merge ``patch`` into the episode's run state as it is in the database
+    now, not as this process last saw it. Writing the in-memory copy undid a
+    Stop pressed while a piece was being voiced (minutes): the next log line
+    saved the state from before the Stop."""
+    from django.db import transaction
+
+    from .models import Episode
+
+    with transaction.atomic():
+        fresh = (Episode.objects.select_for_update().filter(id=ep.id)
+                 .values_list("production", flat=True).first()) or {}
+        merged = {**fresh, **patch}
+        if _event is not None:
+            merged["events"] = (list(fresh.get("events") or []) + [_event])[-MAX_EVENTS:]
+        Episode.objects.filter(id=ep.id).update(production=merged, modified_on=timezone.now())
+    ep.production = merged
 
 
 def _log(ep, message, **patch):
     """Add one line to the run's log and optionally change other fields."""
-    events = list((ep.production or {}).get("events") or [])
-    events.append({"at": timezone.now().isoformat(), "message": message})
-    _save(ep, events=events[-MAX_EVENTS:], **patch)
+    _save(ep, _event={"at": timezone.now().isoformat(), "message": message}, **patch)
 
 
 def _cancelled(ep) -> bool:
@@ -227,9 +239,42 @@ def _ask_llm(user, system: str, prompt: str, max_tokens: int = 400) -> tuple[str
         return "", ""
 
 
+# Acronyms that are said as a word, never letter by letter (from hn.fm's
+# radio copy rules). A planner that spells one out ("NVIDIA" -> "N V I D I A")
+# makes the voice sound wrong, so such an entry is dropped.
+SAY_AS_WORD = {
+    "NASA", "NATO", "NVIDIA", "UNIX", "LINUX", "JSON", "YAML", "GNU", "LASER", "RADAR", "SCUBA",
+    "WIFI", "CUDA", "ASCII", "GIF", "JPEG", "PNG", "ASAP", "COVID", "UNESCO", "UNICEF", "FIFA",
+}
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"[\s\-.']", "", s).lower()
+
+
+def lexicon_rejection(written: str, spoken: str) -> str | None:
+    """Why an entry from the planner should not be used, or None to keep it.
+    Each reason is a mistake measured in practice: an ordinary lowercase word
+    ("matte" -> "Mat"), a respelling that only moves spaces ("charcoal" ->
+    "Char coal"), and an acronym said as a word spelled out letter by letter."""
+    letters = re.fullmatch(r"(?:[A-Za-z][ .]+)+[A-Za-z]\.?", spoken) is not None
+    if re.fullmatch(r"[a-z]+(?:[ -][a-z]+)*", written):
+        # A lowercase word is said as a word ("dia" is not "D I A"), unless it
+        # has no vowel to say it with ("hnfm" is "H N F M").
+        if not (letters and not re.search(r"[aeiouy]", written)):
+            return "ordinary word"
+    spells = re.search(r"(?<![A-Za-z])[A-Za-z](?![A-Za-z])", spoken) is not None
+    if _squash(written) == _squash(spoken) and not spells:
+        return "same word, re-spaced"
+    if written.upper().replace("-", "") in SAY_AS_WORD and letters:
+        return "said as a word"
+    return None
+
+
 def clean_lexicon(raw: str, text: str) -> dict:
     """Keep only entries that are safe to apply: the term really appears in
-    the text, it is short, and its spoken form is plain words."""
+    the text, it is short, its spoken form is plain words, and it is not one
+    of the planner's known mistakes (``lexicon_rejection``)."""
     m = re.search(r"\{.*\}", raw or "", re.S)
     if not m:
         return {}
@@ -247,6 +292,7 @@ def clean_lexicon(raw: str, text: str) -> dict:
             and written.lower() != spoken.lower()
             and re.search(rf"(?<!\w){re.escape(written)}(?!\w)", text)
             and re.fullmatch(r"[A-Za-z0-9 .,'-]+", spoken)
+            and lexicon_rejection(written, spoken) is None
         ):
             out[written] = spoken
         if len(out) >= 15:
@@ -494,9 +540,26 @@ def start(user, *, url: str = "", text: str = "", title: str = "", voice_sample=
     return ep
 
 
+RUN_LEASE_SECONDS = 12 * 3600
+
+
+def _lease_key(ep) -> str:
+    return f"narrate:run:{ep.id}"
+
+
 def run(ep):
     """Do the whole narration for ``ep``. Never raises: a failure is recorded
-    on the episode as stage "error" with a message a person can read."""
+    on the episode as stage "error" with a message a person can read.
+
+    One run per episode at a time. The broker hands a long task out again when
+    it has not been acknowledged in time (Redis: after an hour by default), and
+    a second run used to read and plan the article again, doubling every
+    piece; a redelivered task now finds the lease held and leaves."""
+    from django.core.cache import cache
+
+    if not cache.add(_lease_key(ep), 1, timeout=RUN_LEASE_SECONDS):
+        logger.warning("narrate: episode %s is already being narrated; not starting again", ep.id)
+        return
     try:
         _run(ep)
     except article_mod.ArticleError as e:
@@ -505,6 +568,8 @@ def run(ep):
         logger.exception("narrate: episode %s failed", ep.id)
         _log(ep, "Something went wrong while narrating.", stage="error",
              error=f"{type(e).__name__}: {str(e)[:200]}", finished=timezone.now().isoformat())
+    finally:
+        cache.delete(_lease_key(ep))
 
 
 def _run(ep):
@@ -515,6 +580,11 @@ def _run(ep):
     user = ep.user
     req = (ep.production or {}).get("request") or {}
     models = {}
+    if ep.segments.exists():
+        # Planned before (a worker restart or a redelivered task): never plan
+        # again, which would add a second copy of every piece.
+        _log(ep, "Already planned; not reading the article again")
+        return
 
     # read
     if req.get("url"):

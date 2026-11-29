@@ -119,6 +119,31 @@ def test_take_score_penalises_pace():
     assert narration.take_score(Variant(duration_seconds=3, words=[], grade={"score": 9}), cfg)["take_score"] == 4.0
 
 
+def test_word_coverage_catches_a_dropped_phrase_the_judge_passed():
+    # A real take (narration lab, 2026-11-29): Dia made ten seconds of noise in
+    # place of the first clause and the judge scored it 9.0, "minor omission".
+    said = ("[S1] Kubernetes works as written. The command line tool, written as it is spelled, "
+            "comes back as nonsense, and only cube control gets close.")
+    heard = ("The command line tool written as it is spelled comes back as nonsense and "
+             "only cube control gets close.")
+    c = narration.word_coverage(said, heard)
+    assert c["missing_run"] == 4 and c["coverage"] < narration.COVERAGE_MIN
+    assert c["missing"] == ["kubernetes works as written"]
+    cfg = narration.episode_settings(Episode(settings={}))
+    v = Variant(duration_seconds=6.0, words=[{}] * 18,
+                grade={"score": 9.0, "coverage": c["coverage"], "missing_run": c["missing_run"]})
+    s = narration.take_score(v, cfg)
+    assert s["dropped_words"] and not s["accepted"] and s["take_score"] == narration.COVERAGE_CAP
+
+
+def test_word_coverage_forgives_misheard_names_and_numbers():
+    # A name heard as another word is the ear's spelling, not a dropped word.
+    assert narration.word_coverage("The judge used to be Qwen, a reasoning model.",
+                                   "The judge used to be Quinn, a reasoning model.")["missing_run"] == 0
+    c = narration.word_coverage("The top 20% earn $245,000.", "the top twenty percent earn two hundred forty five thousand dollars")
+    assert c["coverage"] == 1.0
+
+
 def test_produce_segment_retakes_until_accepted_and_keeps_best(user, monkeypatch):
     ep = _episode(user, "one two three")
     seg = ep.segments.get()

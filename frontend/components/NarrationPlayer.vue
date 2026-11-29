@@ -3,7 +3,7 @@
 // thing, back/forward 15 seconds, and the speed control (0.5× to 3×, kept at
 // pitch). It knows where each piece starts, reports which one is playing so
 // the page can highlight it, and can jump to a piece when asked.
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Play, Pause, RotateCcw, RotateCw, Download } from 'lucide-vue-next'
 import { clock } from '@/composables/useNarration'
 
@@ -73,6 +73,38 @@ const playSegment = (id: number) => {
   el.value?.play().catch(() => {})
 }
 defineExpose({ playSegment, toggle })
+
+// The waveform of the whole recording, drawn as bars behind the scrubber,
+// with a tick where each piece starts. Decoded once in the browser; if the
+// file cannot be read (no CORS), the plain scrubber is shown instead.
+const BARS = 180
+const peaks = ref<number[]>([])
+const loadPeaks = async () => {
+  if (!import.meta.client || !props.src) return
+  try {
+    const buf = await (await fetch(props.src)).arrayBuffer()
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+    const ctx = new AC()
+    const audio = await ctx.decodeAudioData(buf)
+    ctx.close()
+    const ch = audio.getChannelData(0)
+    const block = Math.max(1, Math.floor(ch.length / BARS))
+    const out: number[] = []
+    for (let i = 0; i < BARS; i++) {
+      let sum = 0
+      for (let j = i * block; j < (i + 1) * block && j < ch.length; j += 16) sum += ch[j] * ch[j]
+      out.push(Math.sqrt(sum / (block / 16)))
+    }
+    const max = Math.max(...out, 1e-6)
+    peaks.value = out.map((v) => Math.max(0.04, v / max))
+    if (!total.value) total.value = audio.duration
+  } catch {
+    peaks.value = []
+  }
+}
+onMounted(loadPeaks)
+watch(() => props.src, loadPeaks)
+const ticks = computed(() => (total.value > 0 ? (props.offsets ?? []).slice(1).map((o) => (o.start / total.value) * 100) : []))
 onBeforeUnmount(() => { cancelAnimationFrame(raf); el.value?.pause() })
 </script>
 
@@ -88,7 +120,35 @@ onBeforeUnmount(() => { cancelAnimationFrame(raf); el.value?.pause() })
       @pause="playing = false"
       @ended="playing = false"
     />
+    <div v-if="peaks.length" class="relative h-14 select-none" data-testid="narration-wave">
+      <svg class="absolute inset-0 size-full" :viewBox="`0 0 ${BARS} 100`" preserveAspectRatio="none" aria-hidden="true">
+        <rect
+          v-for="(p, i) in peaks"
+          :key="i"
+          :x="i + 0.15"
+          :y="50 - p * 48"
+          width="0.7"
+          :height="p * 96"
+          rx="0.3"
+          :class="(i + 0.5) / BARS * 100 <= pct ? 'fill-primary' : 'fill-foreground/20'"
+        />
+      </svg>
+      <span v-for="(x, i) in ticks" :key="i" class="absolute inset-y-1 w-px bg-foreground/25" :style="{ left: `${x}%` }" aria-hidden="true" />
+      <span class="absolute inset-y-0 w-0.5 -translate-x-1/2 rounded bg-primary" :style="{ left: `${pct}%` }" aria-hidden="true" />
+      <input
+        type="range"
+        class="absolute inset-0 size-full cursor-pointer opacity-0"
+        min="0"
+        :max="total || 0"
+        step="0.1"
+        :value="now"
+        :aria-label="t('request.seek')"
+        data-testid="narration-scrub"
+        @input="seek(Number(($event.target as HTMLInputElement).value))"
+      />
+    </div>
     <input
+      v-else
       type="range"
       class="scrub block w-full"
       min="0"

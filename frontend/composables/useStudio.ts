@@ -20,6 +20,12 @@ export interface Grade {
   seed?: number | null
   /** Seconds of stray sound removed after the last word. */
   tail_cut?: number
+  /** Share of the script's words the ear heard (0-1), and the longest run it did not. */
+  coverage?: number
+  missing_run?: number
+  missing?: string[]
+  /** Set when words went unheard, which fails the take whatever the judge said. */
+  dropped_words?: boolean
 }
 
 export interface Variant {
