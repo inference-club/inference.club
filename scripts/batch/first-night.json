@@ -1,0 +1,754 @@
+{
+  "name": "first-night",
+  "description": "A first big exploratory batch: wildly different pictures in themed collections, a few edit chains, four small albums with cover art, and a list of articles to narrate. Nothing here has been run.",
+  "visibility": "PRIVATE",
+  "image_model": "flux-3-image-klein-fp8",
+  "music_model": "acestep-v15-turbo",
+  "collections": [
+    {
+      "name": "Tiny Workers",
+      "description": "Very small robots doing very ordinary jobs.",
+      "images": [
+        {
+          "id": "tw-circuit-gardeners",
+          "title": "Circuit gardeners",
+          "prompt": "Macro photograph of thumb-sized robots tending a moss garden growing across an old green circuit board, one watering a capacitor with a tiny can, shallow depth of field, morning light through a window, dust motes",
+          "size": "1344x768"
+        },
+        {
+          "id": "tw-bakery",
+          "title": "Night bakery",
+          "prompt": "Stop-motion claymation still of four round clay robots kneading dough in a miniature bakery at 4 a.m., flour in the air, warm oven glow, visible fingerprints in the clay",
+          "size": "1024x1024"
+        },
+        {
+          "id": "tw-library",
+          "title": "Shelvers",
+          "prompt": "Tilt-shift photograph of tiny brass robots reshelving books in a full-size library, one riding a rolling ladder, green banker's lamps, long perspective down the aisle",
+          "size": "1344x768"
+        },
+        {
+          "id": "tw-laundromat",
+          "title": "Laundromat",
+          "prompt": "35mm film photo of a small boxy robot waiting on a plastic chair in an empty laundromat at night, holding a single sock, fluorescent light, row of spinning dryers",
+          "size": "1344x768"
+        },
+        {
+          "id": "tw-beekeepers",
+          "title": "Beekeepers",
+          "prompt": "Children's picture book gouache illustration of small robots in beekeeping veils lifting honeycomb frames from pastel hives in a wildflower meadow, bees drawn as soft dots",
+          "size": "1024x1024"
+        },
+        {
+          "id": "tw-deep-sea",
+          "title": "Cable crew",
+          "prompt": "Underwater photograph of little diving robots with headlamps repairing a thick subsea cable on the sea floor, marine snow, a curious anglerfish watching, deep blue darkness",
+          "size": "1344x768"
+        },
+        {
+          "id": "tw-observatory",
+          "title": "Lens polishers",
+          "prompt": "Vintage hand-tinted photograph, 1900s, of tiny mechanical figures polishing the enormous lens of an observatory telescope, scaffolding, soft sepia with pale blue tint",
+          "size": "768x1024"
+        },
+        {
+          "id": "tw-noodles",
+          "title": "Noodle stand",
+          "prompt": "Isometric pixel art, 16-bit palette, of a street noodle stand run by three small robots in the rain, steam, neon reflections on wet tiles, cosy",
+          "size": "1024x1024"
+        }
+      ]
+    },
+    {
+      "name": "Sacred Hardware",
+      "description": "Computers, as cathedrals would have drawn them.",
+      "images": [
+        {
+          "id": "sh-stained-glass",
+          "title": "Cathedral of compute",
+          "prompt": "A tall gothic stained glass window depicting a server rack as a saintly figure, rays of coloured light falling across a stone floor, deep cobalt, ruby and amber glass with thick lead lines, photographed from inside a dim chapel",
+          "size": "768x1024"
+        },
+        {
+          "id": "sh-illuminated",
+          "title": "Book of hours",
+          "prompt": "A page from a medieval illuminated manuscript showing a graphics card surrounded by gold-leaf vines and tiny marginal creatures, ultramarine and vermilion pigments on vellum, no legible writing, decorative marks only",
+          "size": "768x1024"
+        },
+        {
+          "id": "sh-mosaic",
+          "title": "Mosaic of the fan",
+          "prompt": "Byzantine gold mosaic of a cooling fan as a radiant halo above a calm circuit-board landscape, thousands of small tesserae, slightly uneven surface catching light",
+          "size": "1024x1024"
+        },
+        {
+          "id": "sh-thangka",
+          "title": "Wheel of tokens",
+          "prompt": "Tibetan thangka style painting of a great wheel whose spokes are ribbons of light flowing between small houses, mineral pigments, clouds and flames in the border, intricate and symmetrical",
+          "size": "768x1024"
+        },
+        {
+          "id": "sh-woodcut",
+          "title": "Saint of uptime",
+          "prompt": "Sixteenth-century woodcut print of a robed figure holding a glowing tower computer like a lantern, radiating engraved lines, heavy black ink on rough cream paper",
+          "size": "768x1024"
+        },
+        {
+          "id": "sh-altarpiece",
+          "title": "Triptych",
+          "prompt": "Early Netherlandish oil triptych: left panel a quiet bedroom with a humming computer, centre panel a sky full of threads of light joining rooftops, right panel a table laden with paintings and musical instruments, jewel colours, fine cracked varnish",
+          "size": "1344x768"
+        },
+        {
+          "id": "sh-zellige",
+          "title": "Zellige",
+          "prompt": "Moroccan zellige tilework in which the repeating geometric pattern is built from stylised chip pinouts and traces, teal, saffron and white glazed tiles, photographed straight on",
+          "size": "1024x1024"
+        },
+        {
+          "id": "sh-totem",
+          "title": "Carved post",
+          "prompt": "Weathered cedar carving, stacked forms of a fan, a heat sink and an eye-like lens, painted in faded red, black and turquoise, standing in misty forest light",
+          "size": "768x1024"
+        }
+      ]
+    },
+    {
+      "name": "Impossible Museums",
+      "description": "Exhibits from places that do not exist.",
+      "images": [
+        {
+          "id": "im-hall-of-noise",
+          "title": "Hall of noise",
+          "prompt": "A grand natural history museum hall whose centrepiece is a suspended skeleton made of television static, visitors small below, marble floor, skylight",
+          "size": "1344x768"
+        },
+        {
+          "id": "im-diorama-sunday",
+          "title": "Diorama: a Sunday",
+          "prompt": "Museum diorama behind glass showing an ordinary 1990s living room on a Sunday afternoon as if it were an extinct habitat, painted backdrop, brass label plate with no legible text",
+          "size": "1344x768"
+        },
+        {
+          "id": "im-jar-collection",
+          "title": "Collected weather",
+          "prompt": "Shelves of antique specimen jars each containing a different miniature weather system, a tiny thunderstorm, a fog bank, a rainbow, handwritten tags too small to read, warm cabinet lighting",
+          "size": "1024x1024"
+        },
+        {
+          "id": "im-lost-socks",
+          "title": "Lost property, 1850 to now",
+          "prompt": "A solemn museum vitrine displaying a single spotlighted sock on a velvet cushion, velvet ropes, a guard dozing on a chair, deadpan photographic realism",
+          "size": "768x1024"
+        },
+        {
+          "id": "im-whale-of-keys",
+          "title": "Whale of keys",
+          "prompt": "A life-size whale sculpture made entirely of old keys hanging in a brick warehouse gallery, light glinting off brass, two children looking up",
+          "size": "1344x768"
+        },
+        {
+          "id": "im-smell-room",
+          "title": "Gallery of smells",
+          "prompt": "A minimalist white gallery with coloured glass bell jars on plinths, each releasing a visible ribbon of coloured vapour, one visitor leaning in with eyes closed",
+          "size": "1344x768"
+        },
+        {
+          "id": "im-clock-garden",
+          "title": "Clock garden",
+          "prompt": "A botanical glasshouse where the plants are overgrown clocks with pendulum vines and dial flowers, humid light, a gardener with a tiny oil can",
+          "size": "768x1024"
+        },
+        {
+          "id": "im-map-room",
+          "title": "Room of wrong maps",
+          "prompt": "A wood-panelled map room where every framed map shows a coastline that does not exist, a huge globe with invented continents, afternoon light, dust",
+          "size": "1344x768"
+        }
+      ]
+    },
+    {
+      "name": "Field Guide",
+      "description": "Plates from a naturalist who has been somewhere else.",
+      "images": [
+        {
+          "id": "fg-lantern-moth",
+          "title": "Lantern moth",
+          "prompt": "Antique naturalist plate, hand-coloured engraving, of a moth whose wings are paper lanterns, shown from above and in profile, fine stipple shading, aged paper, specimen numbers as tiny marks",
+          "size": "768x1024"
+        },
+        {
+          "id": "fg-cable-kelp",
+          "title": "Cable kelp",
+          "prompt": "Scientific watercolour of a seaweed whose fronds are braided cables with glowing tips, holdfast gripping a rock, cross-section detail in a circle inset",
+          "size": "768x1024"
+        },
+        {
+          "id": "fg-glass-frog",
+          "title": "Radio frog",
+          "prompt": "Field notebook page in pencil and watercolour of a translucent frog with a tiny antenna and visible copper coil inside, loose sketch studies around it, tea stain on the corner",
+          "size": "1024x1024"
+        },
+        {
+          "id": "fg-cloud-jelly",
+          "title": "Cloud jelly",
+          "prompt": "Deep-sea expedition photograph of a jellyfish shaped like a small cumulus cloud, raining faint light beneath it, black water",
+          "size": "1024x1024"
+        },
+        {
+          "id": "fg-mushroom-city",
+          "title": "Mushroom colony",
+          "prompt": "Macro photograph of a cluster of mushrooms whose caps are tiny domed roofs with warm lit windows, on a mossy log, rain droplets",
+          "size": "1344x768"
+        },
+        {
+          "id": "fg-kite-bird",
+          "title": "Kite bird",
+          "prompt": "Japanese kacho-e woodblock print of a long-tailed bird whose body is a folded paper kite perched on a plum branch, soft gradation, cream paper, a red seal mark",
+          "size": "768x1024"
+        },
+        {
+          "id": "fg-fern-fossil",
+          "title": "Fern fossil",
+          "prompt": "Museum photograph of a slab of slate holding the fossil of a fern whose leaves are tiny circuit traces, raking light, scale bar",
+          "size": "1344x768"
+        },
+        {
+          "id": "fg-snail-caravan",
+          "title": "Snail caravan",
+          "prompt": "Children's encyclopedia illustration, 1960s gouache, of a line of snails each carrying a different tiny house as its shell, cutaway view of one interior",
+          "size": "1344x768"
+        }
+      ]
+    },
+    {
+      "name": "Night Shift",
+      "description": "Places that are still open.",
+      "images": [
+        {
+          "id": "ns-diner",
+          "title": "Counter seat",
+          "prompt": "Cinematic photograph of an empty roadside diner at 3 a.m. seen from outside through rain-streaked glass, one cup of coffee steaming on the counter, red neon reflected, 35mm, shallow depth of field",
+          "size": "1344x768"
+        },
+        {
+          "id": "ns-server-room",
+          "title": "Cold aisle",
+          "prompt": "Photograph looking down a server room cold aisle lit only by status lights, a folding chair and a thermos in the middle, long exposure, blue and green points of light",
+          "size": "1344x768"
+        },
+        {
+          "id": "ns-ferry",
+          "title": "Last ferry",
+          "prompt": "Film photograph from the deck of a night ferry, wet railings, a string of harbour lights sliding past, a lone passenger in a yellow raincoat seen from behind",
+          "size": "1344x768"
+        },
+        {
+          "id": "ns-petrol",
+          "title": "Forecourt",
+          "prompt": "Wide photograph of a tiny petrol station glowing in a vast dark plain under a sky of stars, one pickup truck, long shadows",
+          "size": "1344x768"
+        },
+        {
+          "id": "ns-arcade",
+          "title": "Arcade",
+          "prompt": "Photograph of a seaside amusement arcade at closing time, rows of machines still blinking, tide visible through the open shutter, grainy high-ISO colour",
+          "size": "1344x768"
+        },
+        {
+          "id": "ns-greenhouse",
+          "title": "Night nursery",
+          "prompt": "Photograph of a commercial greenhouse at night glowing magenta from grow lights in a snowy field, footprints leading to the door",
+          "size": "1344x768"
+        },
+        {
+          "id": "ns-radio",
+          "title": "Graveyard slot",
+          "prompt": "Photograph inside a small-town radio studio at night, a host with headphones seen in silhouette against a window, VU meters glowing, a moth on the glass",
+          "size": "1024x1024"
+        },
+        {
+          "id": "ns-launderette",
+          "title": "Window seat",
+          "prompt": "Oil painting in the manner of mid-century American realism of a night bus interior with one passenger asleep against the window, city lights smeared outside",
+          "size": "1344x768"
+        }
+      ]
+    },
+    {
+      "name": "Paper & Thread",
+      "description": "Made by hand, or made to look it.",
+      "images": [
+        {
+          "id": "pt-embroidery",
+          "title": "Stitched fox",
+          "prompt": "Hand embroidery on linen in a wooden hoop: a fox curled asleep among stitched ferns, satin stitch and french knots, visible thread texture, photographed from above",
+          "size": "1024x1024"
+        },
+        {
+          "id": "pt-quilling",
+          "title": "Quilled reef",
+          "prompt": "Paper quilling artwork of a coral reef, hundreds of rolled paper coils in coral, teal and gold, deep shadow between layers, macro photograph",
+          "size": "1344x768"
+        },
+        {
+          "id": "pt-papercut",
+          "title": "Layered valley",
+          "prompt": "Multi-layer paper-cut light box of a mountain valley with a train crossing a viaduct, backlit warm, each layer a different depth, crisp cut edges",
+          "size": "1344x768"
+        },
+        {
+          "id": "pt-felt",
+          "title": "Felt breakfast",
+          "prompt": "Needle-felted wool sculpture of a full breakfast, egg, toast, a tiny teapot, soft fibres catching the light, studio product photograph on pale blue",
+          "size": "1024x1024"
+        },
+        {
+          "id": "pt-origami",
+          "title": "Paper herd",
+          "prompt": "A herd of origami elephants crossing a desk landscape of stacked books and a desk lamp sun, crisp folds, long shadows",
+          "size": "1344x768"
+        },
+        {
+          "id": "pt-ceramic",
+          "title": "Glazed town",
+          "prompt": "A hand-thrown ceramic town of leaning houses with dripping celadon and oxblood glazes, arranged on a kiln shelf, raking light",
+          "size": "1344x768"
+        },
+        {
+          "id": "pt-quilt",
+          "title": "Night quilt",
+          "prompt": "Patchwork quilt depicting a night sky over fields, appliqué moon, hand quilting lines as wind, photographed hanging on a clothesline at dusk",
+          "size": "768x1024"
+        },
+        {
+          "id": "pt-cyanotype",
+          "title": "Cyanotype",
+          "prompt": "Cyanotype botanical print of fern fronds and a dragonfly, deep Prussian blue with white silhouettes, brush-stroke edges of the coated paper visible",
+          "size": "768x1024"
+        }
+      ]
+    },
+    {
+      "name": "Posters from Nowhere",
+      "description": "Travel posters for places you cannot book.",
+      "images": [
+        {
+          "id": "pn-cloud-harbour",
+          "title": "Cloud harbour",
+          "prompt": "Vintage 1930s travel poster illustration, flat lithograph colours, of sailing ships docked at a harbour built on clouds, lighthouse on a cumulus cliff, no text, no lettering",
+          "size": "768x1024"
+        },
+        {
+          "id": "pn-moss-metro",
+          "title": "Moss line",
+          "prompt": "Mid-century modern transit poster illustration of an underground train emerging into a tunnel overgrown with moss and ferns, limited palette of green, cream and orange, no text",
+          "size": "768x1024"
+        },
+        {
+          "id": "pn-glacier-baths",
+          "title": "Glacier baths",
+          "prompt": "Art deco travel poster illustration of bathers in a steaming turquoise pool carved into a glacier, geometric sun rays, gold and ice blue, no text",
+          "size": "768x1024"
+        },
+        {
+          "id": "pn-desert-library",
+          "title": "Desert library",
+          "prompt": "WPA national park style screen print of a vast library carved into red canyon walls, tiny hikers with lanterns, three flat colours, no text",
+          "size": "768x1024"
+        },
+        {
+          "id": "pn-kite-festival",
+          "title": "Kite festival",
+          "prompt": "Swiss style poster composition of hundreds of kites forming a single large fish in a pale sky, bold primary colours, generous white space, no text",
+          "size": "768x1024"
+        },
+        {
+          "id": "pn-night-orchard",
+          "title": "Night orchard",
+          "prompt": "Risograph print, two colours fluorescent orange and midnight blue, of an orchard where the fruit are small glowing moons, grain and misregistration, no text",
+          "size": "1024x1024"
+        },
+        {
+          "id": "pn-tram-to-the-moon",
+          "title": "Tram to the moon",
+          "prompt": "Soviet-era space optimism poster illustration of a little tram climbing a rail of light toward a huge moon above a sleeping city, red, cream and navy, no text",
+          "size": "768x1024"
+        },
+        {
+          "id": "pn-salt-flats",
+          "title": "Mirror flats",
+          "prompt": "Minimalist travel poster illustration of a cyclist crossing mirror-like salt flats under a double sunset, gradients of peach and violet, tiny figure, no text",
+          "size": "1344x768"
+        }
+      ]
+    },
+    {
+      "name": "Small Gods of the Home Lab",
+      "description": "The household spirits of people who run their own machines.",
+      "images": [
+        {
+          "id": "hl-shrine",
+          "title": "Shelf shrine",
+          "prompt": "Photograph of a small household shrine on a bookshelf: a mini PC with incense-like wisps rising from its vents, offerings of cable ties and a tangerine, warm lamp light",
+          "size": "1024x1024"
+        },
+        {
+          "id": "hl-cat",
+          "title": "Warm spot",
+          "prompt": "Photograph of a cat asleep on top of a humming computer tower beside a rain-streaked window, glow of status lights on its fur, cosy evening",
+          "size": "1024x1024"
+        },
+        {
+          "id": "hl-ukiyo-e",
+          "title": "Wind and heat",
+          "prompt": "Ukiyo-e woodblock print of two deities, one of wind with a billowing bag shaped like a case fan, one of thunder with drums shaped like heat sinks, dynamic clouds, cream paper",
+          "size": "1344x768"
+        },
+        {
+          "id": "hl-tarot",
+          "title": "The Rack",
+          "prompt": "A tarot card illustration in the classic early twentieth-century style showing a figure pouring light from one small house into another under a star, ornate border, no legible text",
+          "size": "768x1024"
+        },
+        {
+          "id": "hl-still-life",
+          "title": "Still life with cables",
+          "prompt": "Dutch golden age still life oil painting of a table with a lemon, a silver jug, a coiled ethernet cable and a small glowing circuit board, dark background, dramatic chiaroscuro",
+          "size": "1344x768"
+        },
+        {
+          "id": "hl-garden-shed",
+          "title": "The shed",
+          "prompt": "Illustration in soft coloured pencil of a garden shed at dusk with a server humming inside, door ajar, light spilling onto tomato plants, fireflies",
+          "size": "1344x768"
+        },
+        {
+          "id": "hl-blueprint",
+          "title": "Blueprint of a bedroom",
+          "prompt": "Architectural blueprint drawing, white lines on deep blue, of a bedroom with a desk of computers, cables drawn like plumbing, exploded isometric view, measurement ticks, no legible text",
+          "size": "1344x768"
+        },
+        {
+          "id": "hl-snow-globe",
+          "title": "Snow globe",
+          "prompt": "Product photograph of a snow globe containing a tiny bedroom with a desk, a glowing monitor and a rack of little computers, snow falling inside, dark wooden base",
+          "size": "1024x1024"
+        }
+      ]
+    }
+  ],
+  "edits": {
+    "collection": "Remixes",
+    "description": "The same picture, asked again differently.",
+    "items": [
+      {
+        "id": "ed-noodles-snow",
+        "title": "Noodle stand, first snow",
+        "source": "tw-noodles",
+        "prompt": "The same scene in heavy snowfall at dawn, snow piled on the awning, lanterns still lit, keep the pixel art style and composition"
+      },
+      {
+        "id": "ed-noodles-summer",
+        "title": "Noodle stand, festival night",
+        "source": "tw-noodles",
+        "prompt": "The same stand during a summer festival, paper streamers and fireworks reflected in the tiles, crowds of tiny robots, keep the pixel art style"
+      },
+      {
+        "id": "ed-cathedral-dawn",
+        "title": "Cathedral of compute, dawn",
+        "source": "sh-stained-glass",
+        "prompt": "The same window at dawn with cool blue light and mist in the chapel, a single candle lit below it, keep the glass design unchanged"
+      },
+      {
+        "id": "ed-cathedral-ruin",
+        "title": "Cathedral of compute, overgrown",
+        "source": "sh-stained-glass",
+        "prompt": "The same window centuries later, the chapel roofless and overgrown with ivy, birds nesting in the tracery, the glass still intact and glowing"
+      },
+      {
+        "id": "ed-diner-daylight",
+        "title": "Counter seat, noon",
+        "source": "ns-diner",
+        "prompt": "The same diner at noon on a bright summer day, full of customers, sunlight on chrome, same camera position"
+      },
+      {
+        "id": "ed-snowglobe-shaken",
+        "title": "Snow globe, shaken",
+        "source": "hl-snow-globe",
+        "prompt": "The same snow globe just after being shaken, a blizzard of glitter inside, the tiny monitor glowing brighter"
+      },
+      {
+        "id": "ed-fox-autumn",
+        "title": "Stitched fox, autumn",
+        "source": "pt-embroidery",
+        "prompt": "The same embroidery reworked in autumn colours with stitched falling leaves and a small stitched moon, keep the hoop and the stitch texture"
+      },
+      {
+        "id": "ed-shed-winter",
+        "title": "The shed, midwinter",
+        "source": "hl-garden-shed",
+        "prompt": "The same shed in deep midwinter snow at night, warm light from the door melting a small patch of ground, keep the coloured pencil style"
+      }
+    ]
+  },
+  "albums": [
+    {
+      "name": "Night Drive",
+      "description": "For the last hour of a long drive.",
+      "songs": [
+        {
+          "id": "nd-coast-road",
+          "title": "Coast Road",
+          "prompt": "synthwave, driving analog bass, gated reverb snare, bright arpeggiated lead, wide pads, 112 bpm, nostalgic and forward-moving, instrumental",
+          "duration": 150,
+          "lyrics": "[instrumental]",
+          "cover": "Retro airbrush illustration of an empty coastal highway at night seen through a windscreen, magenta horizon, palm silhouettes, chrome reflections, no text"
+        },
+        {
+          "id": "nd-city-pop",
+          "title": "Neon Balcony",
+          "prompt": "Japanese city pop, slap bass, electric piano, clean funk guitar, saxophone hook, female vocal, 104 bpm, warm tape saturation",
+          "duration": 165,
+          "lyrics": "[verse]\nSeventh floor, the city hums\nSummer air and distant drums\nEvery window tells a story\nI just watch them one by one\n\n[chorus]\nNeon balcony, stay a little longer\nLet the evening carry on\nNeon balcony, the night is getting warmer\nWe'll be here until the dawn\n\n[verse]\nTaxi lights like falling stars\nRadio from passing cars\nSomewhere there's a party starting\nWe don't need to go that far\n\n[chorus]\nNeon balcony, stay a little longer\nLet the evening carry on\nNeon balcony, the night is getting warmer\nWe'll be here until the dawn",
+          "cover": "1980s anime background painting of a high-rise balcony at dusk overlooking a neon city, a glass with ice on the railing, pastel sky, no text"
+        },
+        {
+          "id": "nd-tunnel",
+          "title": "Tunnel Lights",
+          "prompt": "minimal techno, hypnotic sub bass, clicking hi-hats, filtered chord stabs, slow build, 124 bpm, instrumental",
+          "duration": 170,
+          "lyrics": "[instrumental]",
+          "cover": "Long exposure photograph inside a road tunnel, streaks of amber light converging to a vanishing point, wet asphalt, no text"
+        },
+        {
+          "id": "nd-rest-stop",
+          "title": "Rest Stop Coffee",
+          "prompt": "lo-fi hip hop, dusty drum loop, mellow rhodes, vinyl crackle, upright bass, 78 bpm, sleepy, instrumental",
+          "duration": 120,
+          "lyrics": "[instrumental]",
+          "cover": "Soft pastel illustration of a paper coffee cup steaming on a car dashboard at a rest stop before sunrise, fogged glass, no text"
+        },
+        {
+          "id": "nd-arrival",
+          "title": "Porch Light",
+          "prompt": "indie folk, fingerpicked acoustic guitar, brushed drums, close harmonies, warm male vocal, 92 bpm, intimate",
+          "duration": 150,
+          "lyrics": "[verse]\nGravel in the headlights, engine winding down\nSame old crooked mailbox at the edge of town\nSomebody remembered, somebody stayed up\nThere's a lamp above the doorway and a kettle and a cup\n\n[chorus]\nYou left the porch light on\nLike you knew I'd come\nAll the miles are gone\nNow the driving's done\n\n[verse]\nBoots beside the doormat, jacket on the rail\nEvery road I ever took was only half the tale\nThe other half was waiting, patient as the moon\nA little square of yellow saying come in soon\n\n[chorus]\nYou left the porch light on\nLike you knew I'd come\nAll the miles are gone\nNow the driving's done",
+          "cover": "Watercolour of a wooden porch at dusk with one hanging lamp lit, moths around it, a guitar leaning on a chair, fields beyond, no text"
+        }
+      ]
+    },
+    {
+      "name": "Kitchen Radio",
+      "description": "Songs for cooking something slowly.",
+      "songs": [
+        {
+          "id": "kr-bossa",
+          "title": "Lemon Tree Bossa",
+          "prompt": "bossa nova, nylon string guitar, soft shaker, upright bass, breathy female vocal in English, flute fills, 86 bpm, sunny",
+          "duration": 140,
+          "lyrics": "[verse]\nMorning on the windowsill\nSugar in the bowl\nLemon tree is standing still\nRadio plays low\n\n[chorus]\nStir it slow, stir it slow\nNothing here is in a hurry\nStir it slow, let it go\nLeave the day to worry\n\n[verse]\nButter turning in the pan\nSteam against the glass\nEvery little thing I planned\nCan wait until it's passed\n\n[chorus]\nStir it slow, stir it slow\nNothing here is in a hurry\nStir it slow, let it go\nLeave the day to worry",
+          "cover": "Mid-century illustration of a sunny kitchen windowsill with a lemon tree in a pot, a radio and a striped tea towel, flat gouache colours, no text"
+        },
+        {
+          "id": "kr-swing",
+          "title": "Flour on the Floor",
+          "prompt": "gypsy jazz swing, two acoustic guitars, violin lead, walking bass, 190 bpm, playful, instrumental",
+          "duration": 120,
+          "lyrics": "[instrumental]",
+          "cover": "Linocut print of a kitchen mid-chaos, flour clouds, a dog stealing a baguette, a violin on a chair, two colours, no text"
+        },
+        {
+          "id": "kr-soul",
+          "title": "Sunday Sauce",
+          "prompt": "1970s soul, warm horns, wah guitar, electric piano, tight drums, male vocal with backing singers, 96 bpm, joyful",
+          "duration": 155,
+          "lyrics": "[verse]\nGarlic in the oil, onions going gold\nGrandma's wooden spoon, older than I'm told\nWindows steaming up, neighbours at the door\nEverybody knows what Sundays are for\n\n[chorus]\nSunday sauce, take your time\nLet it bubble, let it shine\nSunday sauce, pass the bread\nEverybody's getting fed\n\n[verse]\nBasil from the yard, pepper from the mill\nSomebody's telling stories, somebody always will\nTurn the music up, turn the burner low\nGood things only happen slow\n\n[chorus]\nSunday sauce, take your time\nLet it bubble, let it shine\nSunday sauce, pass the bread\nEverybody's getting fed",
+          "cover": "Painted 1970s album-style portrait of a large pot of red sauce on a stove with steam forming musical shapes, orange and brown palette, no text"
+        },
+        {
+          "id": "kr-waltz",
+          "title": "Teacup Waltz",
+          "prompt": "music box and celesta waltz, pizzicato strings, soft clarinet, 3/4 time, 100 bpm, whimsical, instrumental",
+          "duration": 110,
+          "lyrics": "[instrumental]",
+          "cover": "Delicate porcelain-style painting of teacups dancing in pairs across a tablecloth, blue and white with gold rims, no text"
+        },
+        {
+          "id": "kr-cumbia",
+          "title": "Midnight Tamales",
+          "prompt": "cumbia, accordion lead, guiro, congas, bright horns, 98 bpm, festive, instrumental",
+          "duration": 135,
+          "lyrics": "[instrumental]",
+          "cover": "Vibrant papel picado style illustration of a street kitchen at night with steaming pots and strings of lights, saturated pink, orange and teal, no text"
+        }
+      ]
+    },
+    {
+      "name": "Field Recordings That Never Happened",
+      "description": "Ambient pieces from invented places.",
+      "songs": [
+        {
+          "id": "fr-cloud-harbour",
+          "title": "Cloud Harbour, Low Tide",
+          "prompt": "ambient, slow evolving pads, distant foghorn-like brass, soft bells, field recording texture of wind and rope creak, no drums, 60 bpm, vast and calm, instrumental",
+          "duration": 180,
+          "lyrics": "[instrumental]",
+          "cover": "Soft pastel painting of sailing ships moored at a harbour built on clouds at low tide, pale gold light, no text"
+        },
+        {
+          "id": "fr-moss-line",
+          "title": "Moss Line, Last Train",
+          "prompt": "downtempo, warm sub bass, muted kalimba, rain texture, gentle train rhythm, 84 bpm, green and damp, instrumental",
+          "duration": 160,
+          "lyrics": "[instrumental]",
+          "cover": "Illustration of a subway tunnel overgrown with moss and ferns, a single train light approaching, limited green palette, no text"
+        },
+        {
+          "id": "fr-glacier",
+          "title": "Glacier Baths",
+          "prompt": "neoclassical ambient, felt piano, bowed glass textures, slow cello, long reverb, 66 bpm, cold and luminous, instrumental",
+          "duration": 170,
+          "lyrics": "[instrumental]",
+          "cover": "Photograph-like image of a steaming turquoise pool carved into a glacier under a violet sky, tiny bathers, no text"
+        },
+        {
+          "id": "fr-night-orchard",
+          "title": "Night Orchard",
+          "prompt": "ambient folk, fingerpicked guitar harmonics, soft pump organ, crickets, wordless female humming, 72 bpm, tender, instrumental",
+          "duration": 150,
+          "lyrics": "[instrumental]",
+          "cover": "Risograph print of an orchard where the fruit are small glowing moons, orange and midnight blue, grain, no text"
+        }
+      ]
+    },
+    {
+      "name": "Home Lab Anthems",
+      "description": "Songs about running your own machines, sung straight.",
+      "songs": [
+        {
+          "id": "ha-spare-room",
+          "title": "Tokens from the Spare Room",
+          "prompt": "pop punk, crunchy guitars, fast drums, shouted gang vocals, male lead, 172 bpm, triumphant and a little silly",
+          "duration": 140,
+          "lyrics": "[verse]\nFan is screaming, room is hot\nEighty degrees and I like it a lot\nNo one's cloud, no one's rules\nJust a stack of secondhand tools\n\n[chorus]\nTokens from the spare room\nStraight out of my wall\nTokens from the spare room\nI don't need a mall\nPlug it in and let it run\nEvery card and every one\nTokens from the spare room\nCome and get them all\n\n[verse]\nNeighbour's got a box as well\nNow we've got a tale to tell\nHis does pictures, mine does speech\nPut them both in everyone's reach\n\n[chorus]\nTokens from the spare room\nStraight out of my wall\nTokens from the spare room\nI don't need a mall\nPlug it in and let it run\nEvery card and every one\nTokens from the spare room\nCome and get them all",
+          "cover": "Punk gig poster style illustration of a desktop computer crowd-surfing over tiny cheering houses, halftone dots, red and yellow, no text"
+        },
+        {
+          "id": "ha-vram-blues",
+          "title": "Out of Memory Blues",
+          "prompt": "slow delta blues, slide resonator guitar, foot stomp, harmonica, gravelly male vocal, 70 bpm, mournful and funny",
+          "duration": 150,
+          "lyrics": "[verse]\nWoke up this morning, model wouldn't load\nWoke up this morning, model wouldn't load\nSaid I need four more gigabytes\nAnd that's a heavy road\n\n[verse]\nI closed every window, I closed every tab\nI closed every window, every single tab\nStill that little number\nSays more than I have\n\n[chorus]\nOut of memory, out of luck\nOut of memory, I am stuck\nGonna quantize my troubles\nGonna trim them down to size\n\n[verse]\nMy neighbour's got a big one, twenty-four or more\nMy neighbour's got a big one, twenty-four or more\nSaid come on over brother\nThat's what a club is for",
+          "cover": "Scratchboard illustration of a tired man on a porch holding a graphics card like a guitar, moon overhead, black and white with one amber accent, no text"
+        },
+        {
+          "id": "ha-kubectl",
+          "title": "Move It Over",
+          "prompt": "funk, tight clavinet, slap bass, horn stabs, talkbox hook, female lead with group responses, 108 bpm, confident",
+          "duration": 145,
+          "lyrics": "[verse]\nThis machine is busy, that one's sitting free\nOne line in a file and it moves for me\nPods go up, pods go down\nSame old model, new part of town\n\n[chorus]\nMove it over (move it over)\nTo the box with room to spare\nMove it over (move it over)\nNobody has to care\nWhere it's running, where it's been\nSame address to call it in\n\n[verse]\nLaptop on the sofa, tower by the bed\nLittle golden box doing music instead\nLabel it and let it go\nThe scheduler knows what I don't know\n\n[chorus]\nMove it over (move it over)\nTo the box with room to spare\nMove it over (move it over)\nNobody has to care\nWhere it's running, where it's been\nSame address to call it in",
+          "cover": "1970s funk album-style illustration of a conductor in a glittering suit directing a parade of little computers from one house to another, starburst background, no text"
+        },
+        {
+          "id": "ha-lullaby",
+          "title": "Lullaby for a Fan Curve",
+          "prompt": "lullaby, soft music box, warm analog synth pad, gentle whispered female vocal, 64 bpm, sleepy and kind",
+          "duration": 120,
+          "lyrics": "[verse]\nHush now little tower, the long day is done\nNo more requests now, not even one\nSpin a little slower, breathe a little deep\nAll your little lights can go to sleep\n\n[verse]\nThe pictures are painted, the songs have been sung\nThe words were all spoken, the bells were all rung\nTomorrow they'll ask you for ever so much\nTonight there is only the dark and the hush\n\n[chorus]\nSixty, fifty, forty degrees\nCooling like the evening breeze\nSixty, fifty, forty, low\nClose your eyes and idle slow",
+          "cover": "Soft crayon illustration of a small computer tucked into a bed with a blanket, moon mobile above, night-light glow, no text"
+        }
+      ]
+    }
+  ],
+  "narrations": {
+    "note": "Other people's writing: narrations stay private to you. Listed in suggested order; lengths are word counts measured by the article reader.",
+    "items": [
+      {
+        "id": "na-self-hosting",
+        "url": "https://janlukas.blog/posts/ai-self-hosting",
+        "title": "AI made self-hosting fun again",
+        "words": 1447,
+        "why": "On theme: someone rediscovering the fun of running their own machines."
+      },
+      {
+        "id": "na-car-clock",
+        "url": "https://blog.nns.ee/2026/11/02/renault-hack/",
+        "title": "Jailbreaking my car's navigation system just so I can change the time",
+        "words": 2383,
+        "why": "A proper story with a silly goal and a long road to it."
+      },
+      {
+        "id": "na-maya",
+        "url": "https://pietromiotti.com/latest/maya-site/",
+        "title": "My AI Agents (Re)discovered a Maya Site in 72 Hours",
+        "words": 1172,
+        "why": "Adventure, a twist, and an honest correction at the top."
+      },
+      {
+        "id": "na-everything-owned",
+        "url": "https://schlarp.com/posts/everything-i-own-owned/",
+        "title": "Everything I own, owned",
+        "words": 2243,
+        "why": "First-person tinkering told with momentum."
+      },
+      {
+        "id": "na-creepy-crawlies",
+        "url": "https://people.kernel.org/monsieuricon/creepy-crawlies",
+        "title": "Creepy crawlies",
+        "words": 1460,
+        "why": "A maintainer's dry account of fighting crawlers."
+      },
+      {
+        "id": "na-cancer",
+        "url": "https://jjmaxwell4.com/writing/things-to-know-when-you-get-cancer",
+        "title": "Things to know if you get cancer (2026 Edition)",
+        "words": 669,
+        "why": "Short, personal and plainly written."
+      },
+      {
+        "id": "na-posters",
+        "url": "https://john.hartnup.uk/2026/06/07/ai-event-posters.html",
+        "title": "AI-generated posters don't have to be horrible",
+        "words": 1434,
+        "why": "Practical and opinionated; pairs well with the image collections."
+      },
+      {
+        "id": "na-expertise",
+        "url": "https://seangoedecke.com/llms-reward-expertise/",
+        "title": "LLMs reward expertise",
+        "words": 917,
+        "why": "A clean argument that reads well aloud."
+      },
+      {
+        "id": "na-2035",
+        "url": "https://fzakaria.com/2026/11/23/2035-came-early",
+        "title": "2035 came early",
+        "words": 624,
+        "why": "Short and excited."
+      },
+      {
+        "id": "na-google-weird",
+        "url": "https://sancho.bearblog.dev/google-weird/",
+        "title": "When did Google get so weird?",
+        "words": 462,
+        "why": "A short rant with a good voice."
+      },
+      {
+        "id": "na-name",
+        "url": "https://neil.fraser.name/news/2026/09/03/",
+        "title": ".name Termination",
+        "words": 424,
+        "why": "A small personal story about losing a domain."
+      },
+      {
+        "id": "na-amazon-tax",
+        "url": "https://seths.blog/2026/08/the-amazon-tax/",
+        "title": "The Amazon tax",
+        "words": 620,
+        "why": "Brief and rhythmic."
+      }
+    ]
+  }
+}
