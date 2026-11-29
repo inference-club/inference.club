@@ -29,8 +29,10 @@ const props = withDefaults(
     downloadable?: boolean
     // Filename used when downloading the GLB.
     downloadName?: string
+    // Show the corner "3D" badge. Turn it off where the host already labels the card.
+    badge?: boolean
   }>(),
-  { autoRotate: true, lazy: false, downloadable: true, downloadName: 'model.glb' },
+  { autoRotate: true, lazy: false, downloadable: true, downloadName: 'model.glb', badge: true },
 )
 
 const { isDark } = useTheme()
@@ -252,6 +254,7 @@ const openImage = () => props.posterSrc && lightbox.open(props.posterSrc)
 
     <!-- 3D badge (so a still poster still reads as interactive). -->
     <div
+      v-if="badge"
       class="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1 rounded-md bg-background/70 px-2 py-0.5 text-[11px] font-medium text-foreground/80 backdrop-blur"
     >
       <Rotate3d class="size-3.5" /> 3D

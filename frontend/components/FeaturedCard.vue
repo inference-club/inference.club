@@ -6,6 +6,7 @@
 import { computed, ref } from 'vue'
 import { Star, Server, Cpu, Play, Pause, Music, Github } from 'lucide-vue-next'
 import type { FeaturedItem } from '@/types'
+import { prettyGpuModel } from '@/composables/useMachineForm'
 
 const props = defineProps<{ item: FeaturedItem }>()
 
@@ -14,7 +15,8 @@ const shareUrl = computed(() => `/s/${props.item.share_token}`)
 const gpu = computed(() => {
   const list = props.item.gpus || []
   if (!list.length) return null
-  return list.length === 1 ? list[0] : `${list[0]} +${list.length - 1}`
+  const first = prettyGpuModel(list[0])
+  return list.length === 1 ? first : `${first} +${list.length - 1}`
 })
 
 // MUSIC plays inline on the card via a local <audio> element — deliberately NOT
@@ -106,6 +108,7 @@ const playPause = () => {
           :poster-src="item.input_image_url"
           :lazy="true"
           :downloadable="false"
+          :badge="false"
           alt="Generated 3D model"
           class="size-full"
         />
@@ -120,12 +123,9 @@ const playPause = () => {
         <p class="line-clamp-4 text-sm text-muted-foreground">
           “{{ type === 'TTS' ? item.prompt_preview : item.response_preview }}”
         </p>
-        <audio
+        <AudioClip
           v-if="item.output_audio_url || item.audio_url"
-          :src="(item.output_audio_url || item.audio_url) ?? undefined"
-          controls
-          preload="metadata"
-          class="h-9 w-full"
+          :src="(item.output_audio_url || item.audio_url)!"
         />
       </div>
 
@@ -139,8 +139,9 @@ const playPause = () => {
         </div>
       </div>
 
-      <div class="absolute left-3 top-3">
-        <ModalityBadge :type="type" class="shadow-sm" />
+      <!-- The label sits on its own solid chip, so it reads over any picture. -->
+      <div class="pointer-events-none absolute left-3 top-3 rounded-md bg-background/90 shadow-sm backdrop-blur">
+        <ModalityBadge :type="type" />
       </div>
     </div>
 
@@ -154,8 +155,8 @@ const playPause = () => {
         <Server class="size-3.5 shrink-0" />
         <span class="truncate">{{ item.provider.name }}</span>
       </span>
-      <span v-if="gpu" class="hidden items-center gap-1 sm:inline-flex">
-        <Cpu class="size-3.5 shrink-0" /> {{ gpu }}
+      <span v-if="gpu" class="hidden min-w-0 items-center gap-1 sm:inline-flex">
+        <Cpu class="size-3.5 shrink-0" /> <span class="truncate">{{ gpu }}</span>
       </span>
       <span v-if="item.star_count" class="ml-auto inline-flex shrink-0 items-center gap-1">
         <Star class="size-3.5 fill-current text-amber-500" /> {{ item.star_count }}

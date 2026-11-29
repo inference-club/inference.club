@@ -3,10 +3,14 @@
 // shows the same pieces on every deployment. The list comes from
 // public/showcase/index.json, written by scripts/showcase/generate.py; each
 // entry carries the model, GPU, time taken and seed that made it.
+//
+// The pictures drift past in two rows. Pointing at a row holds it; clicking a
+// picture opens it large, with a panel that says how it was made. The rows
+// stay still while that is open.
 import { computed } from 'vue'
-import { Cpu, Timer, Dices, Quote } from 'lucide-vue-next'
 import index from '~/public/showcase/index.json'
 import { prettyGpuModel } from '@/composables/useMachineForm'
+import type { LightboxDetails } from '@/composables/useImageLightbox'
 
 interface Piece {
   id: string
@@ -22,7 +26,6 @@ interface Piece {
   thumb?: string
   size?: string
   cover?: string
-  text?: string
 }
 
 const { t } = useI18n()
@@ -33,118 +36,121 @@ const dims = (p: Piece) => (p.size || '1024x1024').split('x').map(Number)
 
 const pieces = index.items as Piece[]
 // Covers belong to their songs, not to the picture wall.
-const pictures = computed(() => pieces.filter((p) => p.kind === 'image' && !p.id.startsWith('cover-')))
-const songs = computed(() => pieces.filter((p) => p.kind === 'music'))
-const voice = computed(() => pieces.find((p) => p.kind === 'speech'))
-const words = computed(() => pieces.find((p) => p.kind === 'chat'))
-const hasVideo = computed(() => pieces.some((p) => p.kind === 'video'))
-const pictureUrls = computed(() => pictures.value.map((p) => url(p.src)))
+const pictures = pieces.filter((p) => p.kind === 'image' && !p.id.startsWith('cover-'))
+const songs = pieces.filter((p) => p.kind === 'music')
+const voice = pieces.find((p) => p.kind === 'speech')
+const hasVideo = pieces.some((p) => p.kind === 'video')
+
+// Two rows; a picture keeps its place in the whole list for the lightbox.
+const numbered = pictures.map((p, i) => ({ p, i }))
+const rows = [numbered.filter((_, k) => k % 2 === 0), numbered.filter((_, k) => k % 2 === 1)]
+const urls = pictures.map((p) => url(p.src))
+const details = computed<LightboxDetails[]>(() =>
+  pictures.map((p) => ({
+    title: p.title,
+    prompt: p.prompt,
+    facts: [
+      { label: t('landing.gallery.facts.model'), value: p.model },
+      ...(p.seed != null ? [{ label: t('landing.gallery.facts.seed'), value: String(p.seed) }] : []),
+      ...(p.gpu ? [{ label: t('landing.gallery.facts.gpu'), value: prettyGpuModel(p.gpu) }] : []),
+      ...(p.seconds ? [{ label: t('landing.gallery.facts.time'), value: t('landing.gallery.seconds', { n: p.seconds }) }] : []),
+      ...(p.size ? [{ label: t('landing.gallery.facts.size'), value: p.size.replace('x', ' × ') }] : []),
+    ],
+  })),
+)
+const open = (i: number) => lightbox.openList(urls, i, details.value)
 </script>
 
 <template>
-  <section id="made-here" class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8" data-testid="showcase-gallery">
-    <div class="mx-auto max-w-6xl">
-      <div class="mb-10 max-w-2xl">
+  <section id="made-here" class="scroll-mt-16 py-14 sm:py-20" data-testid="showcase-gallery">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 max-w-2xl">
         <p class="mb-3 font-mono text-xs uppercase tracking-wider text-muted-foreground">{{ t('landing.gallery.eyebrow') }}</p>
         <h2 class="text-3xl font-bold tracking-tight sm:text-5xl">{{ t('landing.gallery.title') }}</h2>
         <p class="mt-4 text-muted-foreground">{{ t('landing.gallery.subtitle') }}</p>
       </div>
+    </div>
 
-      <!-- Pictures: a masonry wall; every one opens in the lightbox. -->
-      <div class="columns-2 gap-3 sm:columns-3 lg:columns-4 [&>figure]:mb-3">
-        <figure
-          v-for="(p, i) in pictures"
-          :key="p.id"
-          class="group relative break-inside-avoid overflow-hidden rounded-xl border bg-muted"
-        >
+    <!-- Pictures: two drifting rows, full width. -->
+    <div
+      class="picture-wall space-y-3 overflow-hidden"
+      :class="lightbox.isOpen.value ? 'is-held' : ''"
+      data-testid="picture-marquee"
+    >
+      <div v-for="(row, r) in rows" :key="r" class="picture-row flex w-max gap-3" :class="r % 2 ? 'is-reverse' : ''">
+        <!-- Each row holds its pictures twice so the drift loops without a seam. -->
+        <template v-for="pass in 2" :key="pass">
           <button
+            v-for="{ p, i } in row"
+            :key="`${pass}-${p.id}`"
             type="button"
-            class="block w-full cursor-zoom-in"
+            class="group relative shrink-0 cursor-zoom-in overflow-hidden rounded-xl border bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             :aria-label="`${t('landing.gallery.open')}: ${p.title}`"
-            @click="lightbox.openList(pictureUrls, i)"
+            :aria-hidden="pass === 2 ? 'true' : undefined"
+            :tabindex="pass === 2 ? -1 : undefined"
+            @click="open(i)"
           >
             <img
               :src="url(p.thumb)"
-              :alt="p.title"
+              :alt="pass === 1 ? p.title : ''"
               :width="dims(p)[0]"
               :height="dims(p)[1]"
-              loading="lazy"
+              :loading="pass === 1 ? 'eager' : 'lazy'"
               decoding="async"
-              class="h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+              class="h-44 w-auto transition duration-500 group-hover:scale-[1.04] sm:h-60 lg:h-72"
             />
+            <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-3 pb-2 pt-8 text-left text-sm font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+              {{ p.title }}
+            </span>
           </button>
-          <figcaption
-            class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-3 pb-2.5 pt-8 text-white"
-          >
-            <p class="truncate text-sm font-medium">{{ p.title }}</p>
-            <p class="flex flex-wrap items-center gap-x-2.5 text-[11px] text-white/80">
-              <span v-if="p.gpu" class="inline-flex items-center gap-1"><Cpu class="size-3" />{{ prettyGpuModel(p.gpu) }}</span>
-              <span v-if="p.seconds" class="inline-flex items-center gap-1"><Timer class="size-3" />{{ t('landing.gallery.seconds', { n: p.seconds }) }}</span>
-              <span v-if="p.seed != null" class="hidden items-center gap-1 sm:inline-flex"><Dices class="size-3" />{{ p.seed }}</span>
-            </p>
-          </figcaption>
-        </figure>
+        </template>
       </div>
+    </div>
 
-      <!-- Songs -->
-      <h3 class="mb-4 mt-14 text-lg font-semibold">{{ t('landing.gallery.songs') }}</h3>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article
+    <!-- Songs and a voice, small. -->
+    <div class="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 *:min-w-0">
+        <HomeListenTile
           v-for="s in songs"
           :key="s.id"
-          class="flex min-w-0 flex-col gap-3 rounded-2xl border bg-card p-3"
-        >
-          <div class="flex min-w-0 items-center gap-3">
-            <button
-              v-if="s.cover"
-              type="button"
-              class="shrink-0 cursor-zoom-in"
-              :aria-label="`${t('landing.gallery.open')}: ${s.title}`"
-              @click="lightbox.open(url(s.cover))"
-            >
-              <img :src="url(s.cover.replace('.webp', '-sm.webp'))" :alt="s.title" loading="lazy" class="size-20 rounded-xl border object-cover" />
-            </button>
-            <div class="min-w-0">
-              <p class="truncate font-semibold">{{ s.title }}</p>
-              <p class="truncate text-xs text-muted-foreground">{{ s.model }}</p>
-              <p class="mt-1 flex flex-wrap items-center gap-x-2.5 text-[11px] text-muted-foreground">
-                <span v-if="s.gpu" class="inline-flex items-center gap-1"><Cpu class="size-3" />{{ prettyGpuModel(s.gpu) }}</span>
-                <span v-if="s.seconds" class="inline-flex items-center gap-1"><Timer class="size-3" />{{ t('landing.gallery.seconds', { n: s.seconds }) }}</span>
-                <span v-if="s.seed != null" class="inline-flex items-center gap-1"><Dices class="size-3" />{{ s.seed }}</span>
-              </p>
-            </div>
-          </div>
-          <AudioClip :src="url(s.src)" :seconds="s.length" />
-        </article>
+          :src="url(s.src)"
+          :title="s.title"
+          :subtitle="`${s.model}${s.gpu ? ' · ' + prettyGpuModel(s.gpu) : ''}`"
+          :cover="s.cover ? url(s.cover.replace('.webp', '-sm.webp')) : undefined"
+          :seconds="s.length"
+        />
+        <HomeListenTile
+          v-if="voice"
+          :src="url(voice.src)"
+          :title="t('landing.gallery.voice')"
+          :subtitle="`${voice.model}${voice.gpu ? ' · ' + prettyGpuModel(voice.gpu) : ''}`"
+          :seconds="voice.length"
+        />
       </div>
-
-      <!-- A voice and some words -->
-      <div class="mt-6 grid gap-4 lg:grid-cols-2">
-        <article v-if="voice" class="min-w-0 rounded-2xl border bg-card p-4">
-          <h3 class="mb-1 text-sm font-semibold">{{ t('landing.gallery.voice') }}</h3>
-          <p class="mb-3 text-sm text-muted-foreground">“{{ voice.prompt }}”</p>
-          <AudioClip :src="url(voice.src)" :seconds="voice.length" />
-          <p class="mt-2 flex flex-wrap items-center gap-x-2.5 text-[11px] text-muted-foreground">
-            <span>{{ voice.model }}</span>
-            <span v-if="voice.gpu" class="inline-flex items-center gap-1"><Cpu class="size-3" />{{ prettyGpuModel(voice.gpu) }}</span>
-            <span v-if="voice.seconds" class="inline-flex items-center gap-1"><Timer class="size-3" />{{ t('landing.gallery.seconds', { n: voice.seconds }) }}</span>
-          </p>
-        </article>
-        <article v-if="words" class="min-w-0 rounded-2xl border bg-card p-4">
-          <h3 class="mb-1 text-sm font-semibold">{{ t('landing.gallery.words') }}</h3>
-          <p class="mb-3 text-sm text-muted-foreground">“{{ words.prompt }}”</p>
-          <blockquote class="relative whitespace-pre-line rounded-xl bg-muted/50 p-4 pl-10 text-sm leading-relaxed">
-            <Quote class="absolute left-3 top-4 size-4 text-muted-foreground" />{{ words.text }}
-          </blockquote>
-          <p class="mt-2 flex flex-wrap items-center gap-x-2.5 text-[11px] text-muted-foreground">
-            <span class="truncate">{{ words.model }}</span>
-            <span v-if="words.gpu" class="inline-flex items-center gap-1"><Cpu class="size-3" />{{ prettyGpuModel(words.gpu) }}</span>
-            <span v-if="words.seconds" class="inline-flex items-center gap-1"><Timer class="size-3" />{{ t('landing.gallery.seconds', { n: words.seconds }) }}</span>
-          </p>
-        </article>
-      </div>
-
-      <p v-if="!hasVideo" class="mt-6 text-sm text-muted-foreground">{{ t('landing.gallery.videoNote') }}</p>
+      <p v-if="!hasVideo" class="mt-5 text-sm text-muted-foreground">{{ t('landing.gallery.videoNote') }}</p>
     </div>
   </section>
 </template>
+
+<style scoped>
+.picture-row {
+  animation: picture-drift 90s linear infinite;
+}
+.picture-row.is-reverse {
+  animation-direction: reverse;
+}
+/* Hold still while a row is pointed at, a picture has focus, or one is open. */
+.picture-row:hover,
+.picture-row:focus-within,
+.picture-wall.is-held .picture-row {
+  animation-play-state: paused;
+}
+@keyframes picture-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.375rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picture-wall { overflow-x: auto; }
+  .picture-row { animation: none; }
+}
+</style>

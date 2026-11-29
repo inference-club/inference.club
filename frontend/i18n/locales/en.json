@@ -565,13 +565,45 @@
       "speech": "Speech",
       "listen": "Transcription",
       "text": "Text",
-      "shape": "3D"
+      "shape": "3D",
+      "diffusion": "Diffusion"
     },
     "hero": {
-      "badge": "Running on home GPUs right now",
-      "titleLead": "AI made on",
-      "titleHighlight": "your neighbours' GPUs",
-      "subtitle": "inference.club is a network of graphics cards in people's homes. Members share open models for chat, images, music, video and voice behind one address, for people and for agents.",
+      "titleLead": "The frontier of local AI,",
+      "titleHighlight": "on hardware you own",
+      "subtitle": "Inference Club is a distributed inference network built on consumer hardware. It brings local AI to the cloud: open models for LLMs, images, music, video and voice, behind one API for people and agents.",
+      "phrases": [
+        "Your GPUs. *One API.*",
+        "The cloud is someone else's computer. *Be the someone.*",
+        "Open models, *home hardware*.",
+        "Bring a GPU. *Join the club.*",
+        "Local AI, *reachable from anywhere*.",
+        "Give your agents *a home lab*.",
+        "Inference, *at home*.",
+        "Tokens from *the spare room*.",
+        "One address for *every model you run*.",
+        "LLMs, images, music, video, *voice*.",
+        "Made on *consumer hardware*.",
+        "*Kubernetes* for the bedroom rack.",
+        "Move a model to another machine *in a minute*.",
+        "Your friends' GPUs are *idle too*.",
+        "*No data centre* required.",
+        "Seeds kept. *Results repeatable.*",
+        "An OpenAI-compatible API *in front of your own cards*.",
+        "Built for *home labs*.",
+        "MCP for your agents. *VRAM from your desk.*",
+        "The frontier is *open weights*.",
+        "Share compute, *not credentials*.",
+        "Run it *where you live*.",
+        "A *distributed* inference network.",
+        "Small machines, *serious models*.",
+        "From a 4090 to a Spark *to a laptop*.",
+        "Private by default. *Shared when you say so.*",
+        "*Agents welcome.*",
+        "Your tailnet, *your models*.",
+        "More people, *more GPUs*, more models.",
+        "Local AI, *but with friends*."
+      ],
       "primary": "Start making things",
       "primaryMember": "Open the dashboard",
       "secondary": "See what it does",
@@ -580,6 +612,26 @@
         "Works with the OpenAI SDK",
         "MCP server built in",
         "Every result keeps its seed"
+      ]
+    },
+    "lab": {
+      "eyebrow": "The home lab",
+      "title": "A bedroom that answers the internet",
+      "body": "This is where the club started: a room with three RTX desktops, a DGX Spark and a couple of laptops, all running open models. Kubernetes moves models between the machines, the club puts them behind one address, and people and agents anywhere send requests in and get tokens back. Friends add their own machines to the same network.",
+      "label": "A bedroom with several computers, a central club server, two other households with one computer each, a person with a laptop and a robot agent. Requests travel to the computers and streams of tokens travel back.",
+      "home": "Home lab",
+      "homeSub": "a bedroom",
+      "clubSub": "routing · access · queue",
+      "friendPlace": "A friend's garage",
+      "sofaPlace": "Someone's living room",
+      "person": "A person, anywhere",
+      "agent": "An agent",
+      "laptop": "laptop",
+      "hint": "drag to turn",
+      "points": [
+        "Your agents get the home lab as an API: voice, pictures, LLMs, anything it runs.",
+        "Kubernetes moves a model to another machine with one change.",
+        "Every household that joins adds GPUs for everyone."
       ]
     },
     "gallery": {
@@ -594,7 +646,14 @@
       "seconds": "{n}s",
       "open": "Open picture",
       "promptLabel": "Prompt",
-      "videoNote": "Video is part of the club too. The video service was offline when this page was made, so there is none here yet."
+      "videoNote": "Video is part of the club too. The video service was offline when this page was made, so there is none here yet.",
+      "facts": {
+        "model": "Model",
+        "seed": "Seed",
+        "gpu": "GPU",
+        "time": "Time",
+        "size": "Size"
+      }
     },
     "picked": {
       "eyebrow": "Picked by the club",
@@ -668,30 +727,33 @@
         "eyebrow": "What it makes",
         "title": "Every kind of signal",
         "body": "Words, pictures, voices, songs, video and 3D shapes all travel the same way: a request goes out, a machine in someone's home answers. Left of the bright line is raw material; right of it is the finished thing.",
-        "label": "Six moving lanes crossing a bright line: loose tokens become words, noise becomes a picture, a row of dots becomes a voice's waveform, a quiet pulse becomes music bars, blank film becomes video frames and a cloud of points becomes a 3D model."
+        "label": "Six moving lanes crossing a bright line: loose tokens become words, random noise is denoised step by step into a picture, a row of dots becomes the waveform of a real voice, a quiet pulse becomes music bars, blank film becomes video frames, and a wireframe of a 3D model fills in as clay and then as a finished surface."
+      },
+      "diffusion": {
+        "eyebrow": "How a picture is made",
+        "title": "Diffusion: from static to a picture, one step at a time",
+        "body": "An image model starts with pure random noise and removes a little of it at each step, guessing at every step what the picture should be. Big shapes settle first, then the detail. This is one of the pictures above, walked back to noise and forward again.",
+        "label": "A square of random coloured noise resolving step by step into a generated picture.",
+        "step": "Step {n} of {total}",
+        "noise": "noise",
+        "picture": "picture",
+        "scrub": "Step"
       },
       "thinking": {
         "eyebrow": "Look inside",
         "title": "Watch a model choose its words",
         "body": "Every word a model writes is picked from alternatives. The club's API returns those odds, so you can see where it was sure and where it was guessing. This is a real answer from a member's machine.",
-        "asked": "Asked",
         "considered": "What it weighed",
-        "hint": "Tap a word to see what else it considered.",
-        "replay": "Replay"
-      },
-      "assemble": {
-        "eyebrow": "In three dimensions",
-        "title": "A flat picture becomes something you can turn",
-        "body": "Give the club one picture and a member's machine builds a whole 3D model from it. These are real results, drawn here as points so they load in a moment.",
-        "label": "Dots lift off a flat picture, fly across and settle into a turning 3D model of it; then the next picture arrives.",
-        "caption": "{triangles} triangles in {seconds}s on {gpu}",
-        "note": "Shown here as {points} points."
+        "hint": "Point at a token, or tap it, to see what else the model weighed.",
+        "replay": "Replay",
+        "lessLikely": "less likely",
+        "moreLikely": "more likely"
       },
       "exchange": {
         "eyebrow": "Who uses it",
         "title": "People and agents ask. Members' machines answer.",
-        "body": "Every request passes through the club, which checks who is asking and finds a machine that is free. The answer comes back the same way.",
-        "label": "A ring of people and agents sending small lights with tails through a central ring to machines, which light up while they work; the answers come back as small pictures of what they are.",
+        "body": "Every request passes through the club, which checks who is asking and finds a machine that is free. The answer comes back the same way, as whatever was asked for: tokens, a picture, a voice, a song, a clip or a shape.",
+        "label": "A round table seen at an angle. People and small robots stand around the edge, computers of different sizes stand nearer the middle, and the club's tower is in the centre. Requests arc from the edge through the centre to a computer; answers come back as a stream of tokens, a picture card, spreading sound waves, musical notes, a film frame or a turning solid.",
         "person": "A person",
         "agent": "An agent",
         "machine": "A member's machine",
@@ -822,5 +884,11 @@
       "tailCut": "{n}s of stray sound cut",
       "tailCutHint": "Sound after the last word that was not speech was removed."
     }
+  },
+  "lightbox": {
+    "details": "Details",
+    "prompt": "Prompt",
+    "copy": "Copy",
+    "copied": "Copied"
   }
 }

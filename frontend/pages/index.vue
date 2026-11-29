@@ -2,17 +2,15 @@
 import { onMounted, ref, computed } from 'vue'
 import { Button } from '@/components/ui/button'
 import {
-  ArrowRight, ArrowDown, Server, Check, MessageCircle, Code2, Bot, Sparkles, CircleCheck, Hammer, Telescope,
+  ArrowRight, ArrowDown, Server, Check, MessageCircle, Code2, Bot, CircleCheck, Hammer, Telescope,
 } from 'lucide-vue-next'
 import { useAuth } from '@/composables/useAuth'
 import { useProviders } from '@/composables/useProviders'
-import { useTheme } from '@/composables/useTheme'
-import { paletteFor, roleColor } from '@/lib/scenes/theme'
 import CodeTabs from '@/components/CodeTabs.vue'
 import SceneStage from '@/components/scenes/SceneStage.vue'
-import { prettyGpuModel } from '@/composables/useMachineForm'
 import showcase from '~/public/showcase/index.json'
 import models from '~/public/scenes/models/index.json'
+import speech from '~/public/scenes/speech-peaks.json'
 
 const { t, tm, rt, locale } = useI18n()
 const localePath = useLocalePath()
@@ -42,40 +40,57 @@ const { data: posts } = await useAsyncData(
   { watch: [locale] },
 )
 
-// Hero wall: real generations (static files, see scripts/showcase). Two rows
-// drifting in opposite directions; the gallery further down has the details.
+// Real generations (static files, see scripts/showcase).
 type Piece = { id: string; kind: string; title: string; thumb?: string; size?: string; gpu?: string | null }
-type Model = { id: string; src: string; image?: string | null; points: number; triangles: number; model: string; gpu?: string | null; seconds?: number | null }
+type Model = { id: string; src: string; wire?: string; image?: string | null; triangles: number; model: string; gpu?: string | null; seconds?: number | null }
 const pictures = (showcase.items as Piece[]).filter((p) => p.kind === 'image' && p.thumb)
-const half = Math.ceil(pictures.length / 2)
-const rows = [pictures.slice(0, half), pictures.slice(half)]
-const heroGpu = prettyGpuModel(pictures[0]?.gpu || 'RTX 4090')
 // The scenes (see frontend/lib/scenes/README.md). Each is loaded on demand.
 const loadSignals = () => import('@/lib/scenes/scenes/signals')
 const loadExchange = () => import('@/lib/scenes/scenes/exchange')
 const loadNetwork = () => import('@/lib/scenes/scenes/network')
-const loadAssemble = () => import('@/lib/scenes/scenes/assemble')
-// Real pictures for the mosaic and film strip. A constant, so the scene is
-// not rebuilt on every render.
+// Real things for the signals scene: generated pictures, one generated 3D
+// model as a light mesh, and the waveform of the spoken clip. A constant, so
+// the scene is not rebuilt on every render.
+const mesh = (models.models as Model[])[0]
 const signalsOptions = {
-  art: pictures.filter((p) => !p.id.startsWith('cover-')).slice(0, 8).map((p) => `/showcase/${p.thumb}`),
-  models: (models.models as Model[]).map((m) => `/scenes/models/${m.src}`),
+  art: pictures.filter((p) => !p.id.startsWith('cover-')).map((p) => `/showcase/${p.thumb}`),
+  mesh: mesh ? `/scenes/models/${mesh.src}` : undefined,
+  wire: mesh?.wire ? `/scenes/models/${mesh.wire}` : undefined,
+  peaks: speech.peaks as number[],
 }
-const lanes = ['text', 'image', 'speech', 'music', 'video', 'shape']
-// Real 3D models from the club, sampled to points (scripts/showcase/mesh_points.py).
-const shapes = models.models as Model[]
-const assembleOptions = { models: shapes.map((m) => ({ src: `/scenes/models/${m.src}`, image: m.image ? `/scenes/models/${m.image}` : null })) }
-const shapeOnShow = ref(0)
-const onAssembleState = (name: string, value: unknown) => {
-  if (name === 'model') shapeOnShow.value = Number(value)
+// Lane names, top to bottom. The picture lane is named for how pictures are made.
+const lanes = ['text', 'diffusion', 'speech', 'music', 'video', 'shape']
+// Posters for the room in the home-lab scene: two tall pictures, two wide.
+const labArt = ['cathedral-of-compute', 'neon-jellyfish', 'koi-crossing', 'rooftop-8bit'].map((id) => `/showcase/${id}-sm.webp`)
+// The exchange scene says where its labels belong; they are drawn here in
+// HTML so they stay sharp and translatable. Positions change every frame, so
+// they are written straight to the elements rather than through Vue.
+const exchangeOptions = {
+  art: pictures.filter((p) => !p.id.startsWith('cover-')).map((p) => `/showcase/${p.thumb}`),
+  mesh: mesh?.wire ? `/scenes/models/${mesh.wire}` : undefined,
 }
-const shape = computed(() => shapes[shapeOnShow.value] ?? shapes[0])
-// The legend under the exchange scene uses the scene's own colours.
-const { isDark } = useTheme()
-const role = computed(() => {
-  const p = paletteFor(isDark.value)
-  return { person: roleColor(p, 'person'), agent: roleColor(p, 'agent'), machine: roleColor(p, 'machine'), private: roleColor(p, 'private') }
-})
+const FIXED_LABELS = ['club', 'machine', 'private', 'person', 'agent']
+const JOB_LABELS = 9
+const labelEls = new Map<string, HTMLElement>()
+const setLabelEl = (key: string, el: unknown) => {
+  if (el) labelEls.set(key, el as HTMLElement)
+  else labelEls.delete(key)
+}
+const jobKinds = ref<string[]>(Array.from({ length: JOB_LABELS }, () => 'text'))
+const onExchangeState = (name: string, value: unknown) => {
+  if (name === 'labels') {
+    for (const l of value as Array<{ key: string; x: number; y: number; show: boolean }>) {
+      const el = labelEls.get(l.key)
+      if (!el) continue
+      el.style.left = `${(l.x * 100).toFixed(2)}%`
+      el.style.top = `${(l.y * 100).toFixed(2)}%`
+      el.style.opacity = l.show ? '1' : '0'
+    }
+  } else if (name === 'kinds') {
+    const kinds = value as string[]
+    if (kinds.some((k, i) => k !== jobKinds.value[i])) jobKinds.value = [...kinds]
+  }
+}
 const households = ref(1)
 const onNetworkState = (name: string, value: unknown) => {
   if (name === 'count') households.value = Number(value)
@@ -180,26 +195,20 @@ const status = computed(() => [
 
 <template>
   <div class="relative overflow-x-clip">
-    <!-- Hero -->
-    <section class="relative pt-14 sm:pt-24">
-      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px] bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.20),transparent_60%)]" />
-      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <div class="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border bg-background/60 px-3 py-1 text-xs shadow-sm backdrop-blur">
-          <span class="relative flex size-2 shrink-0">
-            <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span class="relative inline-flex size-2 rounded-full bg-emerald-500" />
-          </span>
-          <span class="truncate text-muted-foreground">{{ t('landing.hero.badge') }}</span>
-        </div>
-
-        <h1 class="text-[2.6rem] font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl" data-testid="hero-title">
+    <!-- Hero: a wall of phrases with the headline held in the middle -->
+    <section class="relative pt-8 sm:pt-12">
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.20),transparent_60%)]" />
+      <HomePhraseWall :phrases="list('landing.hero.phrases')" :above="2" :rows="5">
+        <h1 class="mx-auto max-w-5xl text-[2.4rem] font-bold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl" data-testid="hero-title">
           {{ t('landing.hero.titleLead') }}
-          <span class="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-400 bg-clip-text text-transparent">
+          <span class="block bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-400 bg-clip-text pb-[0.08em] text-transparent">
             {{ t('landing.hero.titleHighlight') }}
           </span>
         </h1>
+      </HomePhraseWall>
 
-        <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-xl">
+      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <p class="mx-auto mt-8 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-xl">
           {{ t('landing.hero.subtitle') }}
         </p>
 
@@ -210,7 +219,7 @@ const status = computed(() => [
               <ArrowRight class="ml-2 size-4" />
             </Button>
           </NuxtLink>
-          <a href="#signals">
+          <a href="#home-lab">
             <Button size="lg" variant="outline" class="h-12 w-full px-6 text-base sm:w-auto">
               {{ t('landing.hero.secondary') }} <ArrowDown class="ml-2 size-4" />
             </Button>
@@ -233,36 +242,24 @@ const status = computed(() => [
           <ArrowRight class="size-3.5 shrink-0" />
         </NuxtLink>
       </div>
-
-      <!-- A wall of real generations -->
-      <a href="#made-here" class="group mt-12 block space-y-3 sm:mt-16" :aria-label="t('landing.gallery.title')" data-testid="hero-wall">
-        <div
-          v-for="(row, r) in rows"
-          :key="r"
-          class="flex w-max gap-3 hero-row"
-          :class="r % 2 ? 'hero-row-reverse' : ''"
-        >
-          <!-- Each row is repeated once so the drift can loop seamlessly. -->
-          <template v-for="pass in 2" :key="pass">
-            <img
-              v-for="p in row"
-              :key="`${pass}-${p.id}`"
-              :src="`/showcase/${p.thumb}`"
-              :alt="pass === 1 ? p.title : ''"
-              :aria-hidden="pass === 2 ? 'true' : undefined"
-              :loading="r === 0 && pass === 1 ? 'eager' : 'lazy'"
-              decoding="async"
-              :width="Number((p.size || '1x1').split('x')[0])"
-              :height="Number((p.size || '1x1').split('x')[1])"
-              class="h-36 w-auto rounded-xl border object-cover shadow-sm sm:h-52 lg:h-60"
-            />
-          </template>
-        </div>
-      </a>
-      <p class="mt-3 px-4 text-center text-xs text-muted-foreground">
-        <Sparkles class="mr-1 inline size-3" />{{ t('landing.hero.madeOn', { gpu: heroGpu }) }}
-      </p>
     </section>
+
+    <!-- The home lab -->
+    <HomeSceneSection
+      id="home-lab"
+      :eyebrow="t('landing.lab.eyebrow')"
+      :title="t('landing.lab.title')"
+      :body="t('landing.lab.body')"
+    >
+      <HomeLab :art="labArt" :figurine="mesh ? `/scenes/models/${mesh.src}` : undefined" class="h-[24rem] rounded-3xl border sm:h-[40rem]" />
+      <template #notes>
+        <ul class="grid gap-x-6 gap-y-2 text-sm text-muted-foreground sm:grid-cols-3 *:min-w-0">
+          <li v-for="p in list('landing.lab.points')" :key="p" class="flex items-start gap-2">
+            <Check class="mt-0.5 size-4 shrink-0 text-emerald-500" /> <span>{{ p }}</span>
+          </li>
+        </ul>
+      </template>
+    </HomeSceneSection>
 
     <!-- Made here -->
     <HomeShowcaseGallery />
@@ -299,6 +296,15 @@ const status = computed(() => [
       </SceneStage>
     </HomeSceneSection>
 
+    <!-- Diffusion, step by step -->
+    <HomeSceneSection
+      :eyebrow="t('landing.scenes.diffusion.eyebrow')"
+      :title="t('landing.scenes.diffusion.title')"
+      :body="t('landing.scenes.diffusion.body')"
+    >
+      <HomeDiffusionDemo />
+    </HomeSceneSection>
+
     <!-- Watch a model choose its words -->
     <HomeSceneSection
       :eyebrow="t('landing.scenes.thinking.eyebrow')"
@@ -306,32 +312,6 @@ const status = computed(() => [
       :body="t('landing.scenes.thinking.body')"
     >
       <HomeTokenProbabilities />
-    </HomeSceneSection>
-
-    <!-- A picture becomes a 3D model -->
-    <HomeSceneSection
-      v-if="shapes.length"
-      :eyebrow="t('landing.scenes.assemble.eyebrow')"
-      :title="t('landing.scenes.assemble.title')"
-      :body="t('landing.scenes.assemble.body')"
-    >
-      <SceneStage
-        :load="loadAssemble"
-        :options="assembleOptions"
-        :label="t('landing.scenes.assemble.label')"
-        class="h-[32rem] rounded-3xl border sm:h-[34rem]"
-        @state="onAssembleState"
-      >
-        <template #overlay>
-          <p v-if="shape" class="absolute inset-x-4 bottom-3 text-[11px] leading-snug opacity-75 sm:inset-x-6 sm:bottom-5 sm:text-xs" data-testid="assemble-caption">
-            <span class="font-mono uppercase tracking-wider">{{ shape.model }}</span>
-            <span class="mx-1.5">·</span>
-            <span>{{ t('landing.scenes.assemble.caption', { triangles: shape.triangles.toLocaleString(locale), seconds: shape.seconds, gpu: prettyGpuModel(shape.gpu || '') }) }}</span>
-            <span class="mx-1.5">·</span>
-            <span>{{ t('landing.scenes.assemble.note', { points: shape.points.toLocaleString(locale) }) }}</span>
-          </p>
-        </template>
-      </SceneStage>
     </HomeSceneSection>
 
     <!-- People and agents ask; machines answer -->
@@ -342,17 +322,27 @@ const status = computed(() => [
     >
       <SceneStage
         :load="loadExchange"
+        :options="exchangeOptions"
         :label="t('landing.scenes.exchange.label')"
-        class="aspect-square max-h-[40rem] w-full rounded-3xl border sm:aspect-[16/10]"
-      />
-      <template #notes>
-        <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-          <li class="inline-flex items-center gap-2"><span class="size-2.5 rounded-full bg-foreground" /> {{ t('landing.scenes.exchange.person') }}</li>
-          <li class="inline-flex items-center gap-2"><span class="size-2.5 rotate-45" :style="{ background: role.agent }" /> {{ t('landing.scenes.exchange.agent') }}</li>
-          <li class="inline-flex items-center gap-2"><span class="size-3 rounded-[2px] border-2" :style="{ borderColor: role.machine }" /> {{ t('landing.scenes.exchange.machine') }}</li>
-          <li class="inline-flex items-center gap-2"><span class="size-3.5 rounded-full border-2 border-dashed" :style="{ borderColor: role.private }" /> {{ t('landing.scenes.exchange.private') }}</li>
-        </ul>
-      </template>
+        class="aspect-square max-h-[44rem] w-full rounded-3xl border sm:aspect-[16/10]"
+        @state="onExchangeState"
+      >
+        <template #overlay>
+          <span
+            v-for="key in FIXED_LABELS"
+            :key="key"
+            :ref="(el) => setLabelEl(key, el)"
+            class="scene-label rounded-full bg-[var(--scene-ground)]/75 px-2.5 py-1 text-[11px] font-medium backdrop-blur-sm sm:text-xs"
+            :class="key === 'club' ? 'font-semibold sm:text-sm' : ''"
+          >{{ key === 'club' ? 'inference.club' : t(`landing.scenes.exchange.${key}`) }}</span>
+          <span
+            v-for="j in JOB_LABELS"
+            :key="`job${j - 1}`"
+            :ref="(el) => setLabelEl(`job${j - 1}`, el)"
+            class="scene-label is-moving font-mono text-[10px] uppercase tracking-wider sm:text-[11px]"
+          >{{ t(`landing.kinds.${jobKinds[j - 1] === 'image' ? 'image' : jobKinds[j - 1]}`) }}</span>
+        </template>
+      </SceneStage>
     </HomeSceneSection>
 
     <!-- Three ways in -->
@@ -511,22 +501,18 @@ const status = computed(() => [
 </template>
 
 <style scoped>
-/* The hero wall: two rows drifting slowly in opposite directions. Each row
-   holds its pictures twice, so shifting by half its width loops cleanly. */
-.hero-row {
-  animation: hero-drift 70s linear infinite;
+/* A label pinned to a point in a scene: centred on it, and a little above. */
+.scene-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  transition: opacity 0.25s;
 }
-.hero-row-reverse {
-  animation-direction: reverse;
-}
-.group:hover .hero-row {
-  animation-play-state: paused;
-}
-@keyframes hero-drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - 0.375rem)); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-row { animation: none; }
+.scene-label.is-moving {
+  transform: translate(-50%, -190%);
+  text-shadow: 0 1px 6px var(--scene-ground), 0 0 2px var(--scene-ground);
 }
 </style>

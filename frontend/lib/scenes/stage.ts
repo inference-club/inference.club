@@ -292,138 +292,38 @@ export function sparks(ctx: StageContext, count: number, opts: { hard?: number; 
 }
 
 /**
- * A generated 3D model as a coloured point cloud (see
- * scripts/showcase/mesh_points.py). Positions span -1..1 on the model's
- * longest side, Y up; colours are linear RGB. Null if it cannot be loaded.
+ * A generated 3D model as a light mesh (see scripts/showcase/scene_assets.py).
+ * Positions span -1..1 on the model's longest side, Y up; every vertex has
+ * the colour of the model's own texture there. Null if it cannot be loaded.
  */
-export interface PointModel { count: number; positions: Float32Array; colors: Float32Array }
-export async function loadPoints(url: string, limit = Infinity): Promise<PointModel | null> {
+export async function loadMesh(THREE: typeof T, url: string): Promise<T.BufferGeometry | null> {
   try {
     const res = await fetch(url)
     if (!res.ok) return null
     const buf = await res.arrayBuffer()
     const view = new DataView(buf)
-    if (view.getUint32(0, true) !== 0x54504349) return null // "ICPT"
-    const total = view.getUint32(4, true)
-    const count = Math.min(total, limit)
-    const positions = new Float32Array(count * 3)
-    const colors = new Float32Array(count * 3)
-    for (let i = 0; i < count * 3; i++) {
-      positions[i] = view.getInt16(8 + i * 2, true) / 32767
-      const c = view.getUint8(8 + total * 6 + i) / 255
+    if (view.getUint32(0, true) !== 0x534d4349) return null // "ICMS"
+    const nv = view.getUint32(4, true)
+    const nt = view.getUint32(8, true)
+    const positions = new Float32Array(nv * 3)
+    const colors = new Float32Array(nv * 3)
+    for (let i = 0; i < nv * 3; i++) {
+      positions[i] = view.getInt16(12 + i * 2, true) / 32767
+      const c = view.getUint8(12 + nv * 6 + i) / 255
       colors[i] = c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
     }
-    return { count, positions, colors }
+    const at = 12 + nv * 9
+    const wide = nv > 65535
+    const index = wide ? new Uint32Array(nt * 3) : new Uint16Array(nt * 3)
+    for (let i = 0; i < nt * 3; i++) index[i] = wide ? view.getUint32(at + i * 4, true) : view.getUint16(at + i * 2, true)
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+    geo.setIndex(new THREE.BufferAttribute(index, 1))
+    geo.computeVertexNormals()
+    return geo
   } catch {
     return null
-  }
-}
-
-/**
- * A point model that can build itself and fall apart. Every point has a place
- * in the model and a place in a loose "raw" cloud (a shell around the model,
- * or a flat sheet somewhere else); `build` moves points from one to the other,
- * lowest first. Place and size it with `object.position` and `object.scale`.
- */
-export interface ModelCloud {
-  object: T.Points
-  /** 0 = all raw, 1 = fully built. */
-  build(v: number): void
-  /** 0 = whole, 1 = blown away. */
-  dissolve(v: number): void
-  /** Turn about the vertical axis (radians). */
-  turn(angle: number): void
-  /** Seconds, to keep the raw cloud drifting. */
-  time(t: number): void
-  /** The raw cloud as a flat sheet centred at `x,y,z` (model units), `w` by `h`. */
-  sheet(x: number, y: number, z: number, w: number, h: number): void
-}
-export function modelCloud(
-  ctx: StageContext,
-  model: PointModel,
-  /** `tint` colours raw points; pass null to keep each point's own colour. */
-  opts: { size?: number; tint?: string | null; seed?: number } = {},
-): ModelCloud {
-  const { THREE } = ctx
-  const rnd = seeded(opts.seed ?? 11)
-  const seeds = new Float32Array(model.count * 3)
-  for (let i = 0; i < seeds.length; i++) seeds[i] = rnd()
-  const geo = ctx.keep(new THREE.BufferGeometry())
-  geo.setAttribute('position', new THREE.BufferAttribute(model.positions, 3))
-  geo.setAttribute('color', new THREE.BufferAttribute(model.colors, 3))
-  geo.setAttribute('seed', new THREE.BufferAttribute(seeds, 3))
-  const u = {
-    uBuild: { value: 1 }, uGone: { value: 0 }, uAngle: { value: 0 }, uTime: { value: 0 },
-    uSize: { value: opts.size ?? 0.03 }, uTint: { value: new THREE.Color(opts.tint ?? ctx.palette.pink) }, uTintAmt: { value: opts.tint === null ? 0 : 1 },
-    uSheet: { value: 0 }, uFrom: { value: new THREE.Vector3() }, uSpread: { value: new THREE.Vector2(1, 1) },
-    uScale: { value: 1 }, uPersp: { value: 0 },
-    // At night, a little light on every point so dark parts of a model still read.
-    uLift: { value: new THREE.Color(ctx.palette.dim).multiplyScalar(ctx.palette.additive ? 0.16 : 0) },
-  }
-  const mat = ctx.keep(new THREE.ShaderMaterial({
-    uniforms: u,
-    vertexShader: `
-      attribute vec3 color; attribute vec3 seed;
-      uniform float uBuild, uGone, uAngle, uTime, uSize, uSheet, uScale, uPersp, uTintAmt;
-      uniform vec3 uTint, uFrom, uLift; uniform vec2 uSpread;
-      varying vec3 vColor; varying float vAlpha;
-      vec3 turnY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x + s * p.z, p.y, c * p.z - s * p.x); }
-      void main() {
-        // Lower points arrive first, with some shuffle so it is not a hard edge.
-        float order = 0.6 * (position.y * 0.5 + 0.5) + 0.4 * seed.z;
-        float x = clamp((uBuild * 1.45 - order) / 0.45, 0.0, 1.0);
-        float p = 1.0 - pow(1.0 - x, 3.0);                        // leave quickly, land softly
-        vec3 target = turnY(position, uAngle);
-        vec3 shell = turnY(normalize(seed - 0.5 + 0.001) * (0.85 + 0.6 * seed.x), uTime * (0.25 + 0.5 * seed.y));
-        vec3 sheet = uFrom + vec3((seed.x - 0.5) * uSpread.x, (seed.y - 0.5) * uSpread.y, 0.0);
-        vec3 raw = mix(shell, sheet, uSheet);
-        vec3 pos = mix(raw, target, p);
-        pos.z += sin(p * 3.14159) * 0.35 * uSheet;                 // fly in an arc towards the viewer
-        float gone = smoothstep(0.0, 1.0, uGone * 1.5 - seed.y * 0.5);
-        pos += gone * vec3(seed.x - 0.5, 0.25 + seed.z, seed.y - 0.5) * 2.4;
-        vec4 mv = modelViewMatrix * vec4(pos, 1.0);
-        gl_Position = projectionMatrix * mv;
-        float world = uSize * length(modelMatrix[0].xyz) * mix(0.6, 1.0, smoothstep(0.6, 1.0, p)) * (1.0 - 0.5 * gone);
-        gl_PointSize = max(1.5, world * uScale * mix(1.0, 1.0 / max(0.001, -mv.z), uPersp));
-        float depth = 0.74 + 0.26 * clamp(target.z * 0.9 + 0.5, 0.0, 1.0); // nearer points a little brighter
-        vColor = mix(mix(color, uTint, uTintAmt), (color + uLift) * depth, smoothstep(0.5, 1.0, p));
-        // On a sheet, a point shows only from just before it lifts off.
-        float lifted = mix(1.0, smoothstep(-0.03, 0.0, uBuild * 1.45 - order), uSheet);
-        vAlpha = mix(0.6, 1.0, p) * (1.0 - gone) * lifted;
-      }`,
-    fragmentShader: `
-      varying vec3 vColor; varying float vAlpha;
-      void main() {
-        float d = length(gl_PointCoord - 0.5) * 2.0;
-        if (d > 1.0 || vAlpha < 0.02) discard;
-        gl_FragColor = vec4(vColor, vAlpha * smoothstep(1.0, 0.7, d));
-        #include <colorspace_fragment>
-      }`,
-    transparent: true,
-  }))
-  const object = new THREE.Points(geo, mat)
-  object.frustumCulled = false
-  const size = new THREE.Vector2()
-  object.onBeforeRender = (renderer, _scene, camera) => {
-    renderer.getDrawingBufferSize(size)
-    const persp = camera as T.PerspectiveCamera
-    const flat = camera as T.OrthographicCamera
-    u.uPersp.value = persp.isPerspectiveCamera ? 1 : 0
-    u.uScale.value = persp.isPerspectiveCamera
-      ? size.y / (2 * Math.tan((persp.fov * Math.PI) / 360))
-      : size.y / (flat.top - flat.bottom)
-  }
-  return {
-    object,
-    build: (v) => { u.uBuild.value = v },
-    dissolve: (v) => { u.uGone.value = v },
-    turn: (a) => { u.uAngle.value = a },
-    time: (t) => { u.uTime.value = t },
-    sheet: (x, y, z, w, h) => {
-      u.uSheet.value = 1
-      u.uFrom.value.set(x, y, z)
-      u.uSpread.value.set(w, h)
-    },
   }
 }
 
