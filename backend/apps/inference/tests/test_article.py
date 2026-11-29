@@ -47,6 +47,18 @@ def test_html_metadata_and_main_text():
     assert "redundancy" in text and "climb the stairs" in text
 
 
+def test_nested_list_items_are_separate_sentences():
+    # A real page (a blog post's list of pipeline steps) read as
+    # "Summarization + script generationSend content to gpt-oss." before.
+    html = ("<html><body><main><article><p>The steps are below, one after another, as a list.</p>"
+            "<ol><li><p><strong>Summarization + script generation</strong></p><ul>"
+            "<li>Send content to gpt-oss, my local large language model.</li>"
+            "<li>Summarize the article</li></ul></li></ol></article></main></body></html>")
+    items = [b.text for b in extract_html(html, "https://blog.example/post").blocks if b.kind == "item"]
+    assert items == ["Summarization + script generation. Send content to gpt-oss, my local large language model. "
+                     "Summarize the article"]
+
+
 def test_html_leaves_out_page_furniture():
     text = " ".join(b.text for b in extract_html(PAGE, "https://harbour.example/x").blocks)
     for junk in ("navigation paragraph", "Subscribe to our newsletter", "Share this article", "Related:", "Copyright"):

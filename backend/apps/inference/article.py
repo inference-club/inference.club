@@ -141,6 +141,8 @@ def _resolve_hacker_news(url: str) -> tuple[str, str]:
 _SKIP = {"script", "style", "noscript", "template", "svg", "nav", "footer", "aside", "form",
          "button", "iframe", "figure", "figcaption", "select", "dialog", "menu"}
 _VOID = {"br", "img", "hr", "input", "meta", "link", "source", "wbr", "area", "base", "col", "embed", "track"}
+# Block tags met inside a block already being read: each starts a new sentence.
+_INNER_BREAKS = {"p", "li", "ul", "ol", "div", "blockquote", "pre", "h1", "h2", "h3", "h4", "h5", "h6", "dd", "dt"}
 _BLOCKS = {"p": "paragraph", "blockquote": "quote", "li": "item", "pre": "paragraph",
            "h1": "heading", "h2": "heading", "h3": "heading", "h4": "heading"}
 # Class/id hints for page furniture that sits inside the main container.
@@ -199,6 +201,8 @@ class _Reader(HTMLParser):
             self.containers[self._ids] = tag
         if self._skip == 0 and tag in _BLOCKS and self._cur is None:
             self._cur, self._cur_kind, self._cur_depth = [], _BLOCKS[tag], len(self._stack)
+        elif self._cur is not None and tag in _INNER_BREAKS:
+            self._cur.append("\n")  # a nested list item or paragraph: its own sentence
 
     def _stack_has(self, tag):
         return any(t == tag for t, _, _ in self._stack)
@@ -213,6 +217,8 @@ class _Reader(HTMLParser):
             if self._stack[i][0] == tag:
                 if self._cur is not None and i + 1 <= self._cur_depth:
                     self._flush()
+                elif self._cur is not None and tag in _INNER_BREAKS:
+                    self._cur.append("\n")
                 for _, _, noisy in self._stack[i:]:
                     if noisy:
                         self._skip -= 1
@@ -220,7 +226,15 @@ class _Reader(HTMLParser):
                 break
 
     def _flush(self):
-        text = re.sub(r"\s+", " ", "".join(self._cur or [])).strip()
+        # Nested blocks (a list inside a list item, a paragraph inside a
+        # quote) were glued to each other ("generationSend content"); each
+        # one ends a sentence instead.
+        parts = [re.sub(r"\s+", " ", p).strip() for p in "".join(self._cur or []).split("\n")]
+        text = ""
+        for part in (p for p in parts if p):
+            if text:
+                text += (" " if text[-1] in ".!?:;" else ". ")
+            text += part
         if text:
             path = tuple(i for t, i, _ in self._stack[: self._cur_depth - 1] if i in self.containers)
             self.blocks.append((path, self._cur_kind, text))

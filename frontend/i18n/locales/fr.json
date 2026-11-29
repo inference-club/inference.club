@@ -789,6 +789,30 @@
       },
       "tailCut": "{n} s de bruit coupé",
       "tailCutHint": "Un son après le dernier mot, qui n'était pas de la parole, a été retiré."
+    },
+    "check": {
+      "title": "Comment cette prise a été vérifiée",
+      "kept": "{kept} s gardées sur {from} s",
+      "heard": "Ce que la reconnaissance vocale a entendu",
+      "missed": "Manqué",
+      "extra": "Entendu mais absent du texte",
+      "pace": "{n} mots/s",
+      "cut": {
+        "lead": "début coupé",
+        "pause": "pause raccourcie | {n} pauses raccourcies",
+        "tail": "fin coupée",
+        "stray": "bruit parasite coupé"
+      },
+      "coverage": "{n} % des mots entendus"
+    },
+    "made": {
+      "title": "Comment elle a été faite",
+      "takes": "Prises enregistrées",
+      "retakes": "({n} reprise) | ({n} reprises)",
+      "silence": "Silence coupé",
+      "stray": "Bruit parasite coupé",
+      "score": "Note moyenne",
+      "lexicon": "Prononciations utilisées"
     }
   },
   "lightbox": {

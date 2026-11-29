@@ -789,6 +789,30 @@
       },
       "tailCut": "잡음 {n}초 제거",
       "tailCutHint": "마지막 단어 뒤에 들어간, 말소리가 아닌 소리를 잘라냈습니다."
+    },
+    "check": {
+      "title": "이 테이크의 검사 내용",
+      "kept": "{from}초 중 {kept}초 사용",
+      "heard": "음성 인식이 들은 내용",
+      "missed": "놓침",
+      "extra": "원고에 없는 단어",
+      "pace": "초당 {n}단어",
+      "cut": {
+        "lead": "앞부분 자름",
+        "pause": "쉼 줄임 | 쉼 {n}곳 줄임",
+        "tail": "끝부분 자름",
+        "stray": "잡음 자름"
+      },
+      "coverage": "단어 {n}% 들림"
+    },
+    "made": {
+      "title": "제작 내역",
+      "takes": "녹음한 테이크",
+      "retakes": "(재녹음 {n}회) | (재녹음 {n}회)",
+      "silence": "자른 무음",
+      "stray": "자른 잡음",
+      "score": "평균 점수",
+      "lexicon": "사용한 발음"
     }
   },
   "lightbox": {

@@ -789,6 +789,30 @@
       },
       "tailCut": "已剪掉 {n} 秒杂音",
       "tailCutHint": "已去除最后一个词之后不是人声的声音。"
+    },
+    "check": {
+      "title": "这条录音的检查结果",
+      "kept": "{from} 秒中保留 {kept} 秒",
+      "heard": "语音识别听到的内容",
+      "missed": "漏读",
+      "extra": "听到但不在稿中",
+      "pace": "每秒 {n} 词",
+      "cut": {
+        "lead": "剪掉开头",
+        "pause": "缩短停顿 | 缩短 {n} 处停顿",
+        "tail": "剪掉结尾",
+        "stray": "剪掉杂音"
+      },
+      "coverage": "听到 {n}% 的词"
+    },
+    "made": {
+      "title": "制作明细",
+      "takes": "录制条数",
+      "retakes": "(重录 {n} 次) | (重录 {n} 次)",
+      "silence": "剪掉的静音",
+      "stray": "剪掉的杂音",
+      "score": "平均分",
+      "lexicon": "使用的读音"
     }
   },
   "lightbox": {

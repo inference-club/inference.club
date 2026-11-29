@@ -789,6 +789,30 @@
       },
       "tailCut": "{n} s de ruido recortado",
       "tailCutHint": "Se quitó un sonido tras la última palabra que no era voz."
+    },
+    "check": {
+      "title": "Cómo se comprobó esta toma",
+      "kept": "{kept}s conservados de {from}s",
+      "heard": "Lo que oyó el reconocimiento de voz",
+      "missed": "Omitido",
+      "extra": "Oído pero no está en el guion",
+      "pace": "{n} palabras/s",
+      "cut": {
+        "lead": "inicio recortado",
+        "pause": "pausa acortada | {n} pausas acortadas",
+        "tail": "final recortado",
+        "stray": "sonido suelto recortado"
+      },
+      "coverage": "{n}% de las palabras oídas"
+    },
+    "made": {
+      "title": "Cómo se hizo",
+      "takes": "Tomas grabadas",
+      "retakes": "({n} repetición) | ({n} repeticiones)",
+      "silence": "Silencio recortado",
+      "stray": "Sonido suelto recortado",
+      "score": "Nota media",
+      "lexicon": "Pronunciaciones usadas"
     }
   },
   "lightbox": {

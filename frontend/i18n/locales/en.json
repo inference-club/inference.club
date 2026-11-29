@@ -883,6 +883,30 @@
       },
       "tailCut": "{n}s of stray sound cut",
       "tailCutHint": "Sound after the last word that was not speech was removed."
+    },
+    "check": {
+      "title": "How this take was checked",
+      "kept": "{kept}s kept of {from}s",
+      "heard": "What speech recognition heard",
+      "missed": "Missed",
+      "extra": "Heard but not in the script",
+      "pace": "{n} words/s",
+      "cut": {
+        "lead": "lead-in cut",
+        "pause": "pause shortened | {n} pauses shortened",
+        "tail": "tail cut",
+        "stray": "stray sound cut"
+      },
+      "coverage": "{n}% of words heard"
+    },
+    "made": {
+      "title": "How it was made",
+      "takes": "Takes voiced",
+      "retakes": "({n} retake) | ({n} retakes)",
+      "silence": "Silence cut",
+      "stray": "Stray sound cut",
+      "score": "Average check",
+      "lexicon": "Pronunciations used"
     }
   },
   "lightbox": {

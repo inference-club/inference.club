@@ -339,6 +339,10 @@ if CELERY_TASK_ALWAYS_EAGER:
     ASYNC_ENABLED = True
 CELERY_TASK_EAGER_PROPAGATES = True
 CELERY_TASK_ACKS_LATE = True
+# With late acks, Redis hands an unacknowledged task to another worker after
+# the visibility timeout (default one hour). A long narration ran twice; keep
+# the timeout above the longest job.
+CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 12 * 3600}
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1  # one heavy job at a time per worker slot
 CELERY_TASK_TRACK_STARTED = True
 CELERY_TIMEZONE = "UTC"
