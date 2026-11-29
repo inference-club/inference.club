@@ -1,0 +1,85 @@
+{
+  "name": "moving-pictures",
+  "visibility": "PRIVATE",
+  "image_model": "flux-3-image-klein-fp8",
+  "music_model": "acestep-v15-turbo",
+  "video_model": "ltx-2",
+  "clips": {
+    "collection": "Moving Pictures",
+    "description": "A picture first, then five seconds of it coming to life.",
+    "items": [
+      {
+        "id": "mp-paper-boat",
+        "title": "Paper boat",
+        "image": "Cut-paper diorama of a tiny paper boat on layered blue paper waves under a paper moon, visible paper edges and soft shadows between layers, studio lighting",
+        "motion": "The paper waves slide left and right in layers like a toy theatre, the paper boat bobs up and down, the moon sways slightly on its string, static camera"
+      },
+      {
+        "id": "mp-lighthouse",
+        "title": "Lighthouse in a storm",
+        "image": "Dramatic oil painting of a lighthouse on a black rock in a storm at night, thick impasto brush strokes, huge green waves, one warm beam of light",
+        "motion": "Waves crash against the rock and throw spray, the lighthouse beam sweeps slowly across the rain, clouds roll overhead, the camera holds steady"
+      },
+      {
+        "id": "mp-koi",
+        "title": "Koi pond",
+        "image": "Top-down photograph of orange and white koi in a dark pond with floating maple leaves and lily pads, crisp detail, dappled sunlight on the water",
+        "motion": "The koi swim in slow curves under the surface, ripples spread from a falling leaf, sunlight shimmers on the water, top-down static camera"
+      },
+      {
+        "id": "mp-neon-ramen",
+        "title": "Ramen at midnight",
+        "image": "Cinematic close-up of a steaming bowl of ramen on a wet counter at a night stall, pink and teal neon reflections, shallow depth of field, rain behind",
+        "motion": "Steam curls up from the bowl, rain falls in the blurred background, neon signs flicker, the camera pushes in very slowly"
+      },
+      {
+        "id": "mp-felt-fox",
+        "title": "Felt fox",
+        "image": "Needle-felted wool fox sitting in a felt forest of felt mushrooms and trees, fuzzy fibres visible, soft warm light, miniature set photography",
+        "motion": "The felt fox turns its head and blinks, its tail swishes, tiny wool flecks drift in the light, stop-motion feel, static camera"
+      },
+      {
+        "id": "mp-astronaut-garden",
+        "title": "Orbital greenhouse",
+        "image": "Photoreal astronaut floating inside a round space station greenhouse full of tomato vines, Earth visible through a large window, soft daylight",
+        "motion": "The astronaut drifts gently and reaches for a tomato, leaves sway in the air flow, Earth rotates slowly in the window, floating water droplets pass by"
+      },
+      {
+        "id": "mp-ink-crane",
+        "title": "Ink crane",
+        "image": "Sumi-e ink wash painting of a crane standing in a misty marsh with reeds, on textured rice paper, bold black strokes and pale grey washes, a red seal in the corner",
+        "motion": "The crane spreads its wings and lifts off, ink mist drifts across the marsh, the reeds bend in the wind, the painting style stays ink on paper"
+      },
+      {
+        "id": "mp-pixel-train",
+        "title": "Night train",
+        "image": "16-bit pixel art of a train crossing a tall stone viaduct at night, starry sky, lit windows, pine forest below, limited palette",
+        "motion": "The train rolls across the viaduct from left to right, its window lights flicker, stars twinkle, smoke puffs from the engine, pixel art style kept"
+      },
+      {
+        "id": "mp-desert-balloons",
+        "title": "Balloons over the dunes",
+        "image": "Wide aerial photograph of a dozen colourful hot air balloons over orange sand dunes at sunrise, long shadows, clear sky",
+        "motion": "The balloons drift slowly to the right and rise, their shadows slide over the dunes, burners flare briefly, a slow aerial glide forward"
+      },
+      {
+        "id": "mp-clockmaker",
+        "title": "Clockmaker's bench",
+        "image": "Macro photograph of an open brass pocket watch on a wooden workbench among tiny screws and tweezers, warm desk lamp, dust in the air",
+        "motion": "The gears inside the watch turn and the balance wheel swings back and forth, the second hand ticks, dust floats through the lamp light, slow macro slide"
+      },
+      {
+        "id": "mp-jellyfish",
+        "title": "Jellyfish hall",
+        "image": "Glowing jellyfish drifting in a dark aquarium tank, long trailing tentacles, deep blue water, silhouettes of two visitors watching in the foreground",
+        "motion": "The jellyfish pulse and drift upward, tentacles trail and curl, light ripples across the tank, the visitors stay still"
+      },
+      {
+        "id": "mp-server-snow",
+        "title": "Rack in the snow",
+        "image": "A single server rack standing alone in a snowy pine forest at blue hour, its green and amber lights glowing, cables disappearing under the snow, cinematic photograph",
+        "motion": "Snow falls steadily, the rack lights blink in sequence, warm air shimmers above the rack and melts flakes, the camera circles slowly"
+      }
+    ]
+  }
+}

@@ -30,6 +30,7 @@ kept in ~/.config/inference-club/batches/. Standard library only.
 """
 
 import argparse
+import base64
 import json
 import os
 import sys
@@ -110,12 +111,21 @@ def flatten(m):
     eds = m.get("edits") or {}
     for e in eds.get("items", []):
         out.append({**e, "kind": "edit", "group": eds.get("collection", "Remixes"), "about": eds.get("description", "")})
+    clips = m.get("clips") or {}
+    for c in clips.get("items", []):
+        group, about = clips.get("collection", "Moving Pictures"), clips.get("description", "")
+        out.append({"id": c["id"], "kind": "image", "group": group, "about": about, "title": c["title"],
+                    "prompt": c["image"], "size": c.get("size", "1344x768")})
+        out.append({"id": f"{c['id']}-video", "kind": "video", "group": group, "about": about, "source": c["id"],
+                    "title": f"{c['title']} (moving)", "prompt": c["motion"], "duration": c.get("duration", 5),
+                    "width": c.get("width", 1024), "height": c.get("height", 576)})
     for n in (m.get("narrations") or {}).get("items", []):
         out.append({**n, "kind": "narration", "group": "narrations"})
     return out
 
 
-KIND_WORDS = {"images": {"image"}, "edits": {"edit"}, "music": {"song", "cover"}, "narrations": {"narration"}}
+KIND_WORDS = {"images": {"image"}, "edits": {"edit"}, "music": {"song", "cover"}, "narrations": {"narration"},
+              "videos": {"video"}}
 
 
 def wanted(items, only):
@@ -127,7 +137,7 @@ def wanted(items, only):
     # A song needs its cover, and an edit its source picture.
     ids = {i["id"] for i in keep}
     for i in list(keep):
-        need = f"{i['id']}-cover" if i["kind"] == "song" else i.get("source") if i["kind"] == "edit" else None
+        need = f"{i['id']}-cover" if i["kind"] == "song" else i.get("source") if i["kind"] in ("edit", "video") else None
         if need and need not in ids:
             keep.insert(0, next(x for x in items if x["id"] == need))
             ids.add(need)
@@ -208,6 +218,22 @@ def submit(m, club, state, item):
     return int(job)
 
 
+def submit_video(m, club, state, item):
+    """Queue a video that starts from a finished picture. Returns the job id."""
+    blob = club.call("GET", state.get(item["source"])["url"], raw=True)
+    key = f"batch:{m['name']}:{item['id']}:{state.get(item['id']).get('try', 0)}"
+    r = club.call("POST", "/v1/videos/generations", {
+        "model": m.get("video_model", "ltx-2"), "prompt": item["prompt"],
+        "image": "data:image/png;base64," + base64.b64encode(blob).decode(),
+        "duration": item["duration"], "width": item["width"], "height": item["height"],
+        "async": True, "delivery": "url", "visibility": m.get("visibility", "PRIVATE"), "collection": item["group"],
+    }, headers={"Idempotency-Key": key})
+    job = r.get("job_id") or r.get("id") or r.get("request_id")
+    if not job:
+        raise RuntimeError(f"no job id in {str(r)[:200]}")
+    return int(job)
+
+
 def finish(club, state, item, job):
     """A finished job: give it its title; attach a song's cover."""
     rid = job["id"]
@@ -218,7 +244,7 @@ def finish(club, state, item, job):
             club.call("PATCH", f"/api/inference/requests/{rid}/cover/", {"cover_request_id": cover["request"]})
         else:
             return False  # come back when the cover exists
-    state.set(item["id"], status="done", request=rid, url=(job.get("image_urls") or [None])[0])
+    state.set(item["id"], status="done", request=rid, url=(job.get("image_urls") or [None])[0] or job.get("video_url"))
     return True
 
 
@@ -252,7 +278,7 @@ def cmd_run(m, items, club, state):
     while True:
         st = lambda i: state.get(i["id"]).get("status")  # noqa: E731
         # 1) top up the queue
-        outstanding = [i for i in items if i["kind"] in queued_kinds and st(i) == "queued"]
+        outstanding = [i for i in items if i["kind"] in queued_kinds + ("video",) and st(i) == "queued"]
         for item in items:
             if len(outstanding) >= WINDOW:
                 break
@@ -266,6 +292,18 @@ def cmd_run(m, items, club, state):
                 state.set(item["id"], status="queued", job=job)
                 outstanding.append(item)
                 say(f"  queued  {item['kind']:5} {item['id']} (job {job})")
+        # videos whose first frame exists
+        for item in items:
+            if item["kind"] == "video" and st(item) in (None, "retry") and state.get(item["source"]).get("status") == "done":
+                try:
+                    job = submit_video(m, club, state, item)
+                except RuntimeError as e:
+                    say(f"  FAIL  submit {item['id']}: {str(e)[:160]}")
+                    state.set(item["id"], status="failed", error=str(e)[:200])
+                    continue
+                state.set(item["id"], status="queued", job=job)
+                outstanding.append(item)
+                say(f"  queued  video {item['id']} (job {job})")
         # 2) collect what has finished
         for item in outstanding:
             job = club.call("GET", f"/v1/jobs/{state.get(item['id'])['job']}")
@@ -315,7 +353,7 @@ def cmd_run(m, items, club, state):
                     state.set(nxt["id"], status="failed", error=str(e)[:200])
         # done?
         waiting = [i for i in items if st(i) in (None, "queued", "narrating", "retry")
-                   and not (i["kind"] == "edit" and state.get(i["source"]).get("status") == "failed")]
+                   and not (i["kind"] in ("edit", "video") and state.get(i["source"]).get("status") == "failed")]
         if not waiting:
             break
         time.sleep(8)
