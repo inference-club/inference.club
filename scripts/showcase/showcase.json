@@ -209,10 +209,11 @@
     {
       "id": "probabilities",
       "kind": "logprobs",
-      "title": "What a porch light is for",
+      "title": "Why run it at home",
       "model": "nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-nvfp4",
       "seed": 11,
-      "prompt": "In one short sentence, say what a porch light is for."
+      "prompt": "In two short sentences, say why someone would run AI models on their own graphics card at home.",
+      "max_tokens": 90
     }
   ]
 }

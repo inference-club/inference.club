@@ -116,7 +116,7 @@ def generate(club, item):
         # the alternatives it weighed; the homepage animates this.
         r = club.call("POST", "/v1/chat/completions", {
             "model": item["model"], "seed": item["seed"], "temperature": 0.8,
-            "max_tokens": 40, "logprobs": True, "top_logprobs": 5,
+            "max_tokens": item.get("max_tokens", 40), "logprobs": True, "top_logprobs": 5,
             "messages": [{"role": "user", "content": item["prompt"]}],
             "chat_template_kwargs": {"enable_thinking": False}, **share})
         import math
@@ -125,6 +125,8 @@ def generate(club, item):
              "alts": [{"t": x["token"], "p": round(math.exp(x["logprob"]), 4)}
                       for x in t.get("top_logprobs", [])[:5]]}
             for t in (r["choices"][0].get("logprobs") or {}).get("content") or []
+            # End-of-turn markers are the server's, not part of the answer.
+            if not (t["token"].startswith("<|") and t["token"].endswith("|>"))
         ]
         newest = club.call("GET", "/api/inference/requests/?limit=1&type=LLM")["results"][0]
         return str(newest["id"]), None, json.dumps(tokens, ensure_ascii=False)

@@ -471,13 +471,45 @@
       "speech": "Voz",
       "listen": "Transcripción",
       "text": "Texto",
-      "shape": "3D"
+      "shape": "3D",
+      "diffusion": "Difusión"
     },
     "hero": {
-      "badge": "Funcionando ahora mismo en GPU caseras",
-      "titleLead": "IA hecha en",
-      "titleHighlight": "las GPU de tus vecinos",
-      "subtitle": "inference.club es una red de tarjetas gráficas en casas particulares. Los miembros comparten modelos abiertos de chat, imágenes, música, vídeo y voz tras una sola dirección, para personas y para agentes.",
+      "titleLead": "La frontera de la IA local,",
+      "titleHighlight": "en hardware que es tuyo",
+      "subtitle": "Inference Club es una red de inferencia distribuida construida sobre hardware de consumo. Lleva la IA local a la nube: modelos abiertos para LLM, imágenes, música, vídeo y voz, detrás de una sola API para personas y agentes.",
+      "phrases": [
+        "Tus GPU. *Una sola API.*",
+        "La nube es el ordenador de otro. *Sé tú ese otro.*",
+        "Modelos abiertos, *hardware de casa*.",
+        "Trae una GPU. *Únete al club.*",
+        "IA local, *accesible desde cualquier lugar*.",
+        "Dale a tus agentes *un laboratorio en casa*.",
+        "Inferencia, *en casa*.",
+        "Tokens desde *el cuarto de invitados*.",
+        "Una dirección para *todos los modelos que ejecutas*.",
+        "LLM, imágenes, música, vídeo, *voz*.",
+        "Hecho en *hardware de consumo*.",
+        "*Kubernetes* para el rack del dormitorio.",
+        "Mueve un modelo a otra máquina *en un minuto*.",
+        "Las GPU de tus amigos *también están paradas*.",
+        "*Sin centro de datos.*",
+        "Semillas guardadas. *Resultados repetibles.*",
+        "Una API compatible con OpenAI *delante de tus propias tarjetas*.",
+        "Hecho para *laboratorios caseros*.",
+        "MCP para tus agentes. *VRAM desde tu escritorio.*",
+        "La frontera son *los pesos abiertos*.",
+        "Comparte cómputo, *no credenciales*.",
+        "Ejecútalo *donde vives*.",
+        "Una red de inferencia *distribuida*.",
+        "Máquinas pequeñas, *modelos serios*.",
+        "De una 4090 a una Spark *y a un portátil*.",
+        "Privado por defecto. *Compartido cuando tú digas.*",
+        "*Agentes bienvenidos.*",
+        "Tu tailnet, *tus modelos*.",
+        "Más gente, *más GPU*, más modelos.",
+        "IA local, *pero con amigos*."
+      ],
       "primary": "Empieza a crear",
       "primaryMember": "Abrir el panel",
       "secondary": "Mira lo que hace",
@@ -486,6 +518,26 @@
         "Funciona con el SDK de OpenAI",
         "Servidor MCP incluido",
         "Cada resultado guarda su semilla"
+      ]
+    },
+    "lab": {
+      "eyebrow": "El laboratorio en casa",
+      "title": "Un dormitorio que responde a internet",
+      "body": "Aquí empezó el club: una habitación con tres equipos RTX, una DGX Spark y un par de portátiles, todos ejecutando modelos abiertos. Kubernetes mueve los modelos entre las máquinas, el club las pone detrás de una sola dirección, y personas y agentes de cualquier lugar envían solicitudes y reciben tokens. Los amigos añaden sus propias máquinas a la misma red.",
+      "label": "Un dormitorio con varios ordenadores, un servidor central del club, otros dos hogares con un ordenador cada uno, una persona con un portátil y un agente robot. Las solicitudes viajan a los ordenadores y vuelven flujos de tokens.",
+      "home": "Laboratorio en casa",
+      "homeSub": "un dormitorio",
+      "clubSub": "enrutado · acceso · cola",
+      "friendPlace": "El garaje de un amigo",
+      "sofaPlace": "El salón de alguien",
+      "person": "Una persona, en cualquier lugar",
+      "agent": "Un agente",
+      "laptop": "portátil",
+      "hint": "arrastra para girar",
+      "points": [
+        "Tus agentes reciben el laboratorio como una API: voz, imágenes, LLM, todo lo que ejecute.",
+        "Kubernetes mueve un modelo a otra máquina con un solo cambio.",
+        "Cada hogar que se une suma GPU para todos."
       ]
     },
     "gallery": {
@@ -500,7 +552,14 @@
       "seconds": "{n} s",
       "open": "Abrir imagen",
       "promptLabel": "Prompt",
-      "videoNote": "El vídeo también forma parte del club. El servicio de vídeo estaba fuera de línea cuando se hizo esta página, así que todavía no hay ninguno aquí."
+      "videoNote": "El vídeo también forma parte del club. El servicio de vídeo estaba fuera de línea cuando se hizo esta página, así que todavía no hay ninguno aquí.",
+      "facts": {
+        "model": "Modelo",
+        "seed": "Semilla",
+        "gpu": "GPU",
+        "time": "Tiempo",
+        "size": "Tamaño"
+      }
     },
     "picked": {
       "eyebrow": "Elegido por el club",
@@ -574,30 +633,33 @@
         "eyebrow": "Lo que crea",
         "title": "Todo tipo de señales",
         "body": "Palabras, imágenes, voces, canciones, vídeo y formas 3D viajan de la misma manera: sale una solicitud y responde una máquina en casa de alguien. A la izquierda de la línea brillante está la materia prima; a la derecha, el resultado terminado.",
-        "label": "Seis carriles en movimiento que cruzan una línea brillante: los tokens sueltos se vuelven palabras, el ruido se vuelve una imagen, una fila de puntos se vuelve la forma de onda de una voz, un pulso suave se vuelve barras de música, la película en blanco se vuelve fotogramas de vídeo y una nube de puntos se vuelve un modelo 3D."
+        "label": "Seis carriles en movimiento que cruzan una línea brillante: los tokens sueltos se vuelven palabras, el ruido aleatorio se limpia paso a paso hasta ser una imagen, una fila de puntos se vuelve la forma de onda de una voz real, un pulso suave se vuelve barras de música, la película en blanco se vuelve fotogramas de vídeo, y la malla de alambre de un modelo 3D se rellena como arcilla y luego como superficie terminada."
+      },
+      "diffusion": {
+        "eyebrow": "Cómo se hace una imagen",
+        "title": "Difusión: del ruido a una imagen, paso a paso",
+        "body": "Un modelo de imágenes empieza con ruido puramente aleatorio y quita un poco en cada paso, adivinando cada vez cómo debería ser la imagen. Primero se asientan las formas grandes y luego el detalle. Esta es una de las imágenes de arriba, llevada de vuelta al ruido y otra vez hacia delante.",
+        "label": "Un cuadrado de ruido de colores aleatorios que se resuelve paso a paso en una imagen generada.",
+        "step": "Paso {n} de {total}",
+        "noise": "ruido",
+        "picture": "imagen",
+        "scrub": "Paso"
       },
       "thinking": {
         "eyebrow": "Mira por dentro",
         "title": "Mira cómo un modelo elige sus palabras",
         "body": "Cada palabra que escribe un modelo se elige entre varias alternativas. La API del club devuelve esas probabilidades, así que puedes ver dónde estaba seguro y dónde estaba adivinando. Esta es una respuesta real de la máquina de un miembro.",
-        "asked": "Pregunta",
         "considered": "Lo que sopesó",
-        "hint": "Toca una palabra para ver qué más consideró.",
-        "replay": "Repetir"
-      },
-      "assemble": {
-        "eyebrow": "En tres dimensiones",
-        "title": "Una imagen plana se convierte en algo que puedes girar",
-        "body": "Dale al club una sola imagen y la máquina de un miembro construye a partir de ella un modelo 3D completo. Estos son resultados reales, dibujados aquí como puntos para que carguen al instante.",
-        "label": "Unos puntos se despegan de una imagen plana, cruzan volando y se asientan en un modelo 3D de ella que gira; después llega la siguiente imagen.",
-        "caption": "{triangles} triángulos en {seconds} s en {gpu}",
-        "note": "Se muestra aquí con {points} puntos."
+        "hint": "Señala un token, o tócalo, para ver qué más sopesó el modelo.",
+        "replay": "Repetir",
+        "lessLikely": "menos probable",
+        "moreLikely": "más probable"
       },
       "exchange": {
         "eyebrow": "Quién lo usa",
         "title": "Personas y agentes preguntan. Las máquinas de los miembros responden.",
-        "body": "Cada solicitud pasa por el club, que comprueba quién pregunta y busca una máquina que esté libre. La respuesta vuelve por el mismo camino.",
-        "label": "Un círculo de personas y agentes que envían pequeñas luces con estela a través de un anillo central hacia las máquinas, que se iluminan mientras trabajan; las respuestas vuelven como pequeños dibujos de lo que son.",
+        "body": "Cada solicitud pasa por el club, que comprueba quién pregunta y busca una máquina que esté libre. La respuesta vuelve por el mismo camino, con la forma de lo que se pidió: tokens, una imagen, una voz, una canción, un clip o una forma.",
+        "label": "Una mesa redonda vista en ángulo. Alrededor del borde hay personas y pequeños robots, más cerca del centro hay ordenadores de distintos tamaños, y en el centro está la torre del club. Las solicitudes trazan un arco desde el borde, pasan por el centro y llegan a un ordenador; las respuestas vuelven como un flujo de tokens, una tarjeta con una imagen, ondas de sonido que se abren, notas musicales, un fotograma de película o un sólido que gira.",
         "person": "Una persona",
         "agent": "Un agente",
         "machine": "La máquina de un miembro",
@@ -728,5 +790,11 @@
       "tailCut": "{n} s de ruido recortado",
       "tailCutHint": "Se quitó un sonido tras la última palabra que no era voz."
     }
+  },
+  "lightbox": {
+    "details": "Detalles",
+    "prompt": "Prompt",
+    "copy": "Copiar",
+    "copied": "Copiado"
   }
 }

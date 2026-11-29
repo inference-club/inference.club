@@ -91,7 +91,7 @@ And "Tailnet Drive", for anyone who read [the Tailscale post](/blog/tailscale-an
 The last line does not scan. I left it in. A showcase that only keeps the takes that flatter the model is the hand-picked gallery again.
 
 ::blog-note{type="disclaimer"}
-There is no video in the showcase yet, and no 3D piece in the manifest. The manifest has two five-second LTX 2.5 clips written and seeded, but the video and 3D services were offline on the home cluster when the set was made. They will be added when those services are back, not faked in the meantime. The two 3D models that turn on the homepage are real, but older: TRELLIS.2 results from the library, made on a DGX Spark in June, each about half a million triangles, drawn on the page as 16,000 sampled points.
+There is no video in the showcase yet, and no 3D piece in the manifest. The manifest has two five-second LTX 2.5 clips written and seeded, but the video and 3D services were offline on the home cluster when the set was made. They will be added when those services are back, not faked in the meantime. The 3D model that turns on the homepage is real, but older: a TRELLIS.2 result from the library, made on a DGX Spark in June, about half a million triangles, simplified to about seventeen thousand for the page.
 ::
 
 ## The seed problem

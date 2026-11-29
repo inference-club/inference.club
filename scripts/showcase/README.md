@@ -33,17 +33,23 @@ The pictures are meant to differ: each prompt names its own medium, palette
 and subject, and nothing is appended to all of them. Where a style invites
 lettering (blueprints, neon, woodblock prints) the prompt says "no text".
 
-## 3D models for the scenes
+## Assets for the scenes
 
-The homepage scenes show real 3D models from the club's 3D service. A model
-is about half a million triangles and 17 MB, so `mesh_points.py` samples it
-down to a coloured point cloud of about 140 KB:
+The homepage scenes draw a few small real things, made by `scene_assets.py`:
 
 ```bash
-scripts/showcase/mesh_points.py --instance local grumpy-cat=670 castle=676
+scripts/showcase/scene_assets.py --instance local --mesh grumpy-cat=670
+scripts/showcase/scene_assets.py --peaks
 ```
 
-Each argument is `<id>=<request id>` of a finished 3D request. It writes
-`frontend/public/scenes/models/<id>.pts`, the picture the model was made from
-(`<id>.webp`) and `index.json` (model, seed, GPU, seconds, triangle count),
-which the homepage reads. Needs `cwebp` and `dwebp` on `PATH`.
+`--mesh <id>=<request id>` takes a finished 3D request. A model from the 3D
+service is about half a million triangles and 17 MB, so it is simplified
+(vertices merged on a grid, each coloured from the model's own texture) to
+`frontend/public/scenes/models/<id>.mesh` (about 150 KB), with a much coarser
+`<id>.wire.mesh` for wireframes, the picture the model was made from
+(`<id>.webp`) and `index.json` (model, seed, GPU, seconds, triangle counts).
+
+`--peaks` writes the loudness over time of the showcase's spoken clip to
+`frontend/public/scenes/speech-peaks.json`, which the speech lane draws.
+
+Needs `cwebp`, `dwebp` and `ffmpeg` on `PATH`.

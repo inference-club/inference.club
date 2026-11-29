@@ -301,459 +301,1135 @@
   {
    "id": "probabilities",
    "kind": "logprobs",
-   "title": "What a porch light is for",
+   "title": "Why run it at home",
    "model": "nvidia/nvidia-nemotron-3.5-lightning-30b-a3b-nvfp4",
-   "prompt": "In one short sentence, say what a porch light is for.",
+   "prompt": "In two short sentences, say why someone would run AI models on their own graphics card at home.",
    "seed": 11,
    "gpu": "NVIDIA-GB10",
-   "seconds": 0.4,
+   "seconds": 0.6,
    "length": null,
-   "sha256": "d639f7d8edecb27fd89a789f76c98b8f53739c290857f97ef27d26b005a4effa",
+   "sha256": "cb16fe680104672b97f7694ea09a78c43887fdffeaeb258a9cd3c624a8dec7b0",
    "tokens": [
     {
-     "t": "A",
-     "p": 0.7819,
+     "t": "It",
+     "p": 0.1269,
      "alts": [
       {
-       "t": "A",
-       "p": 0.7819
+       "t": "It",
+       "p": 0.1269
       },
       {
-       "t": "Por",
-       "p": 0.0824
+       "t": "Running",
+       "p": 0.6446
+      },
+      {
+       "t": "They",
+       "p": 0.0321
+      },
+      {
+       "t": "You",
+       "p": 0.0321
       },
       {
        "t": "To",
-       "p": 0.0566
-      },
-      {
-       "t": "The",
-       "p": 0.0441
-      },
-      {
-       "t": "It",
-       "p": 0.0236
+       "p": 0.0321
       }
      ]
     },
     {
-     "t": " porch",
-     "p": 0.9998,
+     "t": " allows",
+     "p": 0.1739,
      "alts": [
       {
-       "t": " porch",
-       "p": 0.9998
+       "t": " allows",
+       "p": 0.1739
       },
       {
-       "t": " por",
-       "p": 0.0
-      },
-      {
-       "t": " primary",
-       "p": 0.0
-      },
-      {
-       "t": " front",
-       "p": 0.0
-      },
-      {
-       "t": " house",
-       "p": 0.0
-      }
-     ]
-    },
-    {
-     "t": " light",
-     "p": 0.9999,
-     "alts": [
-      {
-       "t": " light",
-       "p": 0.9999
-      },
-      {
-       "t": "light",
-       "p": 0.0
-      },
-      {
-       "t": " lights",
-       "p": 0.0
-      },
-      {
-       "t": " lamp",
-       "p": 0.0
-      },
-      {
-       "t": " primarily",
-       "p": 0.0
-      }
-     ]
-    },
-    {
-     "t": " is",
-     "p": 0.5802,
-     "alts": [
-      {
-       "t": " is",
-       "p": 0.5802
-      },
-      {
-       "t": " illumin",
-       "p": 0.1467
+       "t": " offers",
+       "p": 0.2868
       },
       {
        "t": " provides",
-       "p": 0.1467
+       "p": 0.2233
       },
       {
-       "t": " serves",
-       "p": 0.0693
+       "t": " ensures",
+       "p": 0.1739
       },
       {
-       "t": " primarily",
-       "p": 0.0289
+       "t": " enables",
+       "p": 0.0565
       }
      ]
     },
     {
-     "t": " for",
-     "p": 0.361,
+     "t": " users",
+     "p": 0.0955,
      "alts": [
+      {
+       "t": " users",
+       "p": 0.0955
+      },
       {
        "t": " for",
-       "p": 0.361
+       "p": 0.8
       },
       {
-       "t": " primarily",
-       "p": 0.2812
+       "t": " you",
+       "p": 0.0511
       },
       {
-       "t": " used",
-       "p": 0.219
+       "t": " complete",
+       "p": 0.031
       },
       {
-       "t": " typically",
-       "p": 0.0431
-      },
-      {
-       "t": " designed",
-       "p": 0.0381
-      }
-     ]
-    },
-    {
-     "t": " illuminating",
-     "p": 0.4978,
-     "alts": [
-      {
-       "t": " illuminating",
-       "p": 0.4978
-      },
-      {
-       "t": " providing",
-       "p": 0.3019
-      },
-      {
-       "t": " welcoming",
-       "p": 0.0763
-      },
-      {
-       "t": " illumination",
-       "p": 0.0409
-      },
-      {
-       "t": " safety",
-       "p": 0.015
-      }
-     ]
-    },
-    {
-     "t": " the",
-     "p": 0.9199,
-     "alts": [
-      {
-       "t": " the",
-       "p": 0.9199
-      },
-      {
-       "t": " entry",
-       "p": 0.0278
-      },
-      {
-       "t": " an",
-       "p": 0.0191
-      },
-      {
-       "t": " and",
-       "p": 0.0116
-      },
-      {
-       "t": " a",
-       "p": 0.008
-      }
-     ]
-    },
-    {
-     "t": " entry",
-     "p": 0.2419,
-     "alts": [
-      {
-       "t": " entry",
-       "p": 0.2419
-      },
-      {
-       "t": " entrance",
-       "p": 0.6576
-      },
-      {
-       "t": " area",
-       "p": 0.042
-      },
-      {
-       "t": " front",
-       "p": 0.0255
-      },
-      {
-       "t": " doorway",
-       "p": 0.0155
-      }
-     ]
-    },
-    {
-     "t": "way",
-     "p": 0.9807,
-     "alts": [
-      {
-       "t": "way",
-       "p": 0.9807
-      },
-      {
-       "t": " area",
-       "p": 0.018
-      },
-      {
-       "t": " of",
-       "p": 0.0003
-      },
-      {
-       "t": "ways",
-       "p": 0.0002
-      },
-      {
-       "t": " to",
-       "p": 0.0002
+       "t": " total",
+       "p": 0.0089
       }
      ]
     },
     {
      "t": " to",
-     "p": 0.8121,
+     "p": 0.9983,
      "alts": [
       {
        "t": " to",
-       "p": 0.8121
+       "p": 0.9983
       },
       {
-       "t": " and",
-       "p": 0.0755
+       "t": " complete",
+       "p": 0.0006
       },
       {
-       "t": " of",
-       "p": 0.0588
+       "t": " total",
+       "p": 0.0004
       },
       {
-       "t": " for",
-       "p": 0.0216
+       "t": " full",
+       "p": 0.0003
       },
       {
-       "t": ",",
-       "p": 0.0191
+       "t": " with",
+       "p": 0.0001
       }
      ]
     },
     {
-     "t": " guide",
-     "p": 0.0611,
+     "t": " maintain",
+     "p": 0.4373,
      "alts": [
       {
-       "t": " guide",
-       "p": 0.0611
+       "t": " maintain",
+       "p": 0.4373
       },
       {
-       "t": " welcome",
-       "p": 0.5118
+       "t": " run",
+       "p": 0.0976
       },
       {
-       "t": " provide",
-       "p": 0.2133
+       "t": " keep",
+       "p": 0.0522
       },
       {
-       "t": " enhance",
-       "p": 0.0889
+       "t": " process",
+       "p": 0.0522
       },
       {
-       "t": " a",
-       "p": 0.0476
+       "t": " bypass",
+       "p": 0.0317
       }
      ]
     },
     {
-     "t": " visitors",
-     "p": 0.1941,
+     "t": " complete",
+     "p": 0.5023,
      "alts": [
       {
-       "t": " visitors",
-       "p": 0.1941
+       "t": " complete",
+       "p": 0.5023
       },
       {
-       "t": " guests",
-       "p": 0.6774
+       "t": " full",
+       "p": 0.2094
       },
       {
-       "t": " residents",
-       "p": 0.0556
+       "t": " total",
+       "p": 0.1631
       },
       {
-       "t": " and",
-       "p": 0.0337
+       "t": " privacy",
+       "p": 0.077
       },
       {
-       "t": " people",
-       "p": 0.0298
+       "t": " control",
+       "p": 0.0104
+      }
+     ]
+    },
+    {
+     "t": " privacy",
+     "p": 0.6929,
+     "alts": [
+      {
+       "t": " privacy",
+       "p": 0.6929
+      },
+      {
+       "t": " control",
+       "p": 0.2249
+      },
+      {
+       "t": " data",
+       "p": 0.073
+      },
+      {
+       "t": " ownership",
+       "p": 0.0077
+      },
+      {
+       "t": " local",
+       "p": 0.0005
       }
      ]
     },
     {
      "t": " and",
-     "p": 0.9401,
+     "p": 0.6441,
      "alts": [
       {
        "t": " and",
-       "p": 0.9401
+       "p": 0.6441
+      },
+      {
+       "t": " by",
+       "p": 0.1845
+      },
+      {
+       "t": " over",
+       "p": 0.1268
+      },
+      {
+       "t": " of",
+       "p": 0.0172
+      },
+      {
+       "t": " for",
+       "p": 0.0118
+      }
+     ]
+    },
+    {
+     "t": " control",
+     "p": 0.8163,
+     "alts": [
+      {
+       "t": " control",
+       "p": 0.8163
+      },
+      {
+       "t": " data",
+       "p": 0.086
+      },
+      {
+       "t": " ownership",
+       "p": 0.0461
+      },
+      {
+       "t": " security",
+       "p": 0.0247
+      },
+      {
+       "t": " avoid",
+       "p": 0.008
+      }
+     ]
+    },
+    {
+     "t": " over",
+     "p": 0.9961,
+     "alts": [
+      {
+       "t": " over",
+       "p": 0.9961
+      },
+      {
+       "t": " by",
+       "p": 0.0017
+      },
+      {
+       "t": " sensitive",
+       "p": 0.0008
       },
       {
        "t": ",",
-       "p": 0.0251
+       "p": 0.0004
       },
       {
-       "t": " safely",
-       "p": 0.0221
+       "t": " without",
+       "p": 0.0004
+      }
+     ]
+    },
+    {
+     "t": " their",
+     "p": 0.8746,
+     "alts": [
+      {
+       "t": " their",
+       "p": 0.8746
       },
       {
-       "t": " or",
-       "p": 0.0092
+       "t": " sensitive",
+       "p": 0.1184
+      },
+      {
+       "t": " proprietary",
+       "p": 0.0032
+      },
+      {
+       "t": " data",
+       "p": 0.0032
+      },
+      {
+       "t": " custom",
+       "p": 0.0001
+      }
+     ]
+    },
+    {
+     "t": " data",
+     "p": 0.9906,
+     "alts": [
+      {
+       "t": " data",
+       "p": 0.9906
+      },
+      {
+       "t": " sensitive",
+       "p": 0.0076
+      },
+      {
+       "t": " own",
+       "p": 0.0005
+      },
+      {
+       "t": " proprietary",
+       "p": 0.0004
+      },
+      {
+       "t": " personal",
+       "p": 0.0003
+      }
+     ]
+    },
+    {
+     "t": ",",
+     "p": 0.6594,
+     "alts": [
+      {
+       "t": ",",
+       "p": 0.6594
+      },
+      {
+       "t": " without",
+       "p": 0.1298
+      },
+      {
+       "t": " while",
+       "p": 0.0788
+      },
+      {
+       "t": " by",
+       "p": 0.0788
       },
       {
        "t": ".",
-       "p": 0.0011
+       "p": 0.0372
       }
      ]
     },
     {
-     "t": " enhance",
-     "p": 0.6031,
+     "t": " avoiding",
+     "p": 0.4966,
      "alts": [
       {
-       "t": " enhance",
-       "p": 0.6031
+       "t": " avoiding",
+       "p": 0.4966
       },
       {
-       "t": " provide",
-       "p": 0.1958
+       "t": " keeping",
+       "p": 0.1612
       },
       {
-       "t": " deter",
-       "p": 0.1188
+       "t": " ensuring",
+       "p": 0.0978
       },
       {
-       "t": " improve",
-       "p": 0.034
+       "t": " bypass",
+       "p": 0.0672
       },
       {
-       "t": " increase",
-       "p": 0.0161
+       "t": " eliminating",
+       "p": 0.0462
       }
      ]
     },
     {
-     "t": " security",
-     "p": 0.2051,
+     "t": " reliance",
+     "p": 0.4847,
      "alts": [
       {
-       "t": " security",
-       "p": 0.2051
-      },
-      {
-       "t": " home",
-       "p": 0.6318
-      },
-      {
-       "t": " safety",
-       "p": 0.1598
+       "t": " reliance",
+       "p": 0.4847
       },
       {
        "t": " the",
-       "p": 0.0009
+       "p": 0.1783
       },
       {
-       "t": " visibility",
-       "p": 0.0007
+       "t": " third",
+       "p": 0.1574
+      },
+      {
+       "t": " cloud",
+       "p": 0.0954
+      },
+      {
+       "t": " external",
+       "p": 0.0273
+      }
+     ]
+    },
+    {
+     "t": " on",
+     "p": 1.0,
+     "alts": [
+      {
+       "t": " on",
+       "p": 1.0
+      },
+      {
+       "t": " third",
+       "p": 0.0
+      },
+      {
+       "t": " cloud",
+       "p": 0.0
+      },
+      {
+       "t": " external",
+       "p": 0.0
+      },
+      {
+       "t": " and",
+       "p": 0.0
+      }
+     ]
+    },
+    {
+     "t": " third",
+     "p": 0.2491,
+     "alts": [
+      {
+       "t": " third",
+       "p": 0.2491
+      },
+      {
+       "t": " external",
+       "p": 0.4107
+      },
+      {
+       "t": " cloud",
+       "p": 0.2823
+      },
+      {
+       "t": " remote",
+       "p": 0.0263
+      },
+      {
+       "t": " expensive",
+       "p": 0.0159
+      }
+     ]
+    },
+    {
+     "t": "-party",
+     "p": 0.9995,
+     "alts": [
+      {
+       "t": "-party",
+       "p": 0.9995
+      },
+      {
+       "t": " parties",
+       "p": 0.0003
+      },
+      {
+       "t": "‑",
+       "p": 0.0001
+      },
+      {
+       "t": "-part",
+       "p": 0.0
+      },
+      {
+       "t": "party",
+       "p": 0.0
+      }
+     ]
+    },
+    {
+     "t": " cloud",
+     "p": 0.5577,
+     "alts": [
+      {
+       "t": " cloud",
+       "p": 0.5577
+      },
+      {
+       "t": " servers",
+       "p": 0.3382
+      },
+      {
+       "t": " services",
+       "p": 0.0519
+      },
+      {
+       "t": " APIs",
+       "p": 0.0404
+      },
+      {
+       "t": " clouds",
+       "p": 0.0043
+      }
+     ]
+    },
+    {
+     "t": " services",
+     "p": 0.8623,
+     "alts": [
+      {
+       "t": " services",
+       "p": 0.8623
+      },
+      {
+       "t": " servers",
+       "p": 0.0625
+      },
+      {
+       "t": " APIs",
+       "p": 0.0486
+      },
+      {
+       "t": " providers",
+       "p": 0.0203
+      },
+      {
+       "t": " platforms",
+       "p": 0.0051
       }
      ]
     },
     {
      "t": ".",
-     "p": 0.9445,
+     "p": 0.965,
      "alts": [
       {
        "t": ".",
-       "p": 0.9445
-      },
-      {
-       "t": " at",
-       "p": 0.0222
+       "p": 0.965
       },
       {
        "t": " and",
-       "p": 0.0173
+       "p": 0.0138
       },
       {
-       "t": " after",
-       "p": 0.0072
+       "t": " or",
+       "p": 0.0065
       },
       {
-       "t": " during",
-       "p": 0.0027
+       "t": " for",
+       "p": 0.0039
+      },
+      {
+       "t": ",",
+       "p": 0.0039
       }
      ]
     },
     {
-     "t": "<|im_end|>",
+     "t": " Additionally",
+     "p": 0.43,
+     "alts": [
+      {
+       "t": " Additionally",
+       "p": 0.43
+      },
+      {
+       "t": " It",
+       "p": 0.4872
+      },
+      {
+       "t": " Running",
+       "p": 0.0453
+      },
+      {
+       "t": " This",
+       "p": 0.0167
+      },
+      {
+       "t": " Furthermore",
+       "p": 0.0042
+      }
+     ]
+    },
+    {
+     "t": ",",
      "p": 1.0,
      "alts": [
       {
-       "t": "<|im_end|>",
+       "t": ",",
        "p": 1.0
       },
       {
-       "t": "</think>",
+       "t": " it",
        "p": 0.0
       },
       {
-       "t": " (",
+       "t": " running",
        "p": 0.0
       },
       {
-       "t": "",
+       "t": ",\"",
        "p": 0.0
       },
       {
-       "t": " ",
+       "t": ".,",
+       "p": 0.0
+      }
+     ]
+    },
+    {
+     "t": " it",
+     "p": 0.8734,
+     "alts": [
+      {
+       "t": " it",
+       "p": 0.8734
+      },
+      {
+       "t": " running",
+       "p": 0.0812
+      },
+      {
+       "t": " local",
+       "p": 0.0264
+      },
+      {
+       "t": " owning",
+       "p": 0.0052
+      },
+      {
+       "t": " home",
+       "p": 0.0052
+      }
+     ]
+    },
+    {
+     "t": " offers",
+     "p": 0.1889,
+     "alts": [
+      {
+       "t": " offers",
+       "p": 0.1889
+      },
+      {
+       "t": " provides",
+       "p": 0.3998
+      },
+      {
+       "t": " enables",
+       "p": 0.2748
+      },
+      {
+       "t": " can",
+       "p": 0.0613
+      },
+      {
+       "t": " often",
+       "p": 0.0256
+      }
+     ]
+    },
+    {
+     "t": " the",
+     "p": 0.2502,
+     "alts": [
+      {
+       "t": " the",
+       "p": 0.2502
+      },
+      {
+       "t": " significant",
+       "p": 0.4675
+      },
+      {
+       "t": " a",
+       "p": 0.1518
+      },
+      {
+       "t": " cost",
+       "p": 0.0299
+      },
+      {
+       "t": " long",
+       "p": 0.0299
+      }
+     ]
+    },
+    {
+     "t": " flexibility",
+     "p": 0.7054,
+     "alts": [
+      {
+       "t": " flexibility",
+       "p": 0.7054
+      },
+      {
+       "t": " ability",
+       "p": 0.1389
+      },
+      {
+       "t": " freedom",
+       "p": 0.0579
+      },
+      {
+       "t": " potential",
+       "p": 0.0241
+      },
+      {
+       "t": " cost",
+       "p": 0.0146
+      }
+     ]
+    },
+    {
+     "t": " to",
+     "p": 0.9925,
+     "alts": [
+      {
+       "t": " to",
+       "p": 0.9925
+      },
+      {
+       "t": " for",
+       "p": 0.0041
+      },
+      {
+       "t": " and",
+       "p": 0.0028
+      },
+      {
+       "t": " of",
+       "p": 0.0006
+      },
+      {
+       "t": ",",
+       "p": 0.0
+      }
+     ]
+    },
+    {
+     "t": " run",
+     "p": 0.4452,
+     "alts": [
+      {
+       "t": " run",
+       "p": 0.4452
+      },
+      {
+       "t": " customize",
+       "p": 0.4452
+      },
+      {
+       "t": " experiment",
+       "p": 0.0683
+      },
+      {
+       "t": " optimize",
+       "p": 0.0105
+      },
+      {
+       "t": " fine",
+       "p": 0.0082
+      }
+     ]
+    },
+    {
+     "t": " custom",
+     "p": 0.3175,
+     "alts": [
+      {
+       "t": " custom",
+       "p": 0.3175
+      },
+      {
+       "t": " specialized",
+       "p": 0.2182
+      },
+      {
+       "t": " customized",
+       "p": 0.1168
+      },
+      {
+       "t": " complex",
+       "p": 0.0708
+      },
+      {
+       "t": " highly",
+       "p": 0.043
+      }
+     ]
+    },
+    {
+     "t": ",",
+     "p": 0.4292,
+     "alts": [
+      {
+       "t": ",",
+       "p": 0.4292
+      },
+      {
+       "t": " or",
+       "p": 0.295
+      },
+      {
+       "t": " models",
+       "p": 0.1579
+      },
+      {
+       "t": " applications",
+       "p": 0.0399
+      },
+      {
+       "t": " software",
+       "p": 0.0147
+      }
+     ]
+    },
+    {
+     "t": " open",
+     "p": 0.2601,
+     "alts": [
+      {
+       "t": " open",
+       "p": 0.2601
+      },
+      {
+       "t": " unc",
+       "p": 0.2947
+      },
+      {
+       "t": " specialized",
+       "p": 0.0957
+      },
+      {
+       "t": " resource",
+       "p": 0.058
+      },
+      {
+       "t": " local",
+       "p": 0.058
+      }
+     ]
+    },
+    {
+     "t": "-source",
+     "p": 0.9999,
+     "alts": [
+      {
+       "t": "-source",
+       "p": 0.9999
+      },
+      {
+       "t": "-weight",
+       "p": 0.0001
+      },
+      {
+       "t": "‑",
+       "p": 0.0
+      },
+      {
+       "t": " source",
+       "p": 0.0
+      },
+      {
+       "t": "-",
+       "p": 0.0
+      }
+     ]
+    },
+    {
+     "t": " models",
+     "p": 0.9407,
+     "alts": [
+      {
+       "t": " models",
+       "p": 0.9407
+      },
+      {
+       "t": " AI",
+       "p": 0.0365
+      },
+      {
+       "t": ",",
+       "p": 0.0081
+      },
+      {
+       "t": " applications",
+       "p": 0.0044
+      },
+      {
+       "t": " projects",
+       "p": 0.0026
+      }
+     ]
+    },
+    {
+     "t": " tailored",
+     "p": 0.6064,
+     "alts": [
+      {
+       "t": " tailored",
+       "p": 0.6064
+      },
+      {
+       "t": " and",
+       "p": 0.1353
+      },
+      {
+       "t": " optimized",
+       "p": 0.0821
+      },
+      {
+       "t": " that",
+       "p": 0.0724
+      },
+      {
+       "t": " without",
+       "p": 0.0388
+      }
+     ]
+    },
+    {
+     "t": " to",
+     "p": 0.9854,
+     "alts": [
+      {
+       "t": " to",
+       "p": 0.9854
+      },
+      {
+       "t": " for",
+       "p": 0.0075
+      },
+      {
+       "t": " specifically",
+       "p": 0.0066
+      },
+      {
+       "t": " precisely",
+       "p": 0.0002
+      },
+      {
+       "t": " specific",
+       "p": 0.0001
+      }
+     ]
+    },
+    {
+     "t": " specific",
+     "p": 0.9977,
+     "alts": [
+      {
+       "t": " specific",
+       "p": 0.9977
+      },
+      {
+       "t": " their",
+       "p": 0.0013
+      },
+      {
+       "t": " personal",
+       "p": 0.0007
+      },
+      {
+       "t": " the",
+       "p": 0.0001
+      },
+      {
+       "t": " specialized",
+       "p": 0.0001
+      }
+     ]
+    },
+    {
+     "t": " needs",
+     "p": 0.9427,
+     "alts": [
+      {
+       "t": " needs",
+       "p": 0.9427
+      },
+      {
+       "t": " personal",
+       "p": 0.0323
+      },
+      {
+       "t": " hardware",
+       "p": 0.0092
+      },
+      {
+       "t": " local",
+       "p": 0.0056
+      },
+      {
+       "t": " tasks",
+       "p": 0.0039
+      }
+     ]
+    },
+    {
+     "t": " without",
+     "p": 0.8819,
+     "alts": [
+      {
+       "t": " without",
+       "p": 0.8819
+      },
+      {
+       "t": ",",
+       "p": 0.0564
+      },
+      {
+       "t": " or",
+       "p": 0.0342
+      },
+      {
+       "t": " and",
+       "p": 0.0086
+      },
+      {
+       "t": " rather",
+       "p": 0.0076
+      }
+     ]
+    },
+    {
+     "t": " recurring",
+     "p": 0.1984,
+     "alts": [
+      {
+       "t": " recurring",
+       "p": 0.1984
+      },
+      {
+       "t": " subscription",
+       "p": 0.4201
+      },
+      {
+       "t": " monthly",
+       "p": 0.0827
+      },
+      {
+       "t": " inc",
+       "p": 0.0827
+      },
+      {
+       "t": " paying",
+       "p": 0.0569
+      }
+     ]
+    },
+    {
+     "t": " subscription",
+     "p": 0.9467,
+     "alts": [
+      {
+       "t": " subscription",
+       "p": 0.9467
+      },
+      {
+       "t": " API",
+       "p": 0.0173
+      },
+      {
+       "t": " costs",
+       "p": 0.0119
+      },
+      {
+       "t": " cloud",
+       "p": 0.0105
+      },
+      {
+       "t": " fees",
+       "p": 0.0093
+      }
+     ]
+    },
+    {
+     "t": " fees",
+     "p": 0.8352,
+     "alts": [
+      {
+       "t": " fees",
+       "p": 0.8352
+      },
+      {
+       "t": " costs",
+       "p": 0.1645
+      },
+      {
+       "t": " or",
+       "p": 0.0003
+      },
+      {
+       "t": "fe",
+       "p": 0.0
+      },
+      {
+       "t": " cloud",
+       "p": 0.0
+      }
+     ]
+    },
+    {
+     "t": ".",
+     "p": 0.8805,
+     "alts": [
+      {
+       "t": ".",
+       "p": 0.8805
+      },
+      {
+       "t": " or",
+       "p": 0.1192
+      },
+      {
+       "t": ",",
+       "p": 0.0001
+      },
+      {
+       "t": " for",
+       "p": 0.0001
+      },
+      {
+       "t": ".\n\n",
        "p": 0.0
       }
      ]
     }
    ],
-   "text": "A porch light is for illuminating the entryway to guide visitors and enhance security.<|im_end|>"
+   "text": "It allows users to maintain complete privacy and control over their data, avoiding reliance on third-party cloud services. Additionally, it offers the flexibility to run custom, open-source models tailored to specific needs without recurring subscription fees."
   }
  ]
 }

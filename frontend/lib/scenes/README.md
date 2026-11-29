@@ -7,16 +7,22 @@ on the homepage today and are built to be reused anywhere.
 lib/scenes/
   theme.ts        the palette and the colour of each kind of signal and role
   stage.ts        the stage: renderer, sizing, pausing, reduced motion, helpers
+  diffusion.ts    the small model of image diffusion the scenes share
   scenes/
     signals.ts    every kind of signal, as six lanes crossing a line
-    assemble.ts   a real 3D model building itself out of its source picture
-    exchange.ts   people and agents ask; members' machines answer
+    exchange.ts   people and agents ask; members' machines answer (3D, labelled)
     network.ts    one lit window, then a street, then a town
 components/scenes/
   SceneStage.vue  the Vue frame a scene plays in
-public/scenes/models/
-  *.pts, *.webp   real generated 3D models as point clouds, and their pictures
+public/scenes/
+  models/         a real generated 3D model as light meshes, and its picture
+  speech-peaks.json   the waveform of a real spoken clip
 ```
+
+Two other moving pieces on the homepage are not built on this stage:
+`components/home/HomeLab.vue` (the bedroom, built with TresJS from the pieces
+in `components/scene/`) and `components/home/DiffusionDemo.vue` (a 2D canvas
+that uses `diffusion.ts`).
 
 ## Using a scene
 
@@ -42,7 +48,7 @@ const load = () => import('@/lib/scenes/scenes/network')
 - **`#overlay`** is for text. Keep words in HTML (sharp, selectable,
   translatable) and shapes in the scene.
 - **`@state`** receives whatever the scene reports with `ctx.emit(name, value)`:
-  the network's running count, or which model `assemble` is showing.
+  the network's running count, or where the exchange scene's labels belong.
 
 `SceneStage` does not load three.js or the scene until the panel is within
 500px of the viewport. Scenes stop drawing when off screen, cap the pixel
@@ -51,9 +57,8 @@ asked for reduced motion.
 
 | Scene | Options | Reports |
 | --- | --- | --- |
-| `signals` | `art`: picture URLs; `models`: `.pts` URLs (optional) | |
-| `assemble` | `models`: `{ src, image }` per model; `seconds` each is shown | `model`: index on show |
-| `exchange` | `callers`, `machines` (counts) | |
+| `signals` | `art`: picture URLs; `mesh`, `wire`: mesh URLs; `peaks`: numbers 0..1 | |
+| `exchange` | `callers` (count); `art`: picture URLs; `mesh`: mesh URL | `labels`: where each label goes (0..1 across and down); `kinds`: what each answer in flight is |
 | `network` | `nodes` (count) | `count`: lights on |
 
 ## Writing a scene
@@ -98,8 +103,9 @@ Rules that keep scenes cheap and consistent:
    instead of `Math.random()`, so the picture is the same on every visit.
    Something should be moving at every moment, including across the loop
    point.
-4. **No text in the canvas.** Report numbers with `ctx.emit` and let the page
-   draw them.
+4. **No text in the canvas.** Report numbers, or the places labels belong,
+   with `ctx.emit` and let the page draw them. Values that change every frame
+   should be written straight to the elements, not through Vue state.
 5. **Stay light**: instanced meshes and point clouds, no shadows, no
    post-processing, no per-frame allocation.
 6. **Fit any shape.** Handle `resize({ aspect })`; phones are tall. For flat
@@ -112,8 +118,7 @@ Rules that keep scenes cheap and consistent:
 | Helper | For |
 | --- | --- |
 | `sparks(ctx, n, { hard })` | A cloud of round lights with per-light position, colour, size (world units) and opacity: glows, nodes, trails. A trail is the same path drawn again a little earlier, smaller and fainter. |
-| `loadPoints(url, limit)` | Load a generated 3D model as points (`.pts`). Any prefix of the file is an even sample, so `limit` is a cheap level of detail. |
-| `modelCloud(ctx, model, opts)` | A point model that can `build` itself from a loose cloud (or from a flat `sheet` elsewhere), `turn`, and `dissolve`. The work is done in the vertex shader. |
+| `loadMesh(THREE, url)` | Load a generated 3D model as a `BufferGeometry` with a colour per vertex (`.mesh`). |
 | `ctx.glow(color, opacity)` | A flat material that adds light at night and inks on paper. |
 | `flatCamera(ctx, height)` | An orthographic camera showing `height` world units. |
 | `seeded(seed)`, `hash(n)` | Repeatable random numbers. |
@@ -141,6 +146,9 @@ so the scenes carry the page's colour on their own.
 | video | coral |
 | 3D shape | pink |
 
+The picture lane is labelled "diffusion": it shows how the picture is made,
+not only that there is one.
+
 | Role | Drawn as |
 | --- | --- |
 | a person | a round ink dot |
@@ -151,15 +159,20 @@ so the scenes carry the page's colour on their own.
 Keep those meanings if you add a scene. In `signals`, the bright vertical line
 is the machine: raw material on its left, the finished thing on its right.
 
-## Real 3D models
+## Real things in the scenes
 
-`public/scenes/models/` holds models made by the club's 3D service, sampled
-to 16,000 coloured points each by `scripts/showcase/mesh_points.py`, with the
-picture each was made from and an `index.json` of where it came from (model,
-seed, GPU, seconds, triangle count). `signals` shows them in its 3D lane and
-`assemble` builds them. If no model can be loaded, `signals` falls back to
-plain wireframe solids and `assemble` fails quietly (the panel stays blank),
-so the page should only mount `assemble` when `index.json` lists a model.
+- **Pictures** come from the showcase (`public/showcase/`).
+- **A 3D model** made by the club's 3D service lives in `public/scenes/models/`
+  as a light mesh (about 17,000 triangles from half a million) and a much
+  coarser copy for wireframes, with the picture it was made from and an
+  `index.json` of where it came from. `signals` shows it as a wireframe, as
+  plain clay and with its normals or its own colours; `exchange` flies the
+  coarse copy; the home lab stands it on a shelf. With no model, `signals`
+  and `exchange` fall back to plain solids.
+- **A voice**: `public/scenes/speech-peaks.json` is the loudness over time of
+  the showcase's spoken clip, drawn by the speech lane.
+
+All three are written by `scripts/showcase/scene_assets.py`.
 
 ## Checking a scene
 
