@@ -97,6 +97,9 @@ def load_manifest(name):
     return json.load(open(path))
 
 
+VIDEO_WINDOW = 4  # videos waiting at once; each is about a minute on one card
+
+
 def flatten(m):
     """Every piece of work in the manifest, in the order it should happen."""
     out = []
@@ -119,6 +122,30 @@ def flatten(m):
         out.append({"id": f"{c['id']}-video", "kind": "video", "group": group, "about": about, "source": c["id"],
                     "title": f"{c['title']} (moving)", "prompt": c["motion"], "duration": c.get("duration", 5),
                     "width": c.get("width", 1024), "height": c.get("height", 576)})
+    # Series of short stories: each story is a few shots of one character. The
+    # first shot is drawn; later shots are edits of it, so they stay consistent.
+    # Each shot becomes a video, and each story gets an instrumental score.
+    for ser in m.get("series", []):
+        group, about = ser["collection"], ser.get("description", "")
+        for st in ser["stories"]:
+            first = f"{st['id']}-1"
+            for k, shot in enumerate(st["shots"], 1):
+                sid = f"{st['id']}-{k}"
+                base = {"id": sid, "group": group, "about": about, "title": f"{st['title']} · {k}",
+                        "series": group, "story": st["title"], "shot": k}
+                if k == 1:
+                    out.append({**base, "kind": "image", "prompt": f"{ser['style']}. {shot['image']}", "size": "1344x768"})
+                else:
+                    out.append({**base, "kind": "edit", "source": first,
+                                "prompt": f"{shot['image']}. Keep the same character design, materials, art style and lighting."})
+                out.append({**base, "id": f"{sid}-video", "kind": "video", "source": sid, "prompt": shot["motion"],
+                            "duration": shot.get("duration", 5), "width": 1024, "height": 576})
+            if ser.get("music"):
+                out.append({"id": f"{st['id']}-score", "kind": "song", "group": m.get("scores_album", "Scores"),
+                            "about": "Instrumental scores for the short films.", "title": f"{st['title']} (score)",
+                            "prompt": f"{ser['music']}, {st.get('mood', 'gentle')}, instrumental, no vocals",
+                            "duration": m.get("score_seconds", 30), "cover_of": first,
+                            "series": group, "story": st["title"]})
     for n in (m.get("narrations") or {}).get("items", []):
         out.append({**n, "kind": "narration", "group": "narrations"})
     return out
@@ -239,8 +266,10 @@ def finish(club, state, item, job):
     rid = job["id"]
     club.call("PATCH", f"/api/inference/requests/{rid}/title/", {"title": item["title"]})
     if item["kind"] == "song":
-        cover = state.get(f"{item['id']}-cover")
-        if cover.get("status") == "done":
+        cover = state.get(item.get("cover_of") or f"{item['id']}-cover")
+        if cover.get("status") == "failed":
+            pass  # no cover to attach
+        elif cover.get("status") == "done":
             club.call("PATCH", f"/api/inference/requests/{rid}/cover/", {"cover_request_id": cover["request"]})
         else:
             return False  # come back when the cover exists
@@ -294,6 +323,8 @@ def cmd_run(m, items, club, state):
                 say(f"  queued  {item['kind']:5} {item['id']} (job {job})")
         # videos whose first frame exists
         for item in items:
+            if sum(1 for i in outstanding if i["kind"] == "video") >= VIDEO_WINDOW:
+                break
             if item["kind"] == "video" and st(item) in (None, "retry") and state.get(item["source"]).get("status") == "done":
                 try:
                     job = submit_video(m, club, state, item)
@@ -318,8 +349,12 @@ def cmd_run(m, items, club, state):
             if item["kind"] == "song" and st(item) == "queued" and state.get(f"{item['id']}-cover").get("status") == "failed":
                 state.set(item["id"], status="done", request=state.get(item["id"])["job"], note="no cover")
         # 3) edits whose source picture exists
+        edits_now = 0
         for item in items:
+            if edits_now >= 3:  # edits are answered in place; do a few, then go back to collecting
+                break
             if item["kind"] == "edit" and st(item) is None and state.get(item["source"]).get("status") == "done":
+                edits_now += 1
                 try:
                     run_edit(m, club, state, item)
                     say(f"  done    edit  {item['id']}: {item['title']}")

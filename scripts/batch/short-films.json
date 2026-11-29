@@ -1,0 +1,221 @@
+{
+  "name": "short-films",
+  "visibility": "PRIVATE",
+  "image_model": "flux-3-image-klein-fp8",
+  "music_model": "acestep-v15-turbo",
+  "video_model": "ltx-2",
+  "scores_album": "Scores for Short Films",
+  "score_seconds": 30,
+  "series": [
+    {
+      "collection": "Clay Robot Diaries",
+      "description": "Pip, a small clay robot, has a day. Three shots each.",
+      "style": "Claymation still, a small round clay robot named Pip with big round eyes and stubby arms, fingerprints visible in the clay, miniature handmade set, warm lamp light, shallow depth of field",
+      "music": "playful toy piano and glockenspiel with soft pizzicato strings, stop-motion children's film score",
+      "stories": [
+        {
+          "id": "cr-seed", "title": "Pip plants a seed", "mood": "hopeful and warm",
+          "shots": [
+            {"image": "Pip kneels in a tiny greenhouse beside a small hole in dark soil, holding one seed above it", "motion": "Pip drops the seed into the hole and pats soil over it with both hands, dust puffs up, static camera"},
+            {"image": "The same scene: Pip now holds a small watering can over the soil, and a tiny green sprout with two leaves has come up", "motion": "Pip tips the watering can, water trickles onto the sprout, the sprout wiggles and grows slightly, static camera"},
+            {"image": "The same scene: a tall sunflower now towers above Pip, who looks up at it with arms raised", "motion": "The sunflower sways and turns its face toward the lamp, Pip bounces with joy, petals flutter, slow tilt up"}
+          ]
+        },
+        {
+          "id": "cr-rain", "title": "Pip and the rain", "mood": "cosy, a little wistful",
+          "shots": [
+            {"image": "Pip stands at a small round window in a clay cottage, looking out at grey rain", "motion": "Rain streaks down the window glass, Pip leans closer and tilts its head, static camera"},
+            {"image": "The same robot is now outside on a clay path, holding a tiny yellow umbrella in the rain, puddles on the ground", "motion": "Rain falls, Pip steps forward and splashes in a puddle, the umbrella bobs, drops bounce off it"},
+            {"image": "The same robot outside with the umbrella folded, a clay rainbow arcs across the sky behind it, wet ground shining", "motion": "The clouds part and light spreads, the rainbow brightens, Pip waves up at it, slow push-in"}
+          ]
+        },
+        {
+          "id": "cr-bake", "title": "Pip bakes a cake", "mood": "busy and cheerful",
+          "shots": [
+            {"image": "Pip stands at a tiny kitchen counter with a mixing bowl, a wooden spoon, flour and eggs", "motion": "Pip stirs the bowl quickly with the spoon, flour puffs into the air, an egg wobbles on the counter"},
+            {"image": "The same kitchen: Pip crouches in front of a small glowing oven, watching a cake rise inside through the oven door", "motion": "The oven glows and flickers, the cake slowly rises, Pip rocks side to side impatiently"},
+            {"image": "The same kitchen: Pip proudly holds up a lopsided frosted cake with one candle on top", "motion": "The candle flame flickers, Pip lifts the cake higher and nods, a bit of frosting slides down the side"}
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "Paper Theatre",
+      "description": "Cut-paper dioramas where something small sets out and comes home.",
+      "style": "Cut-paper diorama, layered coloured paper with visible edges and soft shadows between the layers, toy theatre stage, studio lighting",
+      "music": "music box and soft accordion waltz with light brushed percussion, toy theatre score",
+      "stories": [
+        {
+          "id": "pt-boat", "title": "The paper boat", "mood": "calm then adventurous",
+          "shots": [
+            {"image": "A small white paper boat sits on layered blue paper waves under a paper sun, a paper harbour with tiny houses behind it", "motion": "The paper waves slide gently side to side, the boat bobs and begins to drift right, static camera"},
+            {"image": "The same paper boat on taller dark blue paper waves under grey paper storm clouds with paper lightning bolts", "motion": "The waves heave up and down, the boat rocks hard, paper rain strips fall, the lightning flickers"},
+            {"image": "The same paper boat resting on a paper beach beside a paper palm tree and a paper island under a paper moon", "motion": "Small waves lap at the beach, the palm sways, the moon rises a little, the boat settles"}
+          ]
+        },
+        {
+          "id": "pt-kite", "title": "The red kite", "mood": "light and breezy",
+          "shots": [
+            {"image": "A paper child on a green paper hill holds the string of a red paper kite lying on the grass, paper clouds above", "motion": "The wind picks up, grass strips ripple, the kite lifts off the ground and the string pulls tight"},
+            {"image": "The same red paper kite high among white paper clouds with paper birds flying beside it, the hill small below", "motion": "The kite swoops left and right, its tail ribbons flutter, the birds flap past, clouds drift"},
+            {"image": "The same paper child on the hill at sunset with orange and pink paper sky, the red kite hugged in their arms", "motion": "The paper sun sinks behind the hill, the sky layers shift colour, the kite tail waves gently"}
+          ]
+        },
+        {
+          "id": "pt-whale", "title": "The whale and the lighthouse", "mood": "deep and gentle",
+          "shots": [
+            {"image": "A striped paper lighthouse on a paper rock at night, its yellow paper beam across dark paper sea, paper stars", "motion": "The lighthouse beam sweeps across the sea, the wave layers slide, stars twinkle"},
+            {"image": "The same scene: a large blue paper whale has risen from the paper waves beside the lighthouse", "motion": "The whale rises higher and blows a paper spout, the waves part around it, the beam passes over its back"},
+            {"image": "The same scene: only the paper whale tail shows above the waves, the lighthouse beam pointing toward it", "motion": "The tail waves once and slides under the sea, ripples spread, the beam keeps turning"}
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "Felt Forest",
+      "description": "Needle-felted animals and one small problem each.",
+      "style": "Needle-felted wool miniature, fuzzy fibres visible, felt forest set with felt trees and mushrooms, soft warm light, macro photography",
+      "music": "warm ukulele and whistling with soft hand claps and upright bass, cosy woodland tune",
+      "stories": [
+        {
+          "id": "ff-fox", "title": "The fox finds a hat", "mood": "curious and funny",
+          "shots": [
+            {"image": "A small felt fox sniffs at a tiny blue knitted hat lying on the moss", "motion": "The fox sniffs the hat, nudges it with its nose and hops back, tail swishing"},
+            {"image": "The same felt fox now wears the blue knitted hat, pulled too far down over its eyes", "motion": "The fox shakes its head, the hat wobbles, it stumbles a step sideways"},
+            {"image": "The same felt fox wearing the blue hat properly, sitting proudly beside a felt hedgehog who looks at it", "motion": "The fox lifts its chin and wags its tail, the hedgehog tilts its head, wool flecks drift in the light"}
+          ]
+        },
+        {
+          "id": "ff-owl", "title": "The owl who could not sleep", "mood": "sleepy lullaby",
+          "shots": [
+            {"image": "A round felt owl sits wide awake on a felt branch in daylight, eyes huge", "motion": "The owl blinks slowly, turns its head left and right, shuffles on the branch"},
+            {"image": "The same felt owl on the branch with a tiny felt pillow, one eye half closed, daylight", "motion": "The owl's eyes droop, it yawns and its head nods forward, then jerks back up"},
+            {"image": "The same felt owl asleep on the branch at night under a felt moon and felt stars, eyes closed", "motion": "The owl breathes slowly in its sleep, stars twinkle, a felt leaf drifts down"}
+          ]
+        },
+        {
+          "id": "ff-bear", "title": "The bear and the honey", "mood": "bouncy and mischievous",
+          "shots": [
+            {"image": "A chubby felt bear looks up at a felt beehive hanging from a felt tree, felt bees around it", "motion": "The bees circle the hive, the bear licks its lips and reaches a paw upward"},
+            {"image": "The same felt bear standing on a wobbly stack of felt mushrooms, one paw touching the hive", "motion": "The mushroom stack wobbles, the bear waves its arms for balance, bees buzz faster"},
+            {"image": "The same felt bear sitting on the ground with a felt honey pot in its lap and honey on its nose, happy", "motion": "The bear dips a paw in the pot and licks it, rocks happily, one bee lands on its ear"}
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "Ink & Water",
+      "description": "Sumi-e paintings that move for a moment.",
+      "style": "Sumi-e ink wash painting on textured rice paper, bold black brush strokes and pale grey washes, lots of empty space, a small red seal in the corner",
+      "music": "solo bamboo flute with sparse koto plucks and soft wind, meditative",
+      "stories": [
+        {
+          "id": "iw-crane", "title": "The crane leaves", "mood": "quiet and spacious",
+          "shots": [
+            {"image": "A crane stands in a misty marsh among reeds", "motion": "Mist drifts across the marsh, the reeds bend, the crane lifts one leg and looks up, ink style kept"},
+            {"image": "The same ink painting: the crane now has its wings fully spread, lifting off above the reeds", "motion": "The crane beats its wings and rises, ink droplets scatter from the wingtips, reeds shake"},
+            {"image": "The same ink painting: the crane is small in the sky near a pale ink sun, mountains in grey wash below", "motion": "The crane glides away and grows smaller, the mist rolls over the mountains, ink style kept"}
+          ]
+        },
+        {
+          "id": "iw-carp", "title": "The carp and the waterfall", "mood": "determined, rising",
+          "shots": [
+            {"image": "A black ink carp swims in a pool at the foot of a tall waterfall", "motion": "The carp circles in the pool, water ripples in brush strokes, the waterfall pours down"},
+            {"image": "The same ink painting: the carp leaps halfway up the waterfall, water spraying in ink splashes", "motion": "The carp thrashes its tail and climbs against the falling water, ink spray flies"},
+            {"image": "The same ink painting: above the waterfall a long ink dragon curls through clouds where the carp was", "motion": "The dragon coils and glides through the clouds, mist swirls, ink strokes shimmer"}
+          ]
+        },
+        {
+          "id": "iw-monk", "title": "The monk and the snow", "mood": "still and cold",
+          "shots": [
+            {"image": "A small monk with a straw hat and staff walks a mountain path toward a distant temple", "motion": "The monk walks slowly up the path, his robe sways, mist moves between the peaks"},
+            {"image": "The same ink painting: snow is falling and the monk's hat and the pine branches are covered in white", "motion": "Snow falls steadily, the monk keeps walking, a pine branch drops its snow"},
+            {"image": "The same ink painting: the monk sits inside the temple gate beside a small glowing lantern, snow outside", "motion": "The lantern flame flickers, snow drifts past the gate, the monk bows his head"}
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "Small Hours",
+      "description": "Cinematic night photographs with one thing happening.",
+      "style": "Cinematic night photograph, 35mm film look, shallow depth of field, wet streets and neon reflections in pink and teal, light rain",
+      "music": "slow lo-fi beat with warm electric piano, soft vinyl crackle and distant saxophone, late night city",
+      "stories": [
+        {
+          "id": "sh-ramen", "title": "Last bowl of the night", "mood": "tired and content",
+          "shots": [
+            {"image": "A tiny ramen stall with a glowing lantern on an empty street, the cook seen from behind", "motion": "Steam rises from the pots, the lantern sways, rain falls, the cook stirs, slow push-in"},
+            {"image": "Close-up of a steaming bowl of ramen being set down on the wet wooden counter of the same stall", "motion": "Steam curls up from the bowl, the broth ripples, neon reflections shimmer on the counter"},
+            {"image": "The same stall from across the street with its lantern switched off and shutters half down, puddles reflecting neon", "motion": "The shutter rolls down the rest of the way, the last sign flickers off, rain ripples the puddles"}
+          ]
+        },
+        {
+          "id": "sh-cat", "title": "The cat's commute", "mood": "sly and smooth",
+          "shots": [
+            {"image": "A black cat sits on a fire escape above a neon alley, looking down", "motion": "The cat's tail flicks, it looks left and right, then crouches to jump, rain drips from the railing"},
+            {"image": "The same black cat walking along the top of a wall beneath glowing shop signs", "motion": "The cat pads along the wall toward the camera, signs flicker, steam drifts from a vent"},
+            {"image": "The same black cat curled up asleep in the warm window of a closed bakery, neon outside", "motion": "The cat breathes slowly, one ear twitches, rain runs down the window glass"}
+          ]
+        },
+        {
+          "id": "sh-train", "title": "The last train", "mood": "lonely, moving",
+          "shots": [
+            {"image": "An empty elevated train platform at night, a single person with an umbrella waiting, city lights behind", "motion": "Rain falls through the platform lights, the person shifts their weight, a distant headlight grows"},
+            {"image": "The same platform with a lit train stopped at it, doors open, warm light spilling out", "motion": "The person steps into the train, the doors slide shut, lights reflect on the wet platform"},
+            {"image": "View through a rain-streaked train window at city lights passing by, a faint reflection of the passenger", "motion": "City lights streak past the window, raindrops slide sideways across the glass, the reflection sways"}
+          ]
+        }
+      ]
+    },
+    {
+      "collection": "Pixel Postcards",
+      "description": "16-bit scenes from a game that never shipped.",
+      "style": "16-bit pixel art, limited palette, crisp pixels, side view like a classic adventure game",
+      "music": "upbeat chiptune with square wave lead and arpeggios, 16-bit adventure game theme",
+      "stories": [
+        {
+          "id": "px-knight", "title": "The knight's errand", "mood": "heroic and bouncy",
+          "shots": [
+            {"image": "A small knight with a red plume stands at a castle gate at sunrise, a road leading to far hills", "motion": "The flag on the castle waves, the knight walks out along the road, clouds scroll slowly, pixel art kept"},
+            {"image": "The same knight crossing a rope bridge over a canyon with a waterfall, birds in the sky", "motion": "The bridge sways as the knight walks across, the waterfall animates, birds flap by, pixel art kept"},
+            {"image": "The same knight handing a letter to a baker in a village square, a fountain behind them", "motion": "The knight holds out the letter, the baker bows, the fountain sparkles, villagers bob, pixel art kept"}
+          ]
+        },
+        {
+          "id": "px-rocket", "title": "Rocket day", "mood": "exciting, building",
+          "shots": [
+            {"image": "A small rocket on a launch pad in a desert at dawn with a tiny control hut and a countdown sign", "motion": "Steam vents from the rocket, lights blink on the hut, the countdown sign flashes, pixel art kept"},
+            {"image": "The same rocket lifting off with pixel flames and smoke clouds billowing across the pad", "motion": "The rocket rises with flickering flames, smoke spreads outward, the screen shakes slightly, pixel art kept"},
+            {"image": "The same rocket in starry space passing a ringed planet, Earth small behind it", "motion": "Stars scroll past, the rocket's engine pulses, the ringed planet drifts by, pixel art kept"}
+          ]
+        },
+        {
+          "id": "px-fisher", "title": "Gone fishing", "mood": "lazy and sunny",
+          "shots": [
+            {"image": "A fisher in a straw hat sits on a wooden pier on a lake, line in the water, mountains behind", "motion": "The water shimmers, the float bobs, clouds drift, the fisher nods off, pixel art kept"},
+            {"image": "The same fisher standing and pulling hard on a bent rod, a big splash in the water", "motion": "The rod bends and shakes, water splashes up, the fisher leans back, pixel art kept"},
+            {"image": "The same fisher holding up a tiny fish beside a campfire on the shore at dusk, stars appearing", "motion": "The campfire flickers, the tiny fish wiggles, fireflies blink, stars twinkle, pixel art kept"}
+          ]
+        }
+      ]
+    }
+  ],
+  "clips": {
+    "collection": "Moving Pictures",
+    "description": "A picture first, then five seconds of it coming to life.",
+    "items": [
+      {"id": "m2-glassblower", "title": "Glassblower", "image": "A glassblower shaping a glowing orange bulb of molten glass on a pipe in a dark workshop, sparks, photoreal", "motion": "The glassblower turns the pipe steadily, the molten glass glows and stretches, sparks drift upward"},
+      {"id": "m2-stained-glass", "title": "Cathedral of compute", "image": "A tall gothic stained glass window depicting a server rack as a saintly figure, coloured light rays across a stone floor, dim chapel", "motion": "Dust floats through the coloured light rays, the light slowly shifts across the floor as if clouds pass outside, slow push-in"},
+      {"id": "m2-tide-pool", "title": "Tide pool", "image": "Macro photograph of a tide pool with a red starfish, anemones and a small hermit crab, clear water, sunlight", "motion": "The anemones wave, the hermit crab walks across the sand, light ripples on the water surface"},
+      {"id": "m2-bonsai-storm", "title": "Weather in a jar", "image": "A glass jar on a windowsill containing a tiny thunderstorm cloud over a miniature bonsai tree, photoreal, soft evening light", "motion": "The little cloud churns and flashes with tiny lightning, rain falls on the bonsai, the leaves shake"},
+      {"id": "m2-market", "title": "Spice market", "image": "Overhead view of a spice market stall with heaped cones of red, yellow and orange spices in brass bowls, hands reaching in", "motion": "A hand scoops spice and lets it pour back in a soft stream, dust rises, the camera drifts slowly across the bowls"},
+      {"id": "m2-aurora", "title": "Aurora cabin", "image": "A small wooden cabin with glowing windows on a snowy plain under green and violet aurora, stars, wide photograph", "motion": "The aurora ripples and flows across the sky, smoke rises from the chimney, snow sparkles"},
+      {"id": "m2-origami", "title": "Paper cranes", "image": "Hundreds of colourful origami cranes hanging on strings in a sunlit room, soft focus background", "motion": "The cranes turn and sway gently on their strings in a breeze, sunlight flickers between them"},
+      {"id": "m2-vinyl", "title": "Side A", "image": "Close-up of a turntable needle on a spinning vinyl record, warm lamp light, dust on the grooves, shallow depth of field", "motion": "The record spins steadily, the tonearm rides the groove with a slight wobble, light glints across the vinyl"},
+      {"id": "m2-ukiyo-wave", "title": "Woodblock wave", "image": "Ukiyo-e woodblock print of a great wave with a small fishing boat and a mountain in the distance, flat colours, visible paper grain", "motion": "The wave curls and crashes in slow layered motion, foam fingers reach, the boat rides up the swell, woodblock style kept"},
+      {"id": "m2-mech-garden", "title": "Clockwork garden", "image": "A garden of brass clockwork flowers with gear petals and copper stems, a mechanical bee hovering, soft morning light", "motion": "The gear petals rotate and open, the mechanical bee hovers from flower to flower, stems sway"},
+      {"id": "m2-candle", "title": "Letter by candlelight", "image": "A hand writing with a quill on parchment by a single candle, ink bottle, dark wooden desk, oil painting style", "motion": "The quill moves across the parchment leaving ink, the candle flame flickers and wax drips, painted style kept"},
+      {"id": "m2-rack-spring", "title": "Rack in bloom", "image": "A single server rack standing in a meadow of wildflowers in spring, vines climbing it, blinking green lights, butterflies, cinematic photograph", "motion": "The grass and flowers sway in the wind, butterflies flutter around the rack, its lights blink in sequence, slow orbit"}
+    ]
+  }
+}

@@ -51,3 +51,24 @@ scripts/batch/run.py status first-night --instance homelab
 ```
 
 Ids must be unique across the manifest; they are what the state file tracks.
+
+## Short films
+
+A manifest can also hold picture-to-video work:
+
+- `clips`: single pictures, each followed by a video that starts from it.
+- `series`: stories of a few shots. The first shot is drawn; later shots are
+  edits of it, so the character and style carry over. Every shot becomes a
+  video and every story gets an instrumental score, with the first shot as its
+  cover.
+
+`collect.py` runs beside (or after) `run.py`. It downloads each finished video
+once under a readable name, joins a story's shots over its score into one film
+(ffmpeg), joins a series into a reel, and reads every finished job back from
+the API into `Measurements/<name>-metrics.csv`: queue wait, render time, GPU,
+host, seed, frame size and count, file size, prompt.
+
+```bash
+scripts/batch/run.py run short-films -I homelab
+scripts/batch/collect.py short-films -I homelab --out ~/some/folder --watch
+```
