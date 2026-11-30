@@ -70,7 +70,8 @@ CSRF_TRUSTED_ORIGINS = _env_list("DJANGO_CSRF_TRUSTED_ORIGINS", _DEV_FRONTEND_OR
 CORS_ALLOW_CREDENTIALS = True
 # Let the (cross-origin in dev) frontend read the stored-audio handle that
 # /v1/audio/speech returns on headers (the body is raw audio bytes).
-CORS_EXPOSE_HEADERS = ["X-Asset-Id", "X-Asset-Url", "X-Inference-Request-Id", "Retry-After"]
+CORS_EXPOSE_HEADERS = ["X-Asset-Id", "X-Asset-Url", "X-Inference-Request-Id", "Retry-After",
+                        "X-Render-Ms", "X-Gain-Match-Db", "X-Duration-Seconds"]
 CORS_ALLOW_METHODS = ["DELETE", "GET", "OPTIONS", "PATCH", "POST", "PUT"]
 CORS_ALLOW_HEADERS = [
     "accept",
@@ -221,6 +222,10 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "inference": os.environ.get("INFERENCE_RATE_LIMIT", "60/min"),
         "models": os.environ.get("MODELS_RATE_LIMIT", "120/min"),
+        # Audio effects run on the API's own CPU, not a GPU, and the effects
+        # page previews on every knob turn, so the bucket is roomier.
+        "effects": os.environ.get("EFFECTS_RATE_LIMIT", "240/min"),
+        "effects_anon": os.environ.get("ANON_EFFECTS_RATE_LIMIT", "60/min"),
         # Fallbacks for guest/passcode accounts; the live values come from
         # the admin-editable AccessPolicy (these apply if it's unreadable).
         "inference_anon": os.environ.get("ANON_INFERENCE_RATE_LIMIT", "15/min"),

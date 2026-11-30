@@ -143,6 +143,7 @@
       "textToSpeech": "Texto a voz",
       "voiceCloning": "Clonación de voz",
       "audioEnhance": "Mejora de audio",
+      "audioEffects": "Efectos de audio",
       "musicGeneration": "Generación de música",
       "catalog": "Catálogo",
       "yourRequests": "Tus peticiones",
@@ -820,5 +821,489 @@
     "prompt": "Prompt",
     "copy": "Copiar",
     "copied": "Copiado"
+  },
+  "audioFx": {
+    "title": "Efectos de audio",
+    "subtitle": "Pon una voz al teléfono, en la radio, en una catedral o dentro de un robot. 54 presets y una pedalera de perillas, procesados con pedalboard de Spotify.",
+    "source": "Fuente",
+    "yourClips": "Tus clips",
+    "upload": "Subir",
+    "record": "Grabar",
+    "stop": "Detener",
+    "samples": "Voces de ejemplo",
+    "noSource": "Elige una voz de ejemplo, uno de tus clips, un archivo o el micrófono.",
+    "sourceFailed": "No se pudo cargar ese audio.",
+    "tooLarge": "Ese archivo es demasiado grande (25 MB como máximo).",
+    "recording": "Grabando",
+    "micDenied": "Se denegó el acceso al micrófono.",
+    "customChain": "Tu propia cadena",
+    "custom": "Personalizado",
+    "edited": "Editado",
+    "original": "Original",
+    "effected": "Con efecto",
+    "compare": "Comparar",
+    "rendering": "Procesando…",
+    "abHint": "Espacio reproduce y pausa. A y B eligen un lado, X alterna entre ellos. Haz clic en una forma de onda para saltar.",
+    "download": "Descargar",
+    "matchLoudness": "Igualar volumen",
+    "matchLoudnessHint": "Lleva el efecto al volumen del original, para comparar el sonido y no el nivel.",
+    "renderedIn": "Procesado en {ms} ms",
+    "titleLabel": "Título",
+    "save": "Guardar",
+    "saved": "Guardado en tu biblioteca",
+    "view": "Ver",
+    "saveFailed": "No se pudo guardar.",
+    "renderFailed": "No se pudo procesar esa cadena.",
+    "loadFailed": "No se pudieron cargar los efectos. Inténtalo de nuevo en un momento.",
+    "board": "Pedalera",
+    "boardHint": "Arrastra una perilla hacia arriba o abajo, usa la rueda o haz doble clic para restablecerla.",
+    "reset": "Restablecer",
+    "blank": "Empezar en blanco",
+    "addEffect": "Añadir efecto",
+    "emptyChain": "Aún no hay efectos. Añade uno o elige un preset.",
+    "recent": "Tus efectos guardados",
+    "presetsTitle": "Ajustes preestablecidos",
+    "presets": {
+      "telephone": {
+        "name": "Teléfono fijo",
+        "description": "La banda de 300–3400 Hz de una línea de cobre, muestreada a 8 kHz con un toque de suciedad."
+      },
+      "cell_phone": {
+        "name": "Móvil (GSM)",
+        "description": "Un códec GSM 2G real: metálico, emborronado, inconfundiblemente una llamada de 2005."
+      },
+      "old_time_radio": {
+        "name": "Radio antigua",
+        "description": "Un aparato de los años 40: banda estrecha y nasal, calidez de válvulas, siseo y zumbido de red."
+      },
+      "am_radio": {
+        "name": "Radio AM",
+        "description": "Una emisora hablada en onda media: aplastada, 5 kHz de ancho, algo de estática."
+      },
+      "walkie_talkie": {
+        "name": "Walkie-talkie",
+        "description": "Pulsar para hablar: crujiente, de banda limitada, con un chasquido de squelch en cada extremo."
+      },
+      "intercom": {
+        "name": "Altavoz de autoservicio",
+        "description": "Un altavoz barato en una caja metálica: nasal, recortado, encajonado."
+      },
+      "megaphone": {
+        "name": "Megáfono",
+        "description": "Un megáfono en una manifestación: todo medios, saturado, rebotando en los edificios."
+      },
+      "police_scanner": {
+        "name": "Escáner policial",
+        "description": "Avisos por un escáner: estrecho, comprimido a una tasa de bits baja, bajo mucha estática."
+      },
+      "podcast": {
+        "name": "Listo para pódcast",
+        "description": "Limpio y parejo: sin retumbe, puerta suave, compresión 3:1, un poco de aire y un techo."
+      },
+      "radio_dj": {
+        "name": "Locutor de radio",
+        "description": "Voz de matinal de FM: graves grandes, presencia al frente, muy comprimida y fuerte."
+      },
+      "warm_close": {
+        "name": "Cálido y cercano",
+        "description": "Calidez de proximidad y agudos más suaves: una lectura íntima de madrugada."
+      },
+      "crisp": {
+        "name": "Nítido y presente",
+        "description": "Quita el barro y realza los 4 kHz y la banda de aire para que la voz se abra paso."
+      },
+      "trailer_voice": {
+        "name": "Tráiler de película",
+        "description": "«En un mundo…»: un poco más grave, graves enormes, aplastada, en una gran sala."
+      },
+      "de_ess_soft": {
+        "name": "Suave y sedoso",
+        "description": "Doma las eses ásperas y el brillo para una voz suave y adormecida."
+      },
+      "small_room": {
+        "name": "Sala pequeña",
+        "description": "Una oficina enmoquetada: una reflexión corta y natural que quita la sequedad."
+      },
+      "bathroom": {
+        "name": "Baño",
+        "description": "Azulejos por todas partes: brillante, resonante, con menos de un segundo de cola."
+      },
+      "stairwell": {
+        "name": "Escalera de hormigón",
+        "description": "Paredes duras y una cola metálica y aleteante."
+      },
+      "concert_hall": {
+        "name": "Sala de conciertos",
+        "description": "Una sala grande y cálida con dos segundos de cola."
+      },
+      "cathedral": {
+        "name": "Catedral",
+        "description": "Piedra y cinco segundos de cola. Habla despacio."
+      },
+      "subtle_echo": {
+        "name": "Un poco de eco",
+        "description": "Una repetición suave y un toque de sala, para que una voz seca esté en algún lugar."
+      },
+      "slapback": {
+        "name": "Slapback",
+        "description": "El único rebote de 90 ms de los discos de rockabilly de los 50."
+      },
+      "canyon": {
+        "name": "Eco de cañón",
+        "description": "Hola… hola… hola. Repeticiones largas que se pierden en la distancia."
+      },
+      "stadium": {
+        "name": "Megafonía de estadio",
+        "description": "Un locutor en un estadio: banda de bocina, ecos tardíos de la grada del fondo."
+      },
+      "next_room": {
+        "name": "A través de la pared",
+        "description": "Alguien hablando en la habitación de al lado: apagado, bajo y con sala."
+      },
+      "underwater": {
+        "name": "Bajo el agua",
+        "description": "Apagado y ondulante, como con la cabeza sumergida en la bañera."
+      },
+      "spring_reverb": {
+        "name": "Reverb de muelle",
+        "description": "El tanque elástico de un amplificador de guitarra o de una mesa de dub."
+      },
+      "plate_reverb": {
+        "name": "Reverb de placa",
+        "description": "La placa de estudio densa y brillante de todas las voces de los 70."
+      },
+      "reverse_reverb": {
+        "name": "Reverb invertida",
+        "description": "Cada palabra llega precedida de su propio eco, que crece antes de pronunciarse."
+      },
+      "chipmunk": {
+        "name": "Ardilla",
+        "description": "Siete semitonos más agudo, a la misma velocidad."
+      },
+      "giant": {
+        "name": "Gigante",
+        "description": "Casi una octava más grave y con estruendo: fi, fai, fo, fum."
+      },
+      "demon": {
+        "name": "Demonio",
+        "description": "Una octava entera más grave, distorsionado, en una cueva oscura."
+      },
+      "robot": {
+        "name": "Robot",
+        "description": "Una voz de máquina con modulación en anillo y bitcrush."
+      },
+      "dalek": {
+        "name": "Villano de ciencia ficción",
+        "description": "El modulador en anillo de 30 Hz detrás de un siglo de alienígenas televisivos."
+      },
+      "alien": {
+        "name": "Transmisión alienígena",
+        "description": "Más aguda, con phaser y modulada, llegando desde muy lejos."
+      },
+      "ghost": {
+        "name": "Fantasma",
+        "description": "Una voz aireada y temblorosa que llega antes que sí misma."
+      },
+      "cartoon": {
+        "name": "Dibujo animado acelerado",
+        "description": "Reproducida rápido como una cinta acelerada: más aguda y veloz."
+      },
+      "slow_mo": {
+        "name": "Cámara lenta",
+        "description": "Reproducida lento como una cinta que se para: grave y arrastrada."
+      },
+      "helicopter": {
+        "name": "Helicóptero",
+        "description": "Trémolo de onda cuadrada que trocea la voz, como hablar a través de las aspas."
+      },
+      "lofi": {
+        "name": "Lo-fi",
+        "description": "Menos bits, menor frecuencia, agudos más oscuros y vinilo debajo."
+      },
+      "vinyl": {
+        "name": "Disco de vinilo",
+        "description": "Crepitar, ruido de superficie y agudos algo apagados, como un LP muy escuchado."
+      },
+      "cassette": {
+        "name": "Casete",
+        "description": "Siseo de cinta, saturación y un poco de wow y flutter."
+      },
+      "8_bit": {
+        "name": "8 bits",
+        "description": "Muestras de 4 bits a 8 kHz sin suavizado: una consola de 1987."
+      },
+      "bad_stream": {
+        "name": "Streaming malo",
+        "description": "El peor ajuste del codificador MP3 a 16 kHz: artefactos acuosos y arremolinados."
+      },
+      "broken_speaker": {
+        "name": "Altavoz reventado",
+        "description": "Un cono diminuto y rasgado: sin graves, sin agudos, todo chisporroteo."
+      },
+      "fuzz": {
+        "name": "Fuzz",
+        "description": "Saturado hasta ondas cuadradas, con el chisporroteo filtrado."
+      },
+      "warm_drive": {
+        "name": "Overdrive cálido",
+        "description": "Saturación suave de estilo valvular que engorda sin crujir."
+      },
+      "slowed_reverb": {
+        "name": "Slowed + reverb",
+        "description": "La edición de internet: 85 % de velocidad y una sala grande y difusa."
+      },
+      "nightcore": {
+        "name": "Nightcore",
+        "description": "Acelerado al 125 %: más agudo, más rápido, más brillante."
+      },
+      "doubler": {
+        "name": "Doblador vocal",
+        "description": "Una segunda toma ligeramente desafinada detrás de la primera para una voz más gruesa."
+      },
+      "jet_flanger": {
+        "name": "Flanger de reactor",
+        "description": "Un chorus corto con realimentación que barre como un avión pasando por encima."
+      },
+      "phaser_70s": {
+        "name": "Phaser setentero",
+        "description": "Un barrido de fase lento y profundo."
+      },
+      "amp_tremolo": {
+        "name": "Trémolo de amplificador",
+        "description": "El volumen pulsante de un amplificador de guitarra vintage."
+      },
+      "filter_sweep": {
+        "name": "Filtro resonante",
+        "description": "Un pasa bajos oscuro y resonante de 24 dB, como un sintetizador analógico."
+      },
+      "dream": {
+        "name": "Onírico",
+        "description": "Chorus, ecos largos y una nube de reverb, para intros y recuerdos."
+      }
+    },
+    "search": "Buscar presets",
+    "clear": "Borrar",
+    "all": "Todos",
+    "noMatch": "Ningún preset coincide.",
+    "moveEarlier": "Mover antes",
+    "moveLater": "Mover después",
+    "removeStage": "Quitar",
+    "enableStage": "Activar",
+    "bypassStage": "Bypass",
+    "noKnobs": "Sin perillas",
+    "openInBoard": "Abrir en la pedalera",
+    "effects": {
+      "highpass": {
+        "label": "Pasa altos",
+        "summary": "Elimina el retumbe y el cuerpo por debajo del corte (6 dB/octava). Apila dos para un corte más pronunciado."
+      },
+      "lowpass": {
+        "label": "Pasa bajos",
+        "summary": "Elimina el aire y el brillo por encima del corte (6 dB/octava)."
+      },
+      "ladder": {
+        "label": "Filtro ladder",
+        "summary": "Un filtro resonante estilo Moog: pasa bajos, pasa altos o pasa banda, 12 o 24 dB/octava."
+      },
+      "low_shelf": {
+        "label": "Shelf de graves",
+        "summary": "Realza o recorta todo por debajo del punto de inflexión: calidez o menos retumbe."
+      },
+      "high_shelf": {
+        "label": "Shelf de agudos",
+        "summary": "Realza o recorta todo por encima del punto de inflexión: aire o menos siseo."
+      },
+      "peak": {
+        "label": "EQ de pico",
+        "summary": "Una campana alrededor de una frecuencia: presencia en 3–5 kHz, nasalidad en 1 kHz, barro en 250 Hz."
+      },
+      "compressor": {
+        "label": "Compresor",
+        "summary": "Iguala las partes fuertes y suaves. Menos umbral y más ratio aplastan más."
+      },
+      "limiter": {
+        "label": "Limitador",
+        "summary": "Un techo: nada suena más fuerte que el umbral. Añade ganancia de compensación."
+      },
+      "gate": {
+        "label": "Puerta de ruido",
+        "summary": "Silencia todo lo que esté por debajo del umbral: respiraciones, ambiente, siseo entre palabras."
+      },
+      "gain": {
+        "label": "Ganancia",
+        "summary": "Sube o baja la señal."
+      },
+      "distortion": {
+        "label": "Distorsión",
+        "summary": "Saturación tanh suave. Poca calienta, mucha ensucia."
+      },
+      "clipping": {
+        "label": "Recorte duro",
+        "summary": "Aplana la onda en el umbral: un altavoz barato y reventado."
+      },
+      "bitcrush": {
+        "label": "Bitcrush",
+        "summary": "Menos bits por muestra: granulado, 8 bits, roto."
+      },
+      "downsample": {
+        "label": "Frecuencia de muestreo",
+        "summary": "Baja a una frecuencia de muestreo menor y vuelve. Los teléfonos van a 8 kHz; zero-order hold produce aliasing como los samplers antiguos."
+      },
+      "mp3": {
+        "label": "Destrozo MP3",
+        "summary": "Pasa el audio por un codificador MP3 real. 9 o más es un streaming malo de 2003."
+      },
+      "gsm": {
+        "label": "Códec GSM",
+        "summary": "El códec de los móviles 2G, de verdad. No tiene perillas."
+      },
+      "chorus": {
+        "label": "Chorus",
+        "summary": "Una copia desafinada y retrasada: doblaje, brillo o (retardo corto + realimentación) un flanger."
+      },
+      "phaser": {
+        "label": "Phaser",
+        "summary": "Muescas en barrido: el silbido de los 70."
+      },
+      "tremolo": {
+        "label": "Trémolo",
+        "summary": "Volumen que oscila a ritmo constante: trémolo de amplificador o, con mucha profundidad, un helicóptero."
+      },
+      "ring_mod": {
+        "label": "Modulador en anillo",
+        "summary": "Multiplica la voz por una onda senoidal. 30–60 Hz es el clásico robot de ciencia ficción."
+      },
+      "reverb": {
+        "label": "Reverb",
+        "summary": "Una sala algorítmica (Freeverb). El tamaño de sala es la longitud de la cola."
+      },
+      "delay": {
+        "label": "Delay",
+        "summary": "Ecos. Corto es slapback; largo con realimentación, un cañón."
+      },
+      "convolution": {
+        "label": "Espacio (IR)",
+        "summary": "Coloca la voz en un espacio con forma real a partir de una respuesta al impulso."
+      },
+      "pitch": {
+        "label": "Cambio de tono",
+        "summary": "Cambia el tono sin cambiar la velocidad (Rubber Band)."
+      },
+      "speed": {
+        "label": "Velocidad de cinta",
+        "summary": "Acelera o ralentiza como una cinta: tono y tempo se mueven juntos."
+      },
+      "stretch": {
+        "label": "Estiramiento temporal",
+        "summary": "Más lento o más rápido con el mismo tono."
+      },
+      "reverse": {
+        "label": "Invertir",
+        "summary": "Lo reproduce al revés. Invertir, reverb, invertir otra vez = un crescendo hacia cada palabra."
+      },
+      "noise": {
+        "label": "Capa de ruido",
+        "summary": "Mezcla siseo, retumbe, crepitar de vinilo, zumbido de red o estática de radio."
+      },
+      "squelch": {
+        "label": "Squelch de radio",
+        "summary": "Un golpe de estática y un clic al abrir y cerrar el botón del walkie-talkie."
+      },
+      "mono": {
+        "label": "Mono",
+        "summary": "Suma a un solo canal, como cualquier teléfono o radio."
+      }
+    },
+    "params": {
+      "cutoff_frequency_hz": "Frecuencia",
+      "mode": "Modo",
+      "cutoff_hz": "Corte",
+      "resonance": "Resonancia",
+      "drive": "Drive",
+      "gain_db": "Ganancia",
+      "q": "Q",
+      "threshold_db": "Umbral",
+      "ratio": "Ratio",
+      "attack_ms": "Ataque",
+      "release_ms": "Liberación",
+      "drive_db": "Drive",
+      "bit_depth": "Bits",
+      "target_sample_rate": "Frecuencia",
+      "quality": "Calidad",
+      "vbr_quality": "Maldad",
+      "rate_hz": "Velocidad",
+      "depth": "Profundidad",
+      "centre_delay_ms": "Retardo",
+      "feedback": "Realimentación",
+      "mix": "Mezcla",
+      "centre_frequency_hz": "Centro",
+      "shape": "Forma",
+      "frequency_hz": "Portadora",
+      "room_size": "Tamaño",
+      "damping": "Amortiguación",
+      "wet_level": "Húmedo",
+      "dry_level": "Seco",
+      "width": "Anchura",
+      "delay_seconds": "Tiempo",
+      "ir": "Espacio",
+      "semitones": "Semitonos",
+      "rate": "Velocidad",
+      "color": "Tipo",
+      "level_db": "Nivel",
+      "burst_ms": "Ráfaga"
+    },
+    "options": {
+      "LPF12": "Pasa bajos 12 dB",
+      "LPF24": "Pasa bajos 24 dB",
+      "HPF12": "Pasa altos 12 dB",
+      "HPF24": "Pasa altos 24 dB",
+      "BPF12": "Pasa banda 12 dB",
+      "BPF24": "Pasa banda 24 dB",
+      "ZeroOrderHold": "Zero-order hold",
+      "Linear": "Lineal",
+      "CatmullRom": "Catmull-Rom",
+      "Lagrange": "Lagrange",
+      "WindowedSinc": "Sinc con ventana",
+      "sine": "Senoidal",
+      "square": "Cuadrada",
+      "triangle": "Triangular",
+      "small_room": "Sala pequeña",
+      "bathroom": "Baño",
+      "closet": "Armario",
+      "car": "Coche",
+      "phone_booth": "Cabina telefónica",
+      "hall": "Sala",
+      "cathedral": "Catedral",
+      "plate": "Placa",
+      "spring": "Muelle",
+      "stairwell": "Escalera",
+      "pink": "Ruido rosa",
+      "white": "Ruido blanco",
+      "brown": "Retumbe",
+      "vinyl": "Crepitar de vinilo",
+      "hum50": "Zumbido de red 50 Hz",
+      "hum60": "Zumbido de red 60 Hz",
+      "radio": "Estática de radio"
+    },
+    "categories": {
+      "broadcast": "Teléfonos y radio",
+      "studio": "Pulido de voz",
+      "space": "Salas y ecos",
+      "character": "Personajes",
+      "lofi": "Lo-fi y textura",
+      "music": "Música y creatividad"
+    },
+    "groups": {
+      "filter": "Filtros",
+      "eq": "EQ",
+      "dynamics": "Dinámica",
+      "drive": "Saturación",
+      "lofi": "Lo-fi",
+      "modulation": "Modulación",
+      "space": "Espacio",
+      "pitch": "Tono y tiempo",
+      "texture": "Textura",
+      "utility": "Utilidades"
+    }
   }
 }

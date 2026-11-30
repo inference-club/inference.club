@@ -268,6 +268,20 @@ const answerJson = computed(() => {
         />
       </div>
 
+      <!-- Audio effect: A/B against the original, chain chips, back to the board -->
+      <div v-else-if="type === 'EFFECT'">
+        <FxComparison
+          v-if="req.output_audio_url"
+          :original-src="req.audio_url || null"
+          :effect-src="req.output_audio_url"
+          :payload="req.payload"
+          :results="req.results"
+          :request-ref="req.public_id || String(req.id)"
+          :download-name="`inference-club-${req.public_id || req.id}.mp3`"
+        />
+        <p v-else class="rounded-2xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">{{ failed ? t('request.failed') : t('request.nothingStored') }}</p>
+      </div>
+
       <!-- Audio clean-up: before and after -->
       <div v-else-if="type === 'ENHANCE'" class="grid gap-3 sm:grid-cols-2">
         <AudioClip v-if="req.audio_url" :src="req.audio_url" :label="t('request.original')" />

@@ -52,6 +52,8 @@ const isMusic = computed(() => props.request.inference_type === 'MUSIC')
 const isVideo = computed(() => props.request.inference_type === 'VIDEO')
 // ENHANCE (StudioVoice): original audio in → cleaned audio out.
 const isEnhance = computed(() => props.request.inference_type === 'ENHANCE')
+// EFFECT (pedalboard): the same before/after, through the shared A/B player.
+const isEffect = computed(() => props.request.inference_type === 'EFFECT')
 const fmtSeconds = (s?: number | null) =>
   s == null ? null : s >= 60 ? `${Math.floor(s / 60)}m ${Math.round(s % 60)}s` : `${s.toFixed(1)}s`
 
@@ -224,6 +226,18 @@ const hostLabel = computed(
       </div>
     </div>
 
+    <!-- EFFECT: original ⇄ effected, one A/B player -->
+    <div v-else-if="isEffect" ref="mediaEl" class="mt-3" @click.stop>
+      <FxComparison
+        :original-src="whenInView(props.request.audio_url) || null"
+        :effect-src="whenInView(props.request.output_audio_url) || null"
+        :payload="props.request.payload"
+        :results="props.request.results"
+        :summary="props.request.effect"
+        compact
+      />
+    </div>
+
     <!-- ENHANCE: original audio → cleaned audio -->
     <div v-else-if="isEnhance" ref="mediaEl" class="mt-3 grid gap-4 sm:grid-cols-2">
       <div class="min-w-0">
@@ -390,7 +404,7 @@ const hostLabel = computed(
     <!-- Footer metadata -->
     <div class="mt-3 pt-3 border-t flex items-center gap-4 flex-wrap text-xs text-muted-foreground">
       <span
-        v-if="isStt || isTts || isMusic || isEnhance"
+        v-if="isStt || isTts || isMusic || isEnhance || isEffect"
         class="inline-flex items-center gap-1"
         title="Audio duration"
       >

@@ -147,6 +147,7 @@
       "textToSpeech": "Text to speech",
       "voiceCloning": "Voice cloning",
       "audioEnhance": "Audio enhancement",
+      "audioEffects": "Audio effects",
       "musicGeneration": "Music generation",
       "catalog": "Catalog",
       "yourRequests": "Your requests",
@@ -914,5 +915,489 @@
     "prompt": "Prompt",
     "copy": "Copy",
     "copied": "Copied"
+  },
+  "audioFx": {
+    "title": "Audio effects",
+    "subtitle": "Put a voice on the phone, on the radio, in a cathedral or in a robot. 54 presets and a pedalboard of knobs, rendered by Spotify's pedalboard.",
+    "source": "Source",
+    "yourClips": "Your clips",
+    "upload": "Upload",
+    "record": "Record",
+    "stop": "Stop",
+    "samples": "Sample voices",
+    "noSource": "Pick a sample voice, one of your clips, a file or the mic.",
+    "sourceFailed": "Could not load that audio.",
+    "tooLarge": "That file is too large (25 MB at most).",
+    "recording": "Recording",
+    "micDenied": "Microphone access was denied.",
+    "customChain": "Your own chain",
+    "custom": "Custom",
+    "edited": "Edited",
+    "original": "Original",
+    "effected": "With effect",
+    "compare": "Compare",
+    "rendering": "Rendering…",
+    "abHint": "Space plays and pauses. A and B pick a side, X flips between them. Click a waveform to jump.",
+    "download": "Download",
+    "matchLoudness": "Match loudness",
+    "matchLoudnessHint": "Brings the effect to the original's loudness, so you compare the sound and not the volume.",
+    "renderedIn": "Rendered in {ms} ms",
+    "titleLabel": "Title",
+    "save": "Save",
+    "saved": "Saved to your library",
+    "view": "View",
+    "saveFailed": "Could not save.",
+    "renderFailed": "Could not render that chain.",
+    "loadFailed": "Could not load the effects. Try again in a moment.",
+    "board": "Pedalboard",
+    "boardHint": "Drag a knob up or down, scroll it, or double-click to reset.",
+    "reset": "Reset",
+    "blank": "Start blank",
+    "addEffect": "Add effect",
+    "emptyChain": "No effects yet. Add one, or pick a preset.",
+    "recent": "Your saved effects",
+    "presetsTitle": "Presets",
+    "presets": {
+      "telephone": {
+        "name": "Landline telephone",
+        "description": "The 300–3400 Hz band of a copper phone line, sampled at 8 kHz with a touch of grit."
+      },
+      "cell_phone": {
+        "name": "Mobile phone (GSM)",
+        "description": "A real 2G GSM codec: metallic, smeared, unmistakably a call from 2005."
+      },
+      "old_time_radio": {
+        "name": "Old-time radio",
+        "description": "A 1940s wireless set: a narrow, honky band, valve warmth, hiss and mains hum."
+      },
+      "am_radio": {
+        "name": "AM radio",
+        "description": "A talk station on medium wave: squashed, 5 kHz wide, a little static."
+      },
+      "walkie_talkie": {
+        "name": "Walkie-talkie",
+        "description": "Push-to-talk: crunchy, band-limited, with a squelch burst at each end."
+      },
+      "intercom": {
+        "name": "Drive-thru speaker",
+        "description": "A cheap speaker in a metal box: honky, clipped, boxy."
+      },
+      "megaphone": {
+        "name": "Megaphone",
+        "description": "A bullhorn at a protest: all midrange, driven hard, bouncing off buildings."
+      },
+      "police_scanner": {
+        "name": "Police scanner",
+        "description": "Dispatch over a scanner: narrow, crushed to a low bit rate, under heavy static."
+      },
+      "podcast": {
+        "name": "Podcast ready",
+        "description": "Clean and even: rumble cut, gentle gate, 3:1 compression, a little air, a ceiling."
+      },
+      "radio_dj": {
+        "name": "Radio DJ",
+        "description": "FM breakfast-show voice: big low end, forward presence, compressed hard and loud."
+      },
+      "warm_close": {
+        "name": "Warm and close",
+        "description": "Proximity warmth and a softer top: an intimate, late-night read."
+      },
+      "crisp": {
+        "name": "Crisp and present",
+        "description": "Cuts the mud and lifts 4 kHz and the air band so speech cuts through."
+      },
+      "trailer_voice": {
+        "name": "Movie trailer",
+        "description": "\"In a world…\" — pitched down a little, huge low end, squashed, in a big hall."
+      },
+      "de_ess_soft": {
+        "name": "Soft and smooth",
+        "description": "Tames harsh S sounds and brightness for a gentle, sleepy voice."
+      },
+      "small_room": {
+        "name": "Small room",
+        "description": "A carpeted office: a short, natural reflection that takes the dryness off."
+      },
+      "bathroom": {
+        "name": "Bathroom",
+        "description": "Tiles everywhere: bright, ringy, under a second of decay."
+      },
+      "stairwell": {
+        "name": "Concrete stairwell",
+        "description": "Hard walls and a fluttering, metallic tail."
+      },
+      "concert_hall": {
+        "name": "Concert hall",
+        "description": "A large, warm hall with a two-second tail."
+      },
+      "cathedral": {
+        "name": "Cathedral",
+        "description": "Stone and five seconds of decay. Speak slowly."
+      },
+      "subtle_echo": {
+        "name": "A little echo",
+        "description": "One quiet repeat and a touch of room, so a dry voice sits somewhere."
+      },
+      "slapback": {
+        "name": "Slapback",
+        "description": "The single 90 ms bounce of 50s rockabilly records."
+      },
+      "canyon": {
+        "name": "Canyon echo",
+        "description": "Hello… hello… hello. Long repeats that fade into the distance."
+      },
+      "stadium": {
+        "name": "Stadium PA",
+        "description": "An announcer in a stadium: horn-speaker band, late echoes off the far stand."
+      },
+      "next_room": {
+        "name": "Through the wall",
+        "description": "Someone talking in the next room: muffled, quiet and roomy."
+      },
+      "underwater": {
+        "name": "Underwater",
+        "description": "Muffled and wobbling, as if your head were under the bath water."
+      },
+      "spring_reverb": {
+        "name": "Spring reverb",
+        "description": "The boingy tank in a guitar amp or a dub mixing desk."
+      },
+      "plate_reverb": {
+        "name": "Plate reverb",
+        "description": "The dense, bright studio plate on every 70s vocal."
+      },
+      "reverse_reverb": {
+        "name": "Reverse reverb",
+        "description": "Each word is approached by its own echo, swelling in before it is spoken."
+      },
+      "chipmunk": {
+        "name": "Chipmunk",
+        "description": "Seven semitones up, same speed."
+      },
+      "giant": {
+        "name": "Giant",
+        "description": "An octave-ish down with a boom: Fee-fi-fo-fum."
+      },
+      "demon": {
+        "name": "Demon",
+        "description": "A full octave down, distorted, in a dark cave."
+      },
+      "robot": {
+        "name": "Robot",
+        "description": "A ring-modulated, bit-crushed machine voice."
+      },
+      "dalek": {
+        "name": "Sci-fi villain",
+        "description": "The 30 Hz ring modulator behind a century of TV aliens."
+      },
+      "alien": {
+        "name": "Alien transmission",
+        "description": "Pitched up, phased and modulated, coming in from far away."
+      },
+      "ghost": {
+        "name": "Ghost",
+        "description": "A breathy, wavering voice that arrives before itself."
+      },
+      "cartoon": {
+        "name": "Cartoon speed-up",
+        "description": "Played fast like a sped-up tape: higher and quicker."
+      },
+      "slow_mo": {
+        "name": "Slow motion",
+        "description": "Played slow like a tape winding down: deep and dragging."
+      },
+      "helicopter": {
+        "name": "Helicopter",
+        "description": "Square-wave tremolo chopping the voice, like talking through rotor blades."
+      },
+      "lofi": {
+        "name": "Lo-fi",
+        "description": "Fewer bits, lower rate, a darker top and vinyl underneath."
+      },
+      "vinyl": {
+        "name": "Vinyl record",
+        "description": "Crackle, surface rumble and a slightly dull top, like a well-loved LP."
+      },
+      "cassette": {
+        "name": "Cassette tape",
+        "description": "Tape hiss, saturation and a little wow and flutter."
+      },
+      "8_bit": {
+        "name": "8-bit",
+        "description": "4-bit samples at 8 kHz with no smoothing: a game console from 1987."
+      },
+      "bad_stream": {
+        "name": "Bad internet stream",
+        "description": "The worst MP3 encoder setting at 16 kHz: swirly, watery artefacts."
+      },
+      "broken_speaker": {
+        "name": "Blown speaker",
+        "description": "A tiny, torn speaker cone: no bass, no top, all fizz."
+      },
+      "fuzz": {
+        "name": "Fuzz",
+        "description": "Driven to square waves, with the fizz filtered off."
+      },
+      "warm_drive": {
+        "name": "Warm overdrive",
+        "description": "Gentle valve-style saturation that thickens without crunching."
+      },
+      "slowed_reverb": {
+        "name": "Slowed + reverb",
+        "description": "The internet edit: 85% speed and a big, washy hall."
+      },
+      "nightcore": {
+        "name": "Nightcore",
+        "description": "Sped up to 125%: higher, faster, brighter."
+      },
+      "doubler": {
+        "name": "Vocal doubler",
+        "description": "A second, slightly detuned take behind the first for a thicker voice."
+      },
+      "jet_flanger": {
+        "name": "Jet flanger",
+        "description": "A short, fed-back chorus sweeping like a jet overhead."
+      },
+      "phaser_70s": {
+        "name": "70s phaser",
+        "description": "A slow, deep phase sweep."
+      },
+      "amp_tremolo": {
+        "name": "Amp tremolo",
+        "description": "The pulsing volume of a vintage guitar amp."
+      },
+      "filter_sweep": {
+        "name": "Resonant filter",
+        "description": "A dark, resonant 24 dB low-pass like an analog synth."
+      },
+      "dream": {
+        "name": "Dreamy",
+        "description": "Chorus, long echoes and a cloud of reverb, for intros and memories."
+      }
+    },
+    "search": "Search presets",
+    "clear": "Clear",
+    "all": "All",
+    "noMatch": "No preset matches that.",
+    "moveEarlier": "Move earlier",
+    "moveLater": "Move later",
+    "removeStage": "Remove",
+    "enableStage": "Turn on",
+    "bypassStage": "Bypass",
+    "noKnobs": "No knobs",
+    "openInBoard": "Open in the effects board",
+    "effects": {
+      "highpass": {
+        "label": "High-pass",
+        "summary": "Removes rumble and body below the cutoff (6 dB/octave). Stack two for a steeper cut."
+      },
+      "lowpass": {
+        "label": "Low-pass",
+        "summary": "Removes air and sparkle above the cutoff (6 dB/octave)."
+      },
+      "ladder": {
+        "label": "Ladder filter",
+        "summary": "A Moog-style resonant filter: low-, high- or band-pass, 12 or 24 dB/octave."
+      },
+      "low_shelf": {
+        "label": "Low shelf",
+        "summary": "Boosts or cuts everything below the corner: warmth, or less boom."
+      },
+      "high_shelf": {
+        "label": "High shelf",
+        "summary": "Boosts or cuts everything above the corner: air, or less hiss."
+      },
+      "peak": {
+        "label": "Peak EQ",
+        "summary": "A bell around one frequency: presence at 3–5 kHz, honk at 1 kHz, mud at 250 Hz."
+      },
+      "compressor": {
+        "label": "Compressor",
+        "summary": "Evens out loud and quiet parts. Lower threshold and higher ratio squash harder."
+      },
+      "limiter": {
+        "label": "Limiter",
+        "summary": "A ceiling: nothing gets louder than the threshold. Adds make-up gain."
+      },
+      "gate": {
+        "label": "Noise gate",
+        "summary": "Silences everything quieter than the threshold: breaths, room tone, hiss between words."
+      },
+      "gain": {
+        "label": "Gain",
+        "summary": "Turns the signal up or down."
+      },
+      "distortion": {
+        "label": "Distortion",
+        "summary": "Soft tanh saturation. A little warms, a lot fuzzes."
+      },
+      "clipping": {
+        "label": "Hard clip",
+        "summary": "Flat-tops the wave at the threshold: a cheap, blown speaker."
+      },
+      "bitcrush": {
+        "label": "Bitcrush",
+        "summary": "Fewer bits per sample: grainy, 8-bit, broken."
+      },
+      "downsample": {
+        "label": "Sample rate",
+        "summary": "Drops to a lower sample rate and back. Telephones are 8 kHz; zero-order hold aliases like old samplers."
+      },
+      "mp3": {
+        "label": "MP3 crush",
+        "summary": "Runs the audio through a real MP3 encoder. 9+ is a bad 2003 stream."
+      },
+      "gsm": {
+        "label": "GSM codec",
+        "summary": "The 2G mobile phone codec, for real. Has no knobs."
+      },
+      "chorus": {
+        "label": "Chorus",
+        "summary": "A detuned, delayed copy: doubling, shimmer, or (short delay + feedback) a flanger."
+      },
+      "phaser": {
+        "label": "Phaser",
+        "summary": "Sweeping notches: the 70s whoosh."
+      },
+      "tremolo": {
+        "label": "Tremolo",
+        "summary": "Volume wobbling at a steady rate: amp-style tremolo, or a helicopter at high depth."
+      },
+      "ring_mod": {
+        "label": "Ring modulator",
+        "summary": "Multiplies the voice by a sine wave. 30–60 Hz is the classic sci-fi robot."
+      },
+      "reverb": {
+        "label": "Reverb",
+        "summary": "An algorithmic room (Freeverb). Room size is the length of the tail."
+      },
+      "delay": {
+        "label": "Delay",
+        "summary": "Echoes. Short is slapback, long with feedback is a canyon."
+      },
+      "convolution": {
+        "label": "Space (IR)",
+        "summary": "Puts the voice in a real-shaped space from an impulse response."
+      },
+      "pitch": {
+        "label": "Pitch shift",
+        "summary": "Changes pitch without changing speed (Rubber Band)."
+      },
+      "speed": {
+        "label": "Tape speed",
+        "summary": "Speeds up or slows down like a tape: pitch and tempo move together."
+      },
+      "stretch": {
+        "label": "Time stretch",
+        "summary": "Slower or faster at the same pitch."
+      },
+      "reverse": {
+        "label": "Reverse",
+        "summary": "Plays it backwards. Reverse, reverb, reverse again = a swell into each word."
+      },
+      "noise": {
+        "label": "Noise bed",
+        "summary": "Mixes in hiss, rumble, vinyl crackle, mains hum or radio static."
+      },
+      "squelch": {
+        "label": "Radio squelch",
+        "summary": "A burst of static and a click when the walkie-talkie key opens and closes."
+      },
+      "mono": {
+        "label": "Mono",
+        "summary": "Sums to one channel, like any phone or radio."
+      }
+    },
+    "params": {
+      "cutoff_frequency_hz": "Frequency",
+      "mode": "Mode",
+      "cutoff_hz": "Cutoff",
+      "resonance": "Resonance",
+      "drive": "Drive",
+      "gain_db": "Gain",
+      "q": "Q",
+      "threshold_db": "Threshold",
+      "ratio": "Ratio",
+      "attack_ms": "Attack",
+      "release_ms": "Release",
+      "drive_db": "Drive",
+      "bit_depth": "Bits",
+      "target_sample_rate": "Rate",
+      "quality": "Quality",
+      "vbr_quality": "Badness",
+      "rate_hz": "Rate",
+      "depth": "Depth",
+      "centre_delay_ms": "Delay",
+      "feedback": "Feedback",
+      "mix": "Mix",
+      "centre_frequency_hz": "Centre",
+      "shape": "Shape",
+      "frequency_hz": "Carrier",
+      "room_size": "Size",
+      "damping": "Damping",
+      "wet_level": "Wet",
+      "dry_level": "Dry",
+      "width": "Width",
+      "delay_seconds": "Time",
+      "ir": "Space",
+      "semitones": "Semitones",
+      "rate": "Speed",
+      "color": "Kind",
+      "level_db": "Level",
+      "burst_ms": "Burst"
+    },
+    "options": {
+      "LPF12": "Low-pass 12 dB",
+      "LPF24": "Low-pass 24 dB",
+      "HPF12": "High-pass 12 dB",
+      "HPF24": "High-pass 24 dB",
+      "BPF12": "Band-pass 12 dB",
+      "BPF24": "Band-pass 24 dB",
+      "ZeroOrderHold": "Zero-order hold",
+      "Linear": "Linear",
+      "CatmullRom": "Catmull-Rom",
+      "Lagrange": "Lagrange",
+      "WindowedSinc": "Windowed sinc",
+      "sine": "Sine",
+      "square": "Square",
+      "triangle": "Triangle",
+      "small_room": "Small room",
+      "bathroom": "Bathroom",
+      "closet": "Closet",
+      "car": "Car",
+      "phone_booth": "Phone box",
+      "hall": "Hall",
+      "cathedral": "Cathedral",
+      "plate": "Plate",
+      "spring": "Spring",
+      "stairwell": "Stairwell",
+      "pink": "Pink noise",
+      "white": "White noise",
+      "brown": "Rumble",
+      "vinyl": "Vinyl crackle",
+      "hum50": "Mains hum 50 Hz",
+      "hum60": "Mains hum 60 Hz",
+      "radio": "Radio static"
+    },
+    "categories": {
+      "broadcast": "Phones & radio",
+      "studio": "Voice polish",
+      "space": "Rooms & echoes",
+      "character": "Characters",
+      "lofi": "Lo-fi & texture",
+      "music": "Music & creative"
+    },
+    "groups": {
+      "filter": "Filters",
+      "eq": "EQ",
+      "dynamics": "Dynamics",
+      "drive": "Drive",
+      "lofi": "Lo-fi",
+      "modulation": "Modulation",
+      "space": "Space",
+      "pitch": "Pitch & time",
+      "texture": "Texture",
+      "utility": "Utility"
+    }
   }
 }

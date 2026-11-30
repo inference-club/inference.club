@@ -3,7 +3,7 @@
 // glance. The single source of modality color+icon — reuse anywhere a type
 // needs visual identity (cards, detail pages, playground strips).
 import {
-  MessageSquare, Mic, AudioLines, Music, Image as ImageIcon, Box, Clapperboard, Waves,
+  MessageSquare, Mic, AudioLines, Music, Image as ImageIcon, Box, Clapperboard, Waves, SlidersHorizontal,
 } from 'lucide-vue-next'
 import type { InferenceType } from '@/types'
 
@@ -41,6 +41,10 @@ const META: Record<InferenceType, { icon: unknown; classes: string }> = {
   ENHANCE: {
     icon: Waves,
     classes: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/25',
+  },
+  EFFECT: {
+    icon: SlidersHorizontal,
+    classes: 'bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/25',
   },
 }
 

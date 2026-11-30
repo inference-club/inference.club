@@ -818,6 +818,7 @@ class InferenceRequest(BaseModel):
         ("SCRAPE", "Web Scrape"),
         ("RENDER", "Video Compose"),
         ("ENHANCE", "Audio Enhancement"),
+        ("EFFECT", "Audio Effect"),  # pedalboard chain over audio, on the API's CPU
     )
 
     STATUS_CHOICES = (

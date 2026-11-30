@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref, watch, computed } from 'vue'
 import { toast } from 'vue-sonner'
-import {
+import { SlidersHorizontal,
   LayoutGrid, Rows3, MessageSquare, Image as ImageIcon, Clapperboard, Mic, Mic2,
   AudioLines, Music, Box, Waves, Globe,
 } from 'lucide-vue-next'
@@ -36,6 +36,7 @@ const TYPE_FILTERS: { value: string; label: string; icon: unknown; active: strin
   { value: 'MUSIC', label: 'Music', icon: Music, active: 'bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-400 border-fuchsia-500/40' },
   { value: 'MESH', label: '3D', icon: Box, active: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/40' },
   { value: 'VOICE', label: 'Voice', icon: Mic2, active: 'bg-violet-500/10 text-violet-700 dark:text-violet-400 border-violet-500/40' },
+  { value: 'EFFECT', label: 'Effects', icon: SlidersHorizontal, active: 'bg-orange-500/10 text-orange-700 dark:text-orange-400 border-orange-500/40' },
   { value: 'ENHANCE', label: 'Enhance', icon: Waves, active: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border-cyan-500/40' },
   { value: 'SCRAPE', label: 'Scrape', icon: Globe, active: 'bg-slate-500/10 text-slate-700 dark:text-slate-300 border-slate-500/40' },
 ]

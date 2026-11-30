@@ -1,4 +1,4 @@
-export type InferenceType = 'LLM' | 'STT' | 'IMAGE' | 'VIDEO' | 'TTS' | 'MESH' | 'MUSIC' | 'VOICE' | 'ENHANCE'
+export type InferenceType = 'LLM' | 'STT' | 'IMAGE' | 'VIDEO' | 'TTS' | 'MESH' | 'MUSIC' | 'VOICE' | 'ENHANCE' | 'EFFECT'
 
 // Generation stats for an image-to-3D (MESH) request, mirrored from the
 // upstream X-Trellis-Metadata header.
@@ -163,6 +163,9 @@ export interface InferenceRequest {
   has_reasoning?: boolean
   // Short "where it ran" label (e.g. "RTX 4090") for the music list chips.
   gpu_label?: string | null
+
+  // EFFECT only (list serializer): preset, stage types, coarse waveforms.
+  effect?: { preset?: string | null; chain?: { type: string; params: Record<string, number | string>; bypass?: boolean }[]; peaks_in?: number[]; peaks_out?: number[] } | null
 
   // Detail serializer only
   messages?: ChatMessage[]

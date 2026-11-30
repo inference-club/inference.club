@@ -551,6 +551,107 @@ paths:
         "429": { $ref: "#/components/responses/RateLimitedOrAtCapacity" }
         "502": { $ref: "#/components/responses/UpstreamError" }
 
+  /audio/effects:
+    get:
+      tags: [Audio]
+      operationId: listAudioEffects
+      summary: The audio-effect catalog
+      description: |
+        Every effect type with its knobs (range, default, unit, scale), the
+        preset library (named chains such as `telephone`, `old-time-radio`,
+        `walkie-talkie`, `cathedral`, `robot`, `slowed-reverb`) grouped by
+        category, and the deployment's sample voices. No authentication.
+      security: []
+      responses:
+        "200":
+          description: The catalog.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  effects:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type: { type: string, example: reverb }
+                        label: { type: string }
+                        group: { type: string, example: space }
+                        summary: { type: string }
+                        engine: { type: string, example: pedalboard.Reverb }
+                        params:
+                          type: array
+                          items:
+                            type: object
+                            properties:
+                              key: { type: string, example: room_size }
+                              kind: { type: string, enum: [number, enum] }
+                              min: { type: number }
+                              max: { type: number }
+                              default: {}
+                              unit: { type: string }
+                              scale: { type: string, enum: [linear, log] }
+                              options: { type: array, items: { type: string } }
+                  presets:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        slug: { type: string, example: old-time-radio }
+                        name: { type: string }
+                        category: { type: string }
+                        description: { type: string }
+                        tags: { type: array, items: { type: string } }
+                        chain: { type: array, items: { $ref: "#/components/schemas/EffectStage" } }
+                        match_loudness: { type: boolean }
+                  categories: { type: array, items: { type: object } }
+                  groups: { type: array, items: { type: string } }
+                  samples: { type: array, items: { type: object } }
+                  limits: { type: object }
+    post:
+      tags: [Audio]
+      operationId: applyAudioEffect
+      summary: Run an effect chain over audio
+      description: |
+        Runs a chain of effects (Spotify's pedalboard, on the API's own CPU,
+        no GPU) over a source and returns the result. The source is one of
+        `file` (an upload), `source` (a request id or public id: its output
+        audio) or `source_asset` (a media asset id). The chain is a `preset`
+        slug, an explicit `chain`, or both (a preset after turning its knobs).
+        Values are clamped to each knob's range; unknown types or knobs are
+        a 400.
+
+        With `preview: true` the audio comes straight back and nothing is
+        stored. Otherwise an `EFFECT` request is saved holding the original
+        (`INPUT_AUDIO`) and the result (`OUTPUT_AUDIO`), and the response is
+        the audio bytes, or a JSON `InferenceResult` with `delivery=url`.
+        `match_loudness` (default on, except for presets that are meant to
+        be quiet) brings the result to the original's loudness so A/B
+        comparisons are fair. Always synchronous; renders take milliseconds
+        to a second.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AudioEffectRequest" }
+          multipart/form-data:
+            schema:
+              allOf:
+                - $ref: "#/components/schemas/AudioEffectRequest"
+                - type: object
+                  properties:
+                    file: { type: string, format: binary, description: "Audio file (wav, mp3, flac, ogg, m4a, webm). Up to 25 MB, 10 minutes." }
+                    chain: { type: string, description: "The chain as a JSON string." }
+      responses:
+        "200": { $ref: "#/components/responses/AudioOrResult" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404":
+          description: The source request or asset does not exist or is not visible to you.
+        "413": { $ref: "#/components/responses/TooLarge" }
+        "429": { $ref: "#/components/responses/RateLimitedOrAtCapacity" }
+
   # ---------------------------------------------------------------- Images
   /images/generations:
     post:
@@ -2590,6 +2691,27 @@ components:
         detail: { type: string }
 
     # --- request extensions --------------------------------------------
+    EffectStage:
+      type: object
+      required: [type]
+      properties:
+        type: { type: string, description: "An effect type from GET /audio/effects.", example: reverb }
+        params: { type: object, additionalProperties: true, example: { room_size: 0.8, wet_level: 0.3 } }
+        bypass: { type: boolean, default: false }
+    AudioEffectRequest:
+      type: object
+      properties:
+        source: { type: string, description: "A request id or public id whose output audio is the source." }
+        source_asset: { type: string, description: "A media asset id or public id." }
+        preset: { type: string, example: walkie-talkie }
+        chain: { type: array, items: { $ref: "#/components/schemas/EffectStage" }, maxItems: 24 }
+        preview: { type: boolean, default: false, description: "Return the audio without storing anything." }
+        match_loudness: { type: boolean }
+        response_format: { type: string, enum: [mp3, wav, flac], default: mp3 }
+        title: { type: string, maxLength: 160 }
+        delivery: { $ref: "#/components/schemas/Delivery" }
+        visibility: { $ref: "#/components/schemas/Visibility" }
+        collection: { type: string }
     Visibility:
       type: string
       enum: [PUBLIC, UNLISTED, PRIVATE, SECRET]
