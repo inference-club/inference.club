@@ -80,6 +80,7 @@ export const ROUTES: RouteSpec[] = [
   { name: 'media', path: '/dashboard/media', auth: true },
   { name: 'playground-agent', path: '/dashboard/playground/agent', auth: true },
   { name: 'playground-enhance', path: '/dashboard/playground/enhance', auth: true },
+  { name: 'audio-effects', path: '/dashboard/audio-effects', auth: true },
   { name: 'playground-image-to-video', path: '/dashboard/playground/image-to-video', auth: true },
   { name: 'playground-scrape', path: '/dashboard/playground/scrape', auth: true },
   { name: 'playground-voice-cloning', path: '/dashboard/playground/voice-cloning', auth: true },

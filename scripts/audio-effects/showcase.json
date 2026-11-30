@@ -1,0 +1,63 @@
+{
+  "samples_collection": "Audio effect samples",
+  "collection_prefix": "Audio effects",
+  "visibility": "PUBLIC",
+  "sources": [
+    {
+      "key": "dia-dialogue",
+      "title": "Late show (Dia, English)",
+      "model": "dia-1.6b",
+      "text": "[S1] Good evening, and welcome back to the late show. [S2] Thanks for having me. So what is this machine on the desk? [S1] It's a pedalboard. Every knob changes how my voice sounds.",
+      "set": {"seed": "4242"}
+    },
+    {
+      "key": "magpie-aria-calm",
+      "title": "Wind down (Magpie Aria, calm)",
+      "model": "magpie-tts-multilingual",
+      "voice": "Magpie-Multilingual.EN-US.Aria.Calm",
+      "language": "en-US",
+      "text": "Breathe in slowly, and let your shoulders drop. Tonight the house is quiet, the lamps are low, and there is nowhere else you need to be."
+    },
+    {
+      "key": "magpie-jason-calm",
+      "title": "Evening bulletin (Magpie Jason, calm)",
+      "model": "magpie-tts-multilingual",
+      "voice": "Magpie-Multilingual.EN-US.Jason.Calm",
+      "language": "en-US",
+      "text": "This is the evening bulletin. Rain is moving in from the west, and the harbour lights will stay on until morning."
+    },
+    {
+      "key": "piper-norsk",
+      "title": "Kveldsnytt (Piper, norsk)",
+      "model": "piper-tts",
+      "voice": "no_NO-talesyntese-medium",
+      "language": "nb-NO",
+      "text": "God kveld, og velkommen til kveldsnytt. Det blir regn på Vestlandet i natt, men sol over Oslo i morgen."
+    },
+    {
+      "key": "piper-japanese",
+      "title": "今夜の放送 (Piper, 日本語)",
+      "model": "piper-tts",
+      "voice": "ja_JP-hi_fi_captain-medium:female",
+      "language": "ja-JP",
+      "text": "こんばんは。今夜のラジオ放送へようこそ。外は雨ですが、スタジオはとても静かです。"
+    },
+    {
+      "key": "kokoro-announcer",
+      "title": "Take your seats (Kokoro, English)",
+      "model": "nano-edge-tts",
+      "voice": "am_michael",
+      "language": "en-US",
+      "text": "Ladies and gentlemen, please take your seats. The show is about to begin."
+    },
+    {
+      "key": "acestep-lofi",
+      "title": "Rain on the window (ACE-Step, music)",
+      "kind": "music",
+      "model": "acestep-v15-turbo",
+      "text": "lofi hip hop, mellow rhodes piano, soft vinyl drums, rainy night, instrumental",
+      "duration": 30,
+      "set": {"seed": "777"}
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 from django.urls import path
 
+from .audio_effect_views import AudioEffectsView
+
 from .catalog import CatalogView
 from .file_views import FileContentView, FileDetailView, FilesView
 from .job_views import (
@@ -93,6 +95,8 @@ urlpatterns = [
     path("audio/speech/", AudioSpeechView.as_view()),
     path("audio/voices", AudioVoicesView.as_view(), name="audio-voices"),
     path("audio/voices/", AudioVoicesView.as_view()),
+    path("audio/effects", AudioEffectsView.as_view(), name="audio-effects"),
+    path("audio/effects/", AudioEffectsView.as_view()),
     path("audio/enhance", AudioEnhanceView.as_view(), name="audio-enhance"),
     path("audio/enhance/", AudioEnhanceView.as_view()),
     path("images/generations", ImageGenerationsView.as_view(), name="images-generations"),

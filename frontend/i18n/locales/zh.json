@@ -143,6 +143,7 @@
       "textToSpeech": "文本转语音",
       "voiceCloning": "语音克隆",
       "audioEnhance": "音频增强",
+      "audioEffects": "音频效果",
       "musicGeneration": "音乐生成",
       "catalog": "目录",
       "yourRequests": "你的请求",
@@ -820,5 +821,489 @@
     "prompt": "提示词",
     "copy": "复制",
     "copied": "已复制"
+  },
+  "audioFx": {
+    "title": "音频效果",
+    "subtitle": "让声音进入电话、电台、大教堂或机器人体内。54 个预设和一块满是旋钮的效果板，由 Spotify 的 pedalboard 渲染。",
+    "source": "音源",
+    "yourClips": "我的片段",
+    "upload": "上传",
+    "record": "录音",
+    "stop": "停止",
+    "samples": "示例人声",
+    "noSource": "选择一个示例人声、你的片段、文件或麦克风。",
+    "sourceFailed": "无法加载该音频。",
+    "tooLarge": "文件太大（最大 25 MB）。",
+    "recording": "正在录音",
+    "micDenied": "麦克风访问被拒绝。",
+    "customChain": "自定义效果链",
+    "custom": "自定义",
+    "edited": "已修改",
+    "original": "原声",
+    "effected": "加效果后",
+    "compare": "对比",
+    "rendering": "正在渲染…",
+    "abHint": "空格键播放和暂停。A 和 B 选择一侧，X 在两者间切换。点击波形可跳转。",
+    "download": "下载",
+    "matchLoudness": "匹配响度",
+    "matchLoudnessHint": "把效果的响度调到与原声一致，这样比较的是音色而不是音量。",
+    "renderedIn": "渲染用时 {ms} ms",
+    "titleLabel": "标题",
+    "save": "保存",
+    "saved": "已保存到你的资料库",
+    "view": "查看",
+    "saveFailed": "无法保存。",
+    "renderFailed": "无法渲染该效果链。",
+    "loadFailed": "无法加载效果，请稍后再试。",
+    "board": "效果板",
+    "boardHint": "上下拖动旋钮、滚动滚轮，或双击重置。",
+    "reset": "重置",
+    "blank": "从空白开始",
+    "addEffect": "添加效果",
+    "emptyChain": "还没有效果。添加一个，或选择预设。",
+    "recent": "已保存的效果",
+    "presetsTitle": "预设",
+    "presets": {
+      "telephone": {
+        "name": "固定电话",
+        "description": "铜线电话线路的 300–3400 Hz 频段，以 8 kHz 采样，带一点粗糙感。"
+      },
+      "cell_phone": {
+        "name": "手机（GSM）",
+        "description": "真正的 2G GSM 编解码器：金属感、发糊，一听就是 2005 年的通话。"
+      },
+      "old_time_radio": {
+        "name": "老式收音机",
+        "description": "1940 年代的收音机：狭窄带鼻音的频段、电子管的温暖、底噪和电源嗡声。"
+      },
+      "am_radio": {
+        "name": "AM 电台",
+        "description": "中波谈话电台：压扁的声音、5 kHz 带宽、一点静电噪声。"
+      },
+      "walkie_talkie": {
+        "name": "对讲机",
+        "description": "按键通话：粗糙、频带受限，首尾各有一声静噪。"
+      },
+      "intercom": {
+        "name": "得来速喇叭",
+        "description": "金属盒里的廉价喇叭：带鼻音、削波、闷在盒子里。"
+      },
+      "megaphone": {
+        "name": "扩音器",
+        "description": "抗议现场的大喇叭：全是中频，猛推失真，在楼宇间回荡。"
+      },
+      "police_scanner": {
+        "name": "警用电台",
+        "description": "扫描器里的调度通话：频带狭窄、压到低码率，埋在大量静电噪声下。"
+      },
+      "podcast": {
+        "name": "播客就绪",
+        "description": "干净均匀：切掉低频隆隆声、轻柔门限、3:1 压缩、一点空气感、一个上限。"
+      },
+      "radio_dj": {
+        "name": "电台 DJ",
+        "description": "FM 早间节目的嗓音：厚重低频、靠前的临场感，压得又狠又响。"
+      },
+      "warm_close": {
+        "name": "温暖贴耳",
+        "description": "近讲效应的温暖和更柔和的高频：深夜的私密朗读。"
+      },
+      "crisp": {
+        "name": "清晰通透",
+        "description": "去掉浑浊，提升 4 kHz 和空气感频段，让语音穿透出来。"
+      },
+      "trailer_voice": {
+        "name": "电影预告片",
+        "description": "“在一个世界里…”略降音调，巨大的低频，压缩到扁，置于大厅中。"
+      },
+      "de_ess_soft": {
+        "name": "柔和顺滑",
+        "description": "压住刺耳的齿音和亮度，得到温柔、慵懒的嗓音。"
+      },
+      "small_room": {
+        "name": "小房间",
+        "description": "铺地毯的办公室：短而自然的反射，去掉干涩感。"
+      },
+      "bathroom": {
+        "name": "浴室",
+        "description": "满墙瓷砖：明亮、嗡嗡作响，衰减不到一秒。"
+      },
+      "stairwell": {
+        "name": "水泥楼梯间",
+        "description": "坚硬的墙壁和颤动的金属感尾音。"
+      },
+      "concert_hall": {
+        "name": "音乐厅",
+        "description": "宽敞温暖的大厅，尾音两秒。"
+      },
+      "cathedral": {
+        "name": "大教堂",
+        "description": "石墙与五秒的衰减。请慢慢说。"
+      },
+      "subtle_echo": {
+        "name": "一点回声",
+        "description": "一次轻微的重复加一点房间感，让干声有个落脚处。"
+      },
+      "slapback": {
+        "name": "拍击回声",
+        "description": "50 年代乡村摇滚唱片里那一下 90 ms 的反弹。"
+      },
+      "canyon": {
+        "name": "山谷回声",
+        "description": "喂…喂…喂。渐渐消失在远方的长重复。"
+      },
+      "stadium": {
+        "name": "体育场广播",
+        "description": "体育场播音员：号角喇叭频段，远处看台传回的迟到回声。"
+      },
+      "next_room": {
+        "name": "隔墙",
+        "description": "隔壁房间有人在说话：发闷、轻声、空间感重。"
+      },
+      "underwater": {
+        "name": "水下",
+        "description": "又闷又晃，像把头埋进了浴缸水里。"
+      },
+      "spring_reverb": {
+        "name": "弹簧混响",
+        "description": "吉他音箱或 Dub 调音台里那个“嘣嘣”响的弹簧箱。"
+      },
+      "plate_reverb": {
+        "name": "板式混响",
+        "description": "70 年代每条人声上都有的那种密实明亮的录音棚板式混响。"
+      },
+      "reverse_reverb": {
+        "name": "反向混响",
+        "description": "每个词出口之前，它自己的回声先渐强涌来。"
+      },
+      "chipmunk": {
+        "name": "花栗鼠",
+        "description": "升高七个半音，速度不变。"
+      },
+      "giant": {
+        "name": "巨人",
+        "description": "降低约一个八度并加上轰鸣：吼、哈、嘿、嚯。"
+      },
+      "demon": {
+        "name": "恶魔",
+        "description": "整整降低一个八度，加失真，置于黑暗洞穴。"
+      },
+      "robot": {
+        "name": "机器人",
+        "description": "环形调制加比特粉碎的机器嗓音。"
+      },
+      "dalek": {
+        "name": "科幻反派",
+        "description": "一个世纪电视外星人背后的 30 Hz 环形调制器。"
+      },
+      "alien": {
+        "name": "外星信号",
+        "description": "升调、移相加调制，从遥远的地方传来。"
+      },
+      "ghost": {
+        "name": "幽灵",
+        "description": "气声、颤抖、比自己先到达的声音。"
+      },
+      "cartoon": {
+        "name": "卡通快放",
+        "description": "像加速的磁带一样快放：更高更快。"
+      },
+      "slow_mo": {
+        "name": "慢动作",
+        "description": "像快停转的磁带一样慢放：低沉拖沓。"
+      },
+      "helicopter": {
+        "name": "直升机",
+        "description": "方波颤音把声音切碎，像隔着旋翼说话。"
+      },
+      "lofi": {
+        "name": "Lo-fi",
+        "description": "更少的位数、更低的采样率、更暗的高频，底下垫着黑胶声。"
+      },
+      "vinyl": {
+        "name": "黑胶唱片",
+        "description": "噼啪声、表面底噪和略钝的高频，像一张听了很多遍的 LP。"
+      },
+      "cassette": {
+        "name": "盒式磁带",
+        "description": "磁带嘶声、饱和，再加一点抖晃。"
+      },
+      "8_bit": {
+        "name": "8-bit",
+        "description": "8 kHz 下的 4 位采样，不做平滑：1987 年的游戏机。"
+      },
+      "bad_stream": {
+        "name": "卡顿的网络流",
+        "description": "16 kHz 下最差的 MP3 编码设置：打旋的、水汪汪的伪影。"
+      },
+      "broken_speaker": {
+        "name": "破喇叭",
+        "description": "一个撕裂的小纸盆：没有低频，没有高频，只剩滋滋声。"
+      },
+      "fuzz": {
+        "name": "法兹",
+        "description": "推到方波，再滤掉滋滋声。"
+      },
+      "warm_drive": {
+        "name": "温暖过载",
+        "description": "轻柔的电子管式饱和，让声音变厚但不破。"
+      },
+      "slowed_reverb": {
+        "name": "Slowed + reverb",
+        "description": "网络流行的剪辑：85% 速度加一个大而朦胧的大厅。"
+      },
+      "nightcore": {
+        "name": "Nightcore",
+        "description": "加速到 125%：更高、更快、更亮。"
+      },
+      "doubler": {
+        "name": "人声加倍",
+        "description": "在第一条后面叠一条略微失谐的第二条，让嗓音更厚。"
+      },
+      "jet_flanger": {
+        "name": "喷气镶边",
+        "description": "带反馈的短合唱，像喷气机从头顶掠过一样扫动。"
+      },
+      "phaser_70s": {
+        "name": "70 年代移相",
+        "description": "缓慢而深邃的相位扫动。"
+      },
+      "amp_tremolo": {
+        "name": "音箱颤音",
+        "description": "复古吉他音箱那种脉动的音量。"
+      },
+      "filter_sweep": {
+        "name": "共振滤波",
+        "description": "像模拟合成器那样暗沉、共振的 24 dB 低通。"
+      },
+      "dream": {
+        "name": "梦幻",
+        "description": "合唱、长回声和一团混响，适合开场和回忆。"
+      }
+    },
+    "search": "搜索预设",
+    "clear": "清除",
+    "all": "全部",
+    "noMatch": "没有匹配的预设。",
+    "moveEarlier": "上移",
+    "moveLater": "下移",
+    "removeStage": "移除",
+    "enableStage": "开启",
+    "bypassStage": "旁通",
+    "noKnobs": "无旋钮",
+    "openInBoard": "在效果板中打开",
+    "effects": {
+      "highpass": {
+        "label": "高通",
+        "summary": "去掉截止频率以下的隆隆声和厚度（6 dB/倍频程）。叠两个可得到更陡的切除。"
+      },
+      "lowpass": {
+        "label": "低通",
+        "summary": "去掉截止频率以上的空气感和光泽（6 dB/倍频程）。"
+      },
+      "ladder": {
+        "label": "梯形滤波器",
+        "summary": "Moog 风格的共振滤波器：低通、高通或带通，12 或 24 dB/倍频程。"
+      },
+      "low_shelf": {
+        "label": "低频搁架",
+        "summary": "提升或衰减转折点以下的全部频率：更温暖，或更少轰鸣。"
+      },
+      "high_shelf": {
+        "label": "高频搁架",
+        "summary": "提升或衰减转折点以上的全部频率：空气感，或更少嘶声。"
+      },
+      "peak": {
+        "label": "峰值 EQ",
+        "summary": "围绕一个频率的钟形曲线：3–5 kHz 是临场感，1 kHz 是鼻音，250 Hz 是浑浊。"
+      },
+      "compressor": {
+        "label": "压缩器",
+        "summary": "让响的和轻的部分更平均。阈值越低、比率越高，压得越狠。"
+      },
+      "limiter": {
+        "label": "限制器",
+        "summary": "一个上限：任何声音都不超过阈值。会补偿增益。"
+      },
+      "gate": {
+        "label": "噪声门",
+        "summary": "让低于阈值的一切静音：呼吸声、房间底噪、词与词之间的嘶声。"
+      },
+      "gain": {
+        "label": "增益",
+        "summary": "调高或调低信号。"
+      },
+      "distortion": {
+        "label": "失真",
+        "summary": "柔和的 tanh 饱和。少一点是温暖，多一点是法兹。"
+      },
+      "clipping": {
+        "label": "硬削波",
+        "summary": "在阈值处把波形削平：一个廉价的破喇叭。"
+      },
+      "bitcrush": {
+        "label": "比特粉碎",
+        "summary": "每个采样更少的位数：颗粒感、8-bit、破碎。"
+      },
+      "downsample": {
+        "label": "采样率",
+        "summary": "降到较低的采样率再升回来。电话是 8 kHz；零阶保持会像老采样器一样产生混叠。"
+      },
+      "mp3": {
+        "label": "MP3 压坏",
+        "summary": "让音频通过真正的 MP3 编码器。9 以上就是 2003 年的烂网络流。"
+      },
+      "gsm": {
+        "label": "GSM 编解码器",
+        "summary": "货真价实的 2G 手机编解码器。没有旋钮。"
+      },
+      "chorus": {
+        "label": "合唱",
+        "summary": "一份失谐并延迟的副本：加倍、闪烁，或（短延迟 + 反馈）镶边。"
+      },
+      "phaser": {
+        "label": "移相",
+        "summary": "扫动的陷波：70 年代的呼呼声。"
+      },
+      "tremolo": {
+        "label": "颤音",
+        "summary": "音量以稳定速率起伏：音箱式颤音，深度调高就是直升机。"
+      },
+      "ring_mod": {
+        "label": "环形调制器",
+        "summary": "把声音乘以一个正弦波。30–60 Hz 就是经典的科幻机器人。"
+      },
+      "reverb": {
+        "label": "混响",
+        "summary": "算法房间（Freeverb）。房间大小决定尾音长度。"
+      },
+      "delay": {
+        "label": "延迟",
+        "summary": "回声。短的是拍击回声，长的加反馈就是山谷。"
+      },
+      "convolution": {
+        "label": "空间（IR）",
+        "summary": "用脉冲响应把声音放进真实形状的空间。"
+      },
+      "pitch": {
+        "label": "变调",
+        "summary": "只改音高不改速度（Rubber Band）。"
+      },
+      "speed": {
+        "label": "磁带速度",
+        "summary": "像磁带一样加速或减速：音高和速度一起变。"
+      },
+      "stretch": {
+        "label": "时间伸缩",
+        "summary": "音高不变，变慢或变快。"
+      },
+      "reverse": {
+        "label": "倒放",
+        "summary": "倒着播放。倒放、混响、再倒放 = 每个词前的渐强。"
+      },
+      "noise": {
+        "label": "噪声底",
+        "summary": "混入嘶声、隆隆声、黑胶噼啪声、电源嗡声或电台静电。"
+      },
+      "squelch": {
+        "label": "对讲机静噪",
+        "summary": "按下和松开对讲机按键时的一阵静电和咔哒声。"
+      },
+      "mono": {
+        "label": "单声道",
+        "summary": "合并成一个声道，就像所有电话和收音机。"
+      }
+    },
+    "params": {
+      "cutoff_frequency_hz": "频率",
+      "mode": "模式",
+      "cutoff_hz": "截止",
+      "resonance": "共振",
+      "drive": "驱动",
+      "gain_db": "增益",
+      "q": "Q",
+      "threshold_db": "阈值",
+      "ratio": "比率",
+      "attack_ms": "启动",
+      "release_ms": "释放",
+      "drive_db": "驱动",
+      "bit_depth": "位数",
+      "target_sample_rate": "采样率",
+      "quality": "质量",
+      "vbr_quality": "劣化度",
+      "rate_hz": "速率",
+      "depth": "深度",
+      "centre_delay_ms": "延迟",
+      "feedback": "反馈",
+      "mix": "混合",
+      "centre_frequency_hz": "中心",
+      "shape": "波形",
+      "frequency_hz": "载波",
+      "room_size": "大小",
+      "damping": "阻尼",
+      "wet_level": "湿声",
+      "dry_level": "干声",
+      "width": "宽度",
+      "delay_seconds": "时间",
+      "ir": "空间",
+      "semitones": "半音",
+      "rate": "速度",
+      "color": "类型",
+      "level_db": "电平",
+      "burst_ms": "爆发"
+    },
+    "options": {
+      "LPF12": "低通 12 dB",
+      "LPF24": "低通 24 dB",
+      "HPF12": "高通 12 dB",
+      "HPF24": "高通 24 dB",
+      "BPF12": "带通 12 dB",
+      "BPF24": "带通 24 dB",
+      "ZeroOrderHold": "零阶保持",
+      "Linear": "线性",
+      "CatmullRom": "Catmull-Rom",
+      "Lagrange": "拉格朗日",
+      "WindowedSinc": "加窗 sinc",
+      "sine": "正弦波",
+      "square": "方波",
+      "triangle": "三角波",
+      "small_room": "小房间",
+      "bathroom": "浴室",
+      "closet": "衣柜",
+      "car": "车内",
+      "phone_booth": "电话亭",
+      "hall": "大厅",
+      "cathedral": "大教堂",
+      "plate": "板式",
+      "spring": "弹簧",
+      "stairwell": "楼梯间",
+      "pink": "粉红噪声",
+      "white": "白噪声",
+      "brown": "隆隆声",
+      "vinyl": "黑胶噼啪声",
+      "hum50": "电源嗡声 50 Hz",
+      "hum60": "电源嗡声 60 Hz",
+      "radio": "电台静电"
+    },
+    "categories": {
+      "broadcast": "电话与电台",
+      "studio": "人声润色",
+      "space": "房间与回声",
+      "character": "角色",
+      "lofi": "Lo-fi 与质感",
+      "music": "音乐与创意"
+    },
+    "groups": {
+      "filter": "滤波器",
+      "eq": "EQ",
+      "dynamics": "动态",
+      "drive": "过载",
+      "lofi": "Lo-fi",
+      "modulation": "调制",
+      "space": "空间",
+      "pitch": "音高与时间",
+      "texture": "质感",
+      "utility": "工具"
+    }
   }
 }

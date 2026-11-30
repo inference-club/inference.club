@@ -40,7 +40,8 @@ def pop_sharing_params(request):
     than rejected: a generation should never fail over a sharing knob.
     """
     data = request.data
-    if isinstance(data, dict):
+    # QueryDict (multipart) is a dict subclass whose .pop returns a list.
+    if isinstance(data, dict) and not hasattr(data, "getlist"):
         visibility = data.pop("visibility", None)
         collection = data.pop("collection", None)
     else:

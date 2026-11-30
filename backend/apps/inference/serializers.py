@@ -406,14 +406,42 @@ def _truncate(text: str, limit: int = 280) -> str:
     return text if len(text) <= limit else text[:limit].rstrip() + "…"
 
 
+def _effect_summary(obj):
+    """For EFFECT requests: the preset, the active stage types and coarse
+    waveforms of original and result, so list cards can draw the A/B player
+    without the full payload/results."""
+    if obj.inference_type != "EFFECT":
+        return None
+    payload = obj.payload if isinstance(obj.payload, dict) else {}
+    eff = (obj.results or {}).get("effect", {}) if isinstance(obj.results, dict) else {}
+
+    def coarse(peaks, n=120):
+        if not peaks:
+            return []
+        step = len(peaks) / n
+        return [max(peaks[int(i * step): max(int((i + 1) * step), int(i * step) + 1)]) for i in range(n)]
+
+    return {
+        "preset": payload.get("preset"),
+        "chain": [{"type": st.get("type"), "params": {}, "bypass": False}
+                  for st in payload.get("chain") or [] if not st.get("bypass")],
+        "peaks_in": coarse(eff.get("peaks_in")),
+        "peaks_out": coarse(eff.get("peaks_out")),
+    }
+
+
 def _input_audio_url(obj, request) -> str | None:
     """The owner-gated URL to replay this request's stored input audio (STT),
     or None. Only exposed to the request's owner since the asset route is
     owner-only."""
-    if request is None or not request.user.is_authenticated:
-        return None
-    if obj.user_id != request.user.id:
-        return None
+    # An audio effect's original is half of what it shows (before/after), so
+    # it is served to whoever may see the request; the asset route enforces
+    # the same rule (MediaAsset.is_visible_to follows the request).
+    if obj.inference_type != "EFFECT":
+        if request is None or not request.user.is_authenticated:
+            return None
+        if obj.user_id != request.user.id:
+            return None
     asset = next(
         (a for a in obj.assets.all() if a.kind == "INPUT_AUDIO"),
         None,
@@ -937,6 +965,7 @@ class InferenceRequestListSerializer(
     cover_image_url = serializers.SerializerMethodField()
     gpu_label = serializers.SerializerMethodField()
     host = serializers.SerializerMethodField()
+    effect = serializers.SerializerMethodField()
 
     class Meta:
         model = InferenceRequest
@@ -947,6 +976,7 @@ class InferenceRequestListSerializer(
             "status",
             "model_name",
             "provider",
+            "effect",
             "owner",
             "github_login",
             "is_owner",
@@ -1042,6 +1072,9 @@ class InferenceRequestListSerializer(
 
     def get_response_preview(self, obj) -> str:
         return _truncate(_extract_response_text(obj.results))
+
+    def get_effect(self, obj):
+        return _effect_summary(obj)
 
     def get_has_reasoning(self, obj) -> bool:
         return bool(_extract_reasoning(obj.results))
@@ -1257,12 +1290,12 @@ class HostAccessSerializer(AccessPolicyValidationMixin, serializers.ModelSeriali
 
 
 class InferenceRequestVisibilitySerializer(serializers.ModelSerializer):
-    """Owner-only write serializer to change a request's visibility from the
-    edit-visibility modal (PATCH /requests/<id>/)."""
+    """Owner-only write serializer for PATCH /requests/<id>/: the visibility
+    (edit-visibility modal) and the display title."""
 
     class Meta:
         model = InferenceRequest
-        fields = ["id", "visibility"]
+        fields = ["id", "visibility", "title"]
         read_only_fields = ["id"]
 
     def validate_visibility(self, value):

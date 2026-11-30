@@ -143,6 +143,7 @@
       "textToSpeech": "텍스트 음성 변환",
       "voiceCloning": "음성 복제",
       "audioEnhance": "오디오 향상",
+      "audioEffects": "오디오 이펙트",
       "musicGeneration": "음악 생성",
       "catalog": "카탈로그",
       "yourRequests": "내 요청",
@@ -820,5 +821,489 @@
     "prompt": "프롬프트",
     "copy": "복사",
     "copied": "복사됨"
+  },
+  "audioFx": {
+    "title": "오디오 이펙트",
+    "subtitle": "목소리를 전화기로, 라디오로, 대성당으로, 로봇 속으로. 54개의 프리셋과 노브가 가득한 페달보드를 Spotify의 pedalboard로 렌더링합니다.",
+    "source": "소스",
+    "yourClips": "내 클립",
+    "upload": "업로드",
+    "record": "녹음",
+    "stop": "정지",
+    "samples": "샘플 음성",
+    "noSource": "샘플 음성, 내 클립, 파일 또는 마이크를 선택하세요.",
+    "sourceFailed": "해당 오디오를 불러올 수 없습니다.",
+    "tooLarge": "파일이 너무 큽니다(최대 25 MB).",
+    "recording": "녹음 중",
+    "micDenied": "마이크 접근이 거부되었습니다.",
+    "customChain": "나만의 체인",
+    "custom": "사용자 지정",
+    "edited": "편집됨",
+    "original": "원본",
+    "effected": "이펙트 적용",
+    "compare": "비교",
+    "rendering": "렌더링 중…",
+    "abHint": "스페이스로 재생과 일시정지. A와 B로 한쪽을 고르고 X로 전환합니다. 파형을 클릭하면 그 위치로 이동합니다.",
+    "download": "다운로드",
+    "matchLoudness": "음량 맞추기",
+    "matchLoudnessHint": "이펙트 음량을 원본에 맞춰, 볼륨이 아니라 소리를 비교할 수 있게 합니다.",
+    "renderedIn": "{ms} ms 만에 렌더링됨",
+    "titleLabel": "제목",
+    "save": "저장",
+    "saved": "라이브러리에 저장됨",
+    "view": "보기",
+    "saveFailed": "저장할 수 없습니다.",
+    "renderFailed": "해당 체인을 렌더링할 수 없습니다.",
+    "loadFailed": "이펙트를 불러올 수 없습니다. 잠시 후 다시 시도하세요.",
+    "board": "페달보드",
+    "boardHint": "노브를 위아래로 드래그하거나 스크롤하고, 더블클릭하면 초기화됩니다.",
+    "reset": "초기화",
+    "blank": "빈 상태로 시작",
+    "addEffect": "이펙트 추가",
+    "emptyChain": "아직 이펙트가 없습니다. 하나를 추가하거나 프리셋을 고르세요.",
+    "recent": "저장한 이펙트",
+    "presetsTitle": "프리셋",
+    "presets": {
+      "telephone": {
+        "name": "유선 전화",
+        "description": "구리 전화선의 300–3400 Hz 대역을 8 kHz로 샘플링하고 약간의 거친 질감을 더했습니다."
+      },
+      "cell_phone": {
+        "name": "휴대폰(GSM)",
+        "description": "진짜 2G GSM 코덱: 금속성에 뭉개진, 영락없는 2005년의 통화."
+      },
+      "old_time_radio": {
+        "name": "옛날 라디오",
+        "description": "1940년대 라디오 수신기: 좁고 비음 섞인 대역, 진공관의 따뜻함, 히스와 전원 험."
+      },
+      "am_radio": {
+        "name": "AM 라디오",
+        "description": "중파 토크 방송: 눌린 소리, 5 kHz 폭, 약간의 잡음."
+      },
+      "walkie_talkie": {
+        "name": "무전기",
+        "description": "누르고 말하기: 거칠고 대역이 제한된 소리, 앞뒤로 스켈치 소리."
+      },
+      "intercom": {
+        "name": "드라이브스루 스피커",
+        "description": "금속 상자 속 싸구려 스피커: 비음 섞이고, 클리핑되고, 답답한 소리."
+      },
+      "megaphone": {
+        "name": "확성기",
+        "description": "시위 현장의 메가폰: 중음역만 세게 밀어붙이고 건물에 반사되는 소리."
+      },
+      "police_scanner": {
+        "name": "경찰 무선",
+        "description": "스캐너로 듣는 지령: 좁은 대역, 낮은 비트레이트로 뭉개지고 심한 잡음에 묻힌 소리."
+      },
+      "podcast": {
+        "name": "팟캐스트용",
+        "description": "깨끗하고 고른 소리: 저역 잡음 컷, 부드러운 게이트, 3:1 압축, 약간의 공기감, 상한선."
+      },
+      "radio_dj": {
+        "name": "라디오 DJ",
+        "description": "FM 아침 방송 목소리: 묵직한 저음, 앞으로 나오는 존재감, 강하게 압축해 크게."
+      },
+      "warm_close": {
+        "name": "따뜻하고 가깝게",
+        "description": "근접 효과의 따뜻함과 부드러운 고음: 늦은 밤의 친밀한 낭독."
+      },
+      "crisp": {
+        "name": "선명하고 또렷하게",
+        "description": "탁한 소리를 걷어내고 4 kHz와 공기감 대역을 올려 목소리가 잘 들리게 합니다."
+      },
+      "trailer_voice": {
+        "name": "영화 예고편",
+        "description": "“어떤 세상에서…” 피치를 살짝 낮추고, 거대한 저음, 강한 압축, 큰 홀에서."
+      },
+      "de_ess_soft": {
+        "name": "부드럽고 매끄럽게",
+        "description": "날카로운 치찰음과 밝기를 눌러 부드럽고 나른한 목소리로."
+      },
+      "small_room": {
+        "name": "작은 방",
+        "description": "카펫 깔린 사무실: 짧고 자연스러운 반사로 건조함을 덜어줍니다."
+      },
+      "bathroom": {
+        "name": "욕실",
+        "description": "사방이 타일: 밝고 울리며, 잔향은 1초 미만."
+      },
+      "stairwell": {
+        "name": "콘크리트 계단",
+        "description": "딱딱한 벽과 떨리는 금속성 잔향."
+      },
+      "concert_hall": {
+        "name": "콘서트홀",
+        "description": "2초의 잔향을 가진 크고 따뜻한 홀."
+      },
+      "cathedral": {
+        "name": "대성당",
+        "description": "돌로 된 공간과 5초의 잔향. 천천히 말하세요."
+      },
+      "subtle_echo": {
+        "name": "살짝 에코",
+        "description": "조용한 반복 한 번과 약간의 공간감으로 건조한 목소리에 자리를 잡아줍니다."
+      },
+      "slapback": {
+        "name": "슬랩백",
+        "description": "50년대 로커빌리 음반의 90 ms짜리 단 한 번의 반사음."
+      },
+      "canyon": {
+        "name": "메아리",
+        "description": "야호… 야호… 야호. 멀리 사라져 가는 긴 반복."
+      },
+      "stadium": {
+        "name": "경기장 장내 방송",
+        "description": "경기장 아나운서: 혼 스피커 대역, 맞은편 관중석에서 늦게 돌아오는 메아리."
+      },
+      "next_room": {
+        "name": "벽 너머",
+        "description": "옆방에서 말하는 누군가: 먹먹하고 작으며 울리는 소리."
+      },
+      "underwater": {
+        "name": "물속",
+        "description": "욕조 물속에 머리를 담근 듯 먹먹하고 일렁이는 소리."
+      },
+      "spring_reverb": {
+        "name": "스프링 리버브",
+        "description": "기타 앰프나 덥 믹싱 콘솔 속 띠용거리는 탱크."
+      },
+      "plate_reverb": {
+        "name": "플레이트 리버브",
+        "description": "70년대 모든 보컬에 걸렸던 촘촘하고 밝은 스튜디오 플레이트."
+      },
+      "reverse_reverb": {
+        "name": "리버스 리버브",
+        "description": "단어마다 그 단어의 에코가 먼저 부풀어 오르며 다가옵니다."
+      },
+      "chipmunk": {
+        "name": "다람쥐",
+        "description": "7반음 위로, 속도는 그대로."
+      },
+      "giant": {
+        "name": "거인",
+        "description": "한 옥타브쯤 낮추고 쿵 울리게: 피, 파이, 포, 펌."
+      },
+      "demon": {
+        "name": "악마",
+        "description": "온전히 한 옥타브 낮추고 왜곡해, 어두운 동굴 속에서."
+      },
+      "robot": {
+        "name": "로봇",
+        "description": "링 모듈레이션과 비트크러시를 건 기계 목소리."
+      },
+      "dalek": {
+        "name": "SF 악당",
+        "description": "한 세기 동안 TV 외계인을 만든 30 Hz 링 모듈레이터."
+      },
+      "alien": {
+        "name": "외계 신호",
+        "description": "피치를 올리고 페이저와 모듈레이션을 걸어 아주 먼 곳에서 들려오는 소리."
+      },
+      "ghost": {
+        "name": "유령",
+        "description": "자기보다 먼저 도착하는, 숨소리 섞인 떨리는 목소리."
+      },
+      "cartoon": {
+        "name": "만화 빨리 감기",
+        "description": "빨리 감은 테이프처럼 빠르게: 더 높고 더 빠르게."
+      },
+      "slow_mo": {
+        "name": "슬로 모션",
+        "description": "멈춰 가는 테이프처럼 느리게: 낮고 늘어지게."
+      },
+      "helicopter": {
+        "name": "헬리콥터",
+        "description": "사각파 트레몰로로 목소리를 잘게 썰어, 로터 너머로 말하는 듯이."
+      },
+      "lofi": {
+        "name": "Lo-fi",
+        "description": "더 적은 비트, 더 낮은 레이트, 어두운 고음, 아래 깔린 바이닐 소리."
+      },
+      "vinyl": {
+        "name": "LP 레코드",
+        "description": "지직거림, 표면 잡음, 살짝 무딘 고음. 많이 들은 LP처럼."
+      },
+      "cassette": {
+        "name": "카세트테이프",
+        "description": "테이프 히스, 새추레이션, 약간의 와우 플러터."
+      },
+      "8_bit": {
+        "name": "8비트",
+        "description": "스무딩 없는 8 kHz 4비트 샘플: 1987년의 게임기."
+      },
+      "bad_stream": {
+        "name": "끊기는 스트리밍",
+        "description": "16 kHz에서 최악 설정의 MP3 인코더: 소용돌이치는 물먹은 아티팩트."
+      },
+      "broken_speaker": {
+        "name": "찢어진 스피커",
+        "description": "찢어진 작은 콘: 저음도 고음도 없이 지글거림뿐."
+      },
+      "fuzz": {
+        "name": "퍼즈",
+        "description": "사각파가 될 때까지 밀어붙이고 지글거림은 걸러냈습니다."
+      },
+      "warm_drive": {
+        "name": "따뜻한 오버드라이브",
+        "description": "진공관 스타일의 부드러운 새추레이션으로 깨지지 않게 두툼하게."
+      },
+      "slowed_reverb": {
+        "name": "Slowed + reverb",
+        "description": "인터넷에서 유행하는 편집: 85% 속도와 크고 번지는 홀."
+      },
+      "nightcore": {
+        "name": "Nightcore",
+        "description": "125%로 빠르게: 더 높고, 더 빠르고, 더 밝게."
+      },
+      "doubler": {
+        "name": "보컬 더블러",
+        "description": "살짝 음을 틀어 놓은 두 번째 테이크를 뒤에 겹쳐 더 두꺼운 목소리로."
+      },
+      "jet_flanger": {
+        "name": "제트 플랜저",
+        "description": "피드백을 건 짧은 코러스가 머리 위를 지나는 제트기처럼 휩쓸고 지나갑니다."
+      },
+      "phaser_70s": {
+        "name": "70년대 페이저",
+        "description": "느리고 깊은 위상 스윕."
+      },
+      "amp_tremolo": {
+        "name": "앰프 트레몰로",
+        "description": "빈티지 기타 앰프의 맥동하는 볼륨."
+      },
+      "filter_sweep": {
+        "name": "레조넌스 필터",
+        "description": "아날로그 신스 같은 어둡고 공진하는 24 dB 로우패스."
+      },
+      "dream": {
+        "name": "몽환",
+        "description": "코러스, 긴 에코, 리버브 구름. 인트로와 회상 장면에."
+      }
+    },
+    "search": "프리셋 검색",
+    "clear": "지우기",
+    "all": "전체",
+    "noMatch": "일치하는 프리셋이 없습니다.",
+    "moveEarlier": "앞으로 이동",
+    "moveLater": "뒤로 이동",
+    "removeStage": "제거",
+    "enableStage": "켜기",
+    "bypassStage": "바이패스",
+    "noKnobs": "노브 없음",
+    "openInBoard": "이펙트 보드에서 열기",
+    "effects": {
+      "highpass": {
+        "label": "하이패스",
+        "summary": "컷오프 아래의 웅웅거림과 두께를 제거합니다(6 dB/옥타브). 두 개를 쌓으면 더 가파르게 자릅니다."
+      },
+      "lowpass": {
+        "label": "로우패스",
+        "summary": "컷오프 위의 공기감과 반짝임을 제거합니다(6 dB/옥타브)."
+      },
+      "ladder": {
+        "label": "래더 필터",
+        "summary": "Moog 스타일 레조넌스 필터: 로우패스, 하이패스 또는 밴드패스, 12 또는 24 dB/옥타브."
+      },
+      "low_shelf": {
+        "label": "로우 셸프",
+        "summary": "코너 주파수 아래 전체를 부스트하거나 컷합니다: 따뜻함, 또는 덜 웅웅거리게."
+      },
+      "high_shelf": {
+        "label": "하이 셸프",
+        "summary": "코너 주파수 위 전체를 부스트하거나 컷합니다: 공기감, 또는 히스 감소."
+      },
+      "peak": {
+        "label": "피크 EQ",
+        "summary": "한 주파수 주변의 벨: 3–5 kHz는 존재감, 1 kHz는 비음, 250 Hz는 탁함."
+      },
+      "compressor": {
+        "label": "컴프레서",
+        "summary": "큰 부분과 작은 부분을 고르게 합니다. 스레숄드를 낮추고 레시오를 높일수록 더 세게 눌립니다."
+      },
+      "limiter": {
+        "label": "리미터",
+        "summary": "상한선: 스레숄드보다 커지지 않습니다. 메이크업 게인을 더합니다."
+      },
+      "gate": {
+        "label": "노이즈 게이트",
+        "summary": "스레숄드보다 작은 소리를 모두 묵음 처리합니다: 숨소리, 룸톤, 단어 사이의 히스."
+      },
+      "gain": {
+        "label": "게인",
+        "summary": "신호를 키우거나 줄입니다."
+      },
+      "distortion": {
+        "label": "디스토션",
+        "summary": "부드러운 tanh 새추레이션. 조금이면 따뜻하게, 많이면 퍼즈처럼."
+      },
+      "clipping": {
+        "label": "하드 클립",
+        "summary": "스레숄드에서 파형 꼭대기를 평평하게: 값싸고 찢어진 스피커."
+      },
+      "bitcrush": {
+        "label": "비트크러시",
+        "summary": "샘플당 비트 수를 줄입니다: 거칠고, 8비트이며, 깨진 소리."
+      },
+      "downsample": {
+        "label": "샘플 레이트",
+        "summary": "낮은 샘플 레이트로 내렸다가 되돌립니다. 전화는 8 kHz이고, zero-order hold는 옛 샘플러처럼 에일리어싱이 생깁니다."
+      },
+      "mp3": {
+        "label": "MP3 크러시",
+        "summary": "오디오를 진짜 MP3 인코더에 통과시킵니다. 9 이상은 2003년의 형편없는 스트리밍."
+      },
+      "gsm": {
+        "label": "GSM 코덱",
+        "summary": "진짜 2G 휴대폰 코덱. 노브는 없습니다."
+      },
+      "chorus": {
+        "label": "코러스",
+        "summary": "음을 살짝 틀고 지연시킨 사본: 더블링, 반짝임, 또는 (짧은 딜레이 + 피드백) 플랜저."
+      },
+      "phaser": {
+        "label": "페이저",
+        "summary": "움직이는 노치: 70년대의 휘익 소리."
+      },
+      "tremolo": {
+        "label": "트레몰로",
+        "summary": "일정한 속도로 흔들리는 볼륨: 앰프식 트레몰로, 깊이를 높이면 헬리콥터."
+      },
+      "ring_mod": {
+        "label": "링 모듈레이터",
+        "summary": "목소리에 사인파를 곱합니다. 30–60 Hz가 고전적인 SF 로봇입니다."
+      },
+      "reverb": {
+        "label": "리버브",
+        "summary": "알고리즘 공간(Freeverb). 룸 크기가 잔향 길이입니다."
+      },
+      "delay": {
+        "label": "딜레이",
+        "summary": "메아리. 짧으면 슬랩백, 길게 피드백을 주면 협곡."
+      },
+      "convolution": {
+        "label": "공간(IR)",
+        "summary": "임펄스 응답으로 실제 공간의 형태 속에 목소리를 놓습니다."
+      },
+      "pitch": {
+        "label": "피치 시프트",
+        "summary": "속도를 바꾸지 않고 음높이를 바꿉니다(Rubber Band)."
+      },
+      "speed": {
+        "label": "테이프 속도",
+        "summary": "테이프처럼 빠르게 또는 느리게: 음높이와 템포가 함께 움직입니다."
+      },
+      "stretch": {
+        "label": "타임 스트레치",
+        "summary": "같은 음높이로 더 느리게 또는 더 빠르게."
+      },
+      "reverse": {
+        "label": "리버스",
+        "summary": "거꾸로 재생합니다. 리버스, 리버브, 다시 리버스 = 각 단어로 부풀어 오르는 소리."
+      },
+      "noise": {
+        "label": "노이즈 베드",
+        "summary": "히스, 웅웅거림, 바이닐 지직거림, 전원 험 또는 라디오 잡음을 섞습니다."
+      },
+      "squelch": {
+        "label": "무전기 스켈치",
+        "summary": "무전기 버튼을 누르고 뗄 때 나는 잡음과 딸깍 소리."
+      },
+      "mono": {
+        "label": "모노",
+        "summary": "전화나 라디오처럼 하나의 채널로 합칩니다."
+      }
+    },
+    "params": {
+      "cutoff_frequency_hz": "주파수",
+      "mode": "모드",
+      "cutoff_hz": "컷오프",
+      "resonance": "레조넌스",
+      "drive": "드라이브",
+      "gain_db": "게인",
+      "q": "Q",
+      "threshold_db": "스레숄드",
+      "ratio": "레시오",
+      "attack_ms": "어택",
+      "release_ms": "릴리스",
+      "drive_db": "드라이브",
+      "bit_depth": "비트",
+      "target_sample_rate": "레이트",
+      "quality": "품질",
+      "vbr_quality": "열화도",
+      "rate_hz": "레이트",
+      "depth": "깊이",
+      "centre_delay_ms": "딜레이",
+      "feedback": "피드백",
+      "mix": "믹스",
+      "centre_frequency_hz": "중심",
+      "shape": "파형",
+      "frequency_hz": "캐리어",
+      "room_size": "크기",
+      "damping": "댐핑",
+      "wet_level": "웻",
+      "dry_level": "드라이",
+      "width": "폭",
+      "delay_seconds": "시간",
+      "ir": "공간",
+      "semitones": "반음",
+      "rate": "속도",
+      "color": "종류",
+      "level_db": "레벨",
+      "burst_ms": "버스트"
+    },
+    "options": {
+      "LPF12": "로우패스 12 dB",
+      "LPF24": "로우패스 24 dB",
+      "HPF12": "하이패스 12 dB",
+      "HPF24": "하이패스 24 dB",
+      "BPF12": "밴드패스 12 dB",
+      "BPF24": "밴드패스 24 dB",
+      "ZeroOrderHold": "Zero-order hold",
+      "Linear": "선형",
+      "CatmullRom": "Catmull-Rom",
+      "Lagrange": "라그랑주",
+      "WindowedSinc": "윈도 sinc",
+      "sine": "사인파",
+      "square": "사각파",
+      "triangle": "삼각파",
+      "small_room": "작은 방",
+      "bathroom": "욕실",
+      "closet": "벽장",
+      "car": "자동차",
+      "phone_booth": "공중전화 부스",
+      "hall": "홀",
+      "cathedral": "대성당",
+      "plate": "플레이트",
+      "spring": "스프링",
+      "stairwell": "계단",
+      "pink": "핑크 노이즈",
+      "white": "화이트 노이즈",
+      "brown": "웅웅거림",
+      "vinyl": "바이닐 지직거림",
+      "hum50": "전원 험 50 Hz",
+      "hum60": "전원 험 60 Hz",
+      "radio": "라디오 잡음"
+    },
+    "categories": {
+      "broadcast": "전화와 라디오",
+      "studio": "보이스 다듬기",
+      "space": "공간과 에코",
+      "character": "캐릭터",
+      "lofi": "Lo-fi와 질감",
+      "music": "음악과 크리에이티브"
+    },
+    "groups": {
+      "filter": "필터",
+      "eq": "EQ",
+      "dynamics": "다이내믹스",
+      "drive": "드라이브",
+      "lofi": "Lo-fi",
+      "modulation": "모듈레이션",
+      "space": "공간",
+      "pitch": "피치와 시간",
+      "texture": "질감",
+      "utility": "유틸리티"
+    }
   }
 }

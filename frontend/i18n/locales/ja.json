@@ -143,6 +143,7 @@
       "textToSpeech": "テキスト読み上げ",
       "voiceCloning": "ボイスクローン",
       "audioEnhance": "音声強調",
+      "audioEffects": "オーディオエフェクト",
       "musicGeneration": "音楽生成",
       "catalog": "カタログ",
       "yourRequests": "自分のリクエスト",
@@ -820,5 +821,489 @@
     "prompt": "プロンプト",
     "copy": "コピー",
     "copied": "コピーしました"
+  },
+  "audioFx": {
+    "title": "オーディオエフェクト",
+    "subtitle": "声を電話越しに、ラジオに、大聖堂に、ロボットの中に。54 のプリセットとノブが並ぶペダルボードを、Spotify の pedalboard でレンダリングします。",
+    "source": "ソース",
+    "yourClips": "あなたのクリップ",
+    "upload": "アップロード",
+    "record": "録音",
+    "stop": "停止",
+    "samples": "サンプル音声",
+    "noSource": "サンプル音声、あなたのクリップ、ファイル、またはマイクを選んでください。",
+    "sourceFailed": "その音声を読み込めませんでした。",
+    "tooLarge": "ファイルが大きすぎます（最大 25 MB）。",
+    "recording": "録音中",
+    "micDenied": "マイクへのアクセスが拒否されました。",
+    "customChain": "自分のチェーン",
+    "custom": "カスタム",
+    "edited": "編集済み",
+    "original": "原音",
+    "effected": "エフェクト後",
+    "compare": "比較",
+    "rendering": "レンダリング中…",
+    "abHint": "スペースで再生／一時停止。A と B で片側を選び、X で切り替え。波形をクリックするとその位置へ移動します。",
+    "download": "ダウンロード",
+    "matchLoudness": "音量を揃える",
+    "matchLoudnessHint": "エフェクト後の音量を原音に合わせ、音量ではなく音色で比較できるようにします。",
+    "renderedIn": "{ms} ms でレンダリング",
+    "titleLabel": "タイトル",
+    "save": "保存",
+    "saved": "ライブラリに保存しました",
+    "view": "表示",
+    "saveFailed": "保存できませんでした。",
+    "renderFailed": "このチェーンをレンダリングできませんでした。",
+    "loadFailed": "エフェクトを読み込めませんでした。しばらくしてからもう一度お試しください。",
+    "board": "ペダルボード",
+    "boardHint": "ノブを上下にドラッグ、ホイールで回す、ダブルクリックでリセット。",
+    "reset": "リセット",
+    "blank": "空から始める",
+    "addEffect": "エフェクトを追加",
+    "emptyChain": "まだエフェクトがありません。追加するか、プリセットを選んでください。",
+    "recent": "保存したエフェクト",
+    "presetsTitle": "プリセット",
+    "presets": {
+      "telephone": {
+        "name": "固定電話",
+        "description": "銅線の電話回線の 300–3400 Hz 帯域を 8 kHz でサンプリング、少しざらつきを添えて。"
+      },
+      "cell_phone": {
+        "name": "携帯電話（GSM）",
+        "description": "本物の 2G GSM コーデック。金属的でにじんだ、まぎれもない 2005 年の通話。"
+      },
+      "old_time_radio": {
+        "name": "昔のラジオ",
+        "description": "1940 年代のラジオ受信機。狭く鼻にかかった帯域、真空管の温かみ、ヒスと電源ハム。"
+      },
+      "am_radio": {
+        "name": "AM ラジオ",
+        "description": "中波のトーク局。つぶれた音、5 kHz 幅、少しの空電ノイズ。"
+      },
+      "walkie_talkie": {
+        "name": "トランシーバー",
+        "description": "プッシュトゥトーク。ざらついた帯域制限の音、前後にスケルチ音つき。"
+      },
+      "intercom": {
+        "name": "ドライブスルーのスピーカー",
+        "description": "金属の箱に入った安いスピーカー。鼻にかかり、クリップし、こもった音。"
+      },
+      "megaphone": {
+        "name": "拡声器",
+        "description": "デモのハンドマイク。中域だけを強く歪ませ、ビルに反響させて。"
+      },
+      "police_scanner": {
+        "name": "警察無線",
+        "description": "受信機越しの指令。狭い帯域、低ビットレートに潰され、強いノイズの下に。"
+      },
+      "podcast": {
+        "name": "ポッドキャスト仕上げ",
+        "description": "クリーンで均一。低域ノイズカット、軽いゲート、3:1 圧縮、少しの空気感、上限つき。"
+      },
+      "radio_dj": {
+        "name": "ラジオ DJ",
+        "description": "FM の朝番組の声。太い低域、前に出る存在感、強く圧縮して大きく。"
+      },
+      "warm_close": {
+        "name": "温かく近い",
+        "description": "近接効果の温かみと柔らかい高域。深夜の親密な朗読。"
+      },
+      "crisp": {
+        "name": "クリアで前に",
+        "description": "こもりを削り、4 kHz と空気感の帯域を持ち上げて声を抜けさせます。"
+      },
+      "trailer_voice": {
+        "name": "映画予告編",
+        "description": "「とある世界で…」少しピッチを下げ、巨大な低域、強い圧縮、大ホールで。"
+      },
+      "de_ess_soft": {
+        "name": "やわらかく滑らか",
+        "description": "耳障りなサ行と明るさを抑えた、穏やかで眠たげな声。"
+      },
+      "small_room": {
+        "name": "小部屋",
+        "description": "カーペット敷きのオフィス。短く自然な反射で乾いた感じを和らげます。"
+      },
+      "bathroom": {
+        "name": "浴室",
+        "description": "一面のタイル。明るく響き、減衰は 1 秒未満。"
+      },
+      "stairwell": {
+        "name": "コンクリートの階段",
+        "description": "硬い壁と、震えるような金属的な残響。"
+      },
+      "concert_hall": {
+        "name": "コンサートホール",
+        "description": "2 秒の残響を持つ、大きく温かいホール。"
+      },
+      "cathedral": {
+        "name": "大聖堂",
+        "description": "石造りで 5 秒の残響。ゆっくり話してください。"
+      },
+      "subtle_echo": {
+        "name": "軽いエコー",
+        "description": "控えめな繰り返しと少しの部屋鳴りで、ドライな声に居場所を与えます。"
+      },
+      "slapback": {
+        "name": "スラップバック",
+        "description": "50 年代ロカビリーのレコードの、90 ms の一回だけの跳ね返り。"
+      },
+      "canyon": {
+        "name": "やまびこ",
+        "description": "ヤッホー…ヤッホー…ヤッホー。遠くへ消えていく長い繰り返し。"
+      },
+      "stadium": {
+        "name": "スタジアム場内放送",
+        "description": "スタジアムのアナウンサー。ホーンスピーカーの帯域と、向こうのスタンドからの遅れたエコー。"
+      },
+      "next_room": {
+        "name": "壁の向こう",
+        "description": "隣の部屋で話す誰か。こもって小さく、部屋鳴りの多い音。"
+      },
+      "underwater": {
+        "name": "水中",
+        "description": "湯船に頭を沈めたような、こもって揺れる音。"
+      },
+      "spring_reverb": {
+        "name": "スプリングリバーブ",
+        "description": "ギターアンプやダブのミキサーにある、ビヨンと鳴るタンク。"
+      },
+      "plate_reverb": {
+        "name": "プレートリバーブ",
+        "description": "70 年代のボーカルに必ずかかっていた、密で明るいスタジオのプレート。"
+      },
+      "reverse_reverb": {
+        "name": "リバースリバーブ",
+        "description": "各単語の前に自分のエコーが膨らみながら近づいてきます。"
+      },
+      "chipmunk": {
+        "name": "チップマンク",
+        "description": "7 半音上げ、速さはそのまま。"
+      },
+      "giant": {
+        "name": "巨人",
+        "description": "約 1 オクターブ下げてブーミーに。フィー・ファイ・フォー・ファム。"
+      },
+      "demon": {
+        "name": "悪魔",
+        "description": "まるまる 1 オクターブ下げて歪ませ、暗い洞窟の中で。"
+      },
+      "robot": {
+        "name": "ロボット",
+        "description": "リングモジュレーションとビットクラッシュをかけた機械の声。"
+      },
+      "dalek": {
+        "name": "SF の悪役",
+        "description": "1 世紀にわたるテレビの宇宙人を支えた 30 Hz のリングモジュレーター。"
+      },
+      "alien": {
+        "name": "宇宙からの通信",
+        "description": "ピッチを上げ、フェイズとモジュレーションをかけて、はるか遠くから届く声。"
+      },
+      "ghost": {
+        "name": "幽霊",
+        "description": "本人より先に届く、息まじりで揺らぐ声。"
+      },
+      "cartoon": {
+        "name": "アニメ早回し",
+        "description": "早回しテープのように速く再生。高く、せわしなく。"
+      },
+      "slow_mo": {
+        "name": "スローモーション",
+        "description": "止まりかけのテープのように遅く再生。低く、引きずるように。"
+      },
+      "helicopter": {
+        "name": "ヘリコプター",
+        "description": "矩形波トレモロで声を刻み、ローター越しに話しているように。"
+      },
+      "lofi": {
+        "name": "Lo-fi",
+        "description": "少ないビット、低いレート、暗めの高域、下にはレコードノイズ。"
+      },
+      "vinyl": {
+        "name": "レコード",
+        "description": "パチパチ音、盤面のゴロゴロ、少し鈍い高域。聴き込んだ LP のように。"
+      },
+      "cassette": {
+        "name": "カセットテープ",
+        "description": "テープヒス、サチュレーション、少しのワウ・フラッター。"
+      },
+      "8_bit": {
+        "name": "8 ビット",
+        "description": "8 kHz の 4 ビットサンプルをスムージングなしで。1987 年のゲーム機。"
+      },
+      "bad_stream": {
+        "name": "回線の悪い配信",
+        "description": "16 kHz で最悪設定の MP3 エンコーダー。渦巻く水っぽいアーティファクト。"
+      },
+      "broken_speaker": {
+        "name": "壊れたスピーカー",
+        "description": "破れた小さなコーン。低域も高域もなく、ジリジリ音だけ。"
+      },
+      "fuzz": {
+        "name": "ファズ",
+        "description": "矩形波になるまで歪ませ、ジリジリ音をフィルターで除去。"
+      },
+      "warm_drive": {
+        "name": "温かいオーバードライブ",
+        "description": "真空管風のやさしいサチュレーションで、割れずに太く。"
+      },
+      "slowed_reverb": {
+        "name": "Slowed + reverb",
+        "description": "ネットでおなじみの加工。85% の速度と、大きくにじむホール。"
+      },
+      "nightcore": {
+        "name": "Nightcore",
+        "description": "125% に速めて、高く、速く、明るく。"
+      },
+      "doubler": {
+        "name": "ボーカルダブラー",
+        "description": "わずかにピッチをずらした 2 本目のテイクを重ね、声を厚く。"
+      },
+      "jet_flanger": {
+        "name": "ジェットフランジャー",
+        "description": "フィードバックをかけた短いコーラスが、頭上を通るジェット機のようにうねります。"
+      },
+      "phaser_70s": {
+        "name": "70 年代フェイザー",
+        "description": "ゆっくり深いフェイズのうねり。"
+      },
+      "amp_tremolo": {
+        "name": "アンプトレモロ",
+        "description": "ヴィンテージギターアンプの脈打つ音量。"
+      },
+      "filter_sweep": {
+        "name": "レゾナンスフィルター",
+        "description": "アナログシンセのような、暗く共振する 24 dB ローパス。"
+      },
+      "dream": {
+        "name": "ドリーミー",
+        "description": "コーラス、長いエコー、リバーブの雲。イントロや回想シーンに。"
+      }
+    },
+    "search": "プリセットを検索",
+    "clear": "クリア",
+    "all": "すべて",
+    "noMatch": "一致するプリセットがありません。",
+    "moveEarlier": "前へ移動",
+    "moveLater": "後ろへ移動",
+    "removeStage": "削除",
+    "enableStage": "オンにする",
+    "bypassStage": "バイパス",
+    "noKnobs": "ノブなし",
+    "openInBoard": "エフェクトボードで開く",
+    "effects": {
+      "highpass": {
+        "label": "ハイパス",
+        "summary": "カットオフより下の低域ノイズや厚みを取り除きます（6 dB/oct）。2 つ重ねると急峻に。"
+      },
+      "lowpass": {
+        "label": "ローパス",
+        "summary": "カットオフより上の空気感やきらめきを取り除きます（6 dB/oct）。"
+      },
+      "ladder": {
+        "label": "ラダーフィルター",
+        "summary": "Moog 風のレゾナンスフィルター。ローパス、ハイパス、バンドパス、12 または 24 dB/oct。"
+      },
+      "low_shelf": {
+        "label": "ローシェルフ",
+        "summary": "コーナー周波数より下をまとめてブーストまたはカット。温かみ、またはこもりの軽減。"
+      },
+      "high_shelf": {
+        "label": "ハイシェルフ",
+        "summary": "コーナー周波数より上をまとめてブーストまたはカット。空気感、またはヒスの軽減。"
+      },
+      "peak": {
+        "label": "ピーキング EQ",
+        "summary": "ひとつの周波数を中心にしたベル型。3–5 kHz で存在感、1 kHz で鼻声感、250 Hz でこもり。"
+      },
+      "compressor": {
+        "label": "コンプレッサー",
+        "summary": "大きい部分と小さい部分を揃えます。スレッショルドを下げ、レシオを上げるほど強く潰れます。"
+      },
+      "limiter": {
+        "label": "リミッター",
+        "summary": "上限を設け、スレッショルドより大きくしません。メイクアップゲインも加えます。"
+      },
+      "gate": {
+        "label": "ノイズゲート",
+        "summary": "スレッショルドより小さい音を消します。息継ぎ、部屋の環境音、言葉の間のヒス。"
+      },
+      "gain": {
+        "label": "ゲイン",
+        "summary": "信号を上げ下げします。"
+      },
+      "distortion": {
+        "label": "ディストーション",
+        "summary": "やわらかな tanh サチュレーション。少しなら温かく、多ければファズに。"
+      },
+      "clipping": {
+        "label": "ハードクリップ",
+        "summary": "スレッショルドで波形の頭を平らに。安物の壊れたスピーカー。"
+      },
+      "bitcrush": {
+        "label": "ビットクラッシュ",
+        "summary": "サンプルあたりのビット数を減らします。ざらざら、8 ビット、壊れた音。"
+      },
+      "downsample": {
+        "label": "サンプルレート",
+        "summary": "低いサンプルレートに落としてから戻します。電話は 8 kHz。零次ホールドは昔のサンプラーのようにエイリアシングします。"
+      },
+      "mp3": {
+        "label": "MP3 クラッシュ",
+        "summary": "本物の MP3 エンコーダーに通します。9 以上は 2003 年のひどい配信。"
+      },
+      "gsm": {
+        "label": "GSM コーデック",
+        "summary": "本物の 2G 携帯電話コーデック。ノブはありません。"
+      },
+      "chorus": {
+        "label": "コーラス",
+        "summary": "ピッチをずらして遅らせたコピー。ダブリング、きらめき、または（短いディレイ＋フィードバック）フランジャー。"
+      },
+      "phaser": {
+        "label": "フェイザー",
+        "summary": "動くノッチ。70 年代のシュワシュワ感。"
+      },
+      "tremolo": {
+        "label": "トレモロ",
+        "summary": "一定の速さで音量を揺らします。アンプ風トレモロ、深くすればヘリコプター。"
+      },
+      "ring_mod": {
+        "label": "リングモジュレーター",
+        "summary": "声にサイン波を掛け合わせます。30–60 Hz が定番の SF ロボット。"
+      },
+      "reverb": {
+        "label": "リバーブ",
+        "summary": "アルゴリズムの部屋（Freeverb）。ルームサイズが残響の長さです。"
+      },
+      "delay": {
+        "label": "ディレイ",
+        "summary": "エコー。短ければスラップバック、長くフィードバックを足せばやまびこ。"
+      },
+      "convolution": {
+        "label": "空間（IR）",
+        "summary": "インパルス応答から、実在の形の空間に声を置きます。"
+      },
+      "pitch": {
+        "label": "ピッチシフト",
+        "summary": "速さを変えずに音程を変えます（Rubber Band）。"
+      },
+      "speed": {
+        "label": "テープスピード",
+        "summary": "テープのように速く・遅く。音程とテンポが一緒に動きます。"
+      },
+      "stretch": {
+        "label": "タイムストレッチ",
+        "summary": "音程はそのままで遅く、または速く。"
+      },
+      "reverse": {
+        "label": "リバース",
+        "summary": "逆再生します。リバース、リバーブ、もう一度リバース＝各単語へ向かって膨らむ音。"
+      },
+      "noise": {
+        "label": "ノイズベッド",
+        "summary": "ヒス、ゴロゴロ音、レコードのパチパチ、電源ハム、ラジオの空電を混ぜます。"
+      },
+      "squelch": {
+        "label": "無線スケルチ",
+        "summary": "トランシーバーの送信ボタンを押す・離すときのノイズとクリック音。"
+      },
+      "mono": {
+        "label": "モノラル",
+        "summary": "電話やラジオのように、1 チャンネルにまとめます。"
+      }
+    },
+    "params": {
+      "cutoff_frequency_hz": "周波数",
+      "mode": "モード",
+      "cutoff_hz": "カットオフ",
+      "resonance": "レゾナンス",
+      "drive": "ドライブ",
+      "gain_db": "ゲイン",
+      "q": "Q",
+      "threshold_db": "スレッショルド",
+      "ratio": "レシオ",
+      "attack_ms": "アタック",
+      "release_ms": "リリース",
+      "drive_db": "ドライブ",
+      "bit_depth": "ビット",
+      "target_sample_rate": "レート",
+      "quality": "品質",
+      "vbr_quality": "劣化度",
+      "rate_hz": "レート",
+      "depth": "深さ",
+      "centre_delay_ms": "ディレイ",
+      "feedback": "フィードバック",
+      "mix": "ミックス",
+      "centre_frequency_hz": "中心",
+      "shape": "波形",
+      "frequency_hz": "キャリア",
+      "room_size": "サイズ",
+      "damping": "ダンピング",
+      "wet_level": "ウェット",
+      "dry_level": "ドライ",
+      "width": "幅",
+      "delay_seconds": "時間",
+      "ir": "空間",
+      "semitones": "半音",
+      "rate": "速度",
+      "color": "種類",
+      "level_db": "レベル",
+      "burst_ms": "バースト"
+    },
+    "options": {
+      "LPF12": "ローパス 12 dB",
+      "LPF24": "ローパス 24 dB",
+      "HPF12": "ハイパス 12 dB",
+      "HPF24": "ハイパス 24 dB",
+      "BPF12": "バンドパス 12 dB",
+      "BPF24": "バンドパス 24 dB",
+      "ZeroOrderHold": "零次ホールド",
+      "Linear": "線形",
+      "CatmullRom": "Catmull-Rom",
+      "Lagrange": "ラグランジュ",
+      "WindowedSinc": "窓付き sinc",
+      "sine": "サイン波",
+      "square": "矩形波",
+      "triangle": "三角波",
+      "small_room": "小部屋",
+      "bathroom": "浴室",
+      "closet": "クローゼット",
+      "car": "車内",
+      "phone_booth": "電話ボックス",
+      "hall": "ホール",
+      "cathedral": "大聖堂",
+      "plate": "プレート",
+      "spring": "スプリング",
+      "stairwell": "階段",
+      "pink": "ピンクノイズ",
+      "white": "ホワイトノイズ",
+      "brown": "ゴロゴロ音",
+      "vinyl": "レコードのパチパチ",
+      "hum50": "電源ハム 50 Hz",
+      "hum60": "電源ハム 60 Hz",
+      "radio": "ラジオの空電"
+    },
+    "categories": {
+      "broadcast": "電話とラジオ",
+      "studio": "声の仕上げ",
+      "space": "部屋とエコー",
+      "character": "キャラクター",
+      "lofi": "Lo-fi と質感",
+      "music": "音楽とクリエイティブ"
+    },
+    "groups": {
+      "filter": "フィルター",
+      "eq": "EQ",
+      "dynamics": "ダイナミクス",
+      "drive": "ドライブ",
+      "lofi": "Lo-fi",
+      "modulation": "モジュレーション",
+      "space": "空間",
+      "pitch": "ピッチと時間",
+      "texture": "質感",
+      "utility": "ユーティリティ"
+    }
   }
 }

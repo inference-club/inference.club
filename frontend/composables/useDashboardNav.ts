@@ -37,6 +37,7 @@ export const dashboardNav: DashboardNavGroup[] = [
       { titleKey: 'dashboard.items.textToSpeech', url: '/dashboard/playground/speech' },
       { titleKey: 'dashboard.items.voiceCloning', url: '/dashboard/playground/voice-cloning' },
       { titleKey: 'dashboard.items.audioEnhance', url: '/dashboard/playground/enhance' },
+      { titleKey: 'dashboard.items.audioEffects', url: '/dashboard/audio-effects' },
       { titleKey: 'dashboard.items.musicGeneration', url: '/dashboard/playground/music' },
     ],
   },
