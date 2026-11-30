@@ -312,6 +312,20 @@ def describe_groups(m, club, items):
             club.call("PATCH", f"/api/inference/collections/{c['slug']}/", {"description": about[c["name"]]})
 
 
+def reuse(m, items, state, instance):
+    """`"reuse": "<other batch>"`: take that batch's finished pictures and songs
+    instead of making them again, so only the videos differ (same first frames,
+    a different video model)."""
+    other = State(instance, m["reuse"])
+    n = 0
+    for i in items:
+        if i["kind"] in ("image", "edit", "cover", "song") and not state.get(i["id"]) and other.get(i["id"]).get("status") == "done":
+            state.set(i["id"], **other.get(i["id"]), reused=m["reuse"])
+            n += 1
+    if n:
+        say(f"  reused {n} finished pictures and songs from {m['reuse']}")
+
+
 def cmd_run(m, items, club, state):
     queued_kinds = ("image", "cover", "song")
     described = False
@@ -449,6 +463,8 @@ def main():
         open(flag, "w").close() if a.command == "pause" else (os.path.exists(flag) and os.remove(flag))
         say(f"{a.command}d {m['name']} on {a.instance}")
         return
+    if m.get("reuse") and a.command == "run":
+        reuse(m, items, state, a.instance)
     {"plan": cmd_plan, "run": cmd_run, "status": cmd_status, "retry-failed": cmd_retry}[a.command](m, items, club, state)
 
 
