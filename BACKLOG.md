@@ -30,6 +30,40 @@ fully working flow.
 - **Empty states** across the dashboard need real copy + screenshots
   of what the populated view looks like.
 
+## Music library and hn.fm
+
+Opened 2026-11-22 from the hn.fm station work (hn.fm `plans/22-station-and-club.md`).
+hn.fm makes all its music here, in collection `hn.fm/station-<key>`.
+
+- **Tags on generations.** No tag model exists (stars, bookmarks and
+  collections do). A `Tag` + M2M beside `Star`/`Collection` in
+  `apps/inference/models.py`, a `tags` body field read in
+  `sharing.pop_sharing_params`, `?tag=` in `_apply_request_filters`, chips
+  in `RequestActionBar.vue`. hn.fm would send `hn.fm`, the station, the
+  kind of piece and the style.
+- **A client-supplied `title`.** The music page shows the prompt; a station
+  knows the track is called "Rain Window".
+- **App keys.** A request records only its user, and a user has one token,
+  so hn.fm runs as its own account `hnfm` and its music is private to it.
+  Keys an owner mints per app, filing into the owner's library with the
+  app's name on each request, would put the music where the owner can star
+  it and filter by which app made it.
+- **Music page (`/dashboard/music`)**: filter by collection and tag, star
+  from the row, "add to playlist" from the row (collections already are
+  ordered playlists), a "starred" playlist that keeps itself.
+- **Collection slugs drop `/` and `.`** (`hn.fm/station-chill` becomes
+  `hnfmstation-chill`). Keep a readable slug, or group by prefix.
+- **The catalog says `ready` for a service whose pod is down** (seen with
+  Magpie).
+- **Skill (`integrations/skills/inference-club`)**: `ic.py` defaults to
+  `api.inference.club`, so an agent with no base URL set makes things on
+  the public service. Say which deployment it is talking to in `doctor`,
+  and add `library`, `star` and `collection` commands so an agent can
+  curate as well as generate.
+- **UI rethink (needs a PRD).** Music first: a home that is playing
+  something, what was made lately across apps, starring and playlists
+  within one click, and a place to run experiments with Hermes in the loop.
+
 ## Local dev flow
 
 Running the full stack on a laptop without spinning up a Tailscale
