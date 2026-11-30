@@ -113,7 +113,10 @@ def _fetch(url: str) -> tuple[str, str]:
             if len(body) > MAX_BYTES:
                 break
         r.close()
-        return url, body.decode(r.encoding or "utf-8", errors="replace")
+        # Without a charset in the header, requests assumes Latin-1, which
+        # turns every curly quote on a UTF-8 page into three junk characters.
+        declared = "charset=" in (r.headers.get("content-type") or "").lower()
+        return url, body.decode((r.encoding if declared else None) or "utf-8", errors="replace")
     raise ArticleError("The link redirected too many times.")
 
 
@@ -264,7 +267,7 @@ def _date_in_text(text: str) -> str:
     if m and (m.group(1).lower() in _MONTHS or m.group(1).lower()[:3] in {k[:3] for k in _MONTHS}):
         month = next(i for k, i in _MONTHS.items() if k.startswith(m.group(1).lower()[:3]))
         return f"{m.group(3)}-{month:02d}-{int(m.group(2)):02d}"
-    m = re.search(r"\b(\d{1,2}) ([A-Z][a-z]{2,8})\.? (\d{4})\b", text)
+    m = re.search(r"\b(\d{1,2}) ([A-Z][a-z]{2,8})\.?,? (\d{4})\b", text)
     if m and m.group(2).lower()[:3] in {k[:3] for k in _MONTHS}:
         month = next(i for k, i in _MONTHS.items() if k.startswith(m.group(2).lower()[:3]))
         return f"{m.group(3)}-{month:02d}-{int(m.group(1)):02d}"
@@ -426,7 +429,15 @@ def extract_markdown(md: str, url: str = "", meta: dict | None = None) -> Articl
 _BYLINE = re.compile(r"^(?:by\s+)?(?P<name>[A-Z][\w.'-]+(?: [A-Z][\w.'-]+){1,3})\s*[·•|—–-]\s*(?P<rest>.+)$")
 _FURNITURE = re.compile(
     r"^(share|subscribe|sign up|sign in|log in|follow( me| us)?|back to|read more|related|comments?|"
-    r"previous|next|table of contents|menu|home|essays|blog|posts?|\d+ min read)\b", re.I)
+    r"previous|next|table of contents|menu|home|essays|blog|posts?|\d+ min read|author|written by)\b", re.I)
+
+
+# A line that is only a date, optionally with a reading time: "27 Sep, 2026",
+# "2026-11-23 5 min read", "November 2, 2026".
+_DATELINE = re.compile(
+    r"^(?:published\s+|posted\s+|updated\s+)?(?:on\s+)?"
+    r"(?:\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Z][a-z]{2,8}\.?,?\s+\d{4}|[A-Z][a-z]{2,8}\.?\s+\d{1,2},?\s+\d{4})"
+    r"(?:\s*[·•|—–-]?\s*\d+\s*min(?:ute)?s?(?:\s+read)?)?\.?$", re.I)
 
 
 def _tidy(art: Article) -> Article:
@@ -444,6 +455,9 @@ def _tidy(art: Article) -> Article:
             art.published = art.published or _date_in_text(m.group("rest"))
             continue
         if early and len(text) < 60 and (_FURNITURE.match(text) or text.lower() == (art.site or "").lower()):
+            continue
+        if early and len(text) < 48 and _DATELINE.match(text):
+            art.published = art.published or _iso_date(text) or _date_in_text(text)
             continue
         if early and art.title and _same(text, art.title):
             continue

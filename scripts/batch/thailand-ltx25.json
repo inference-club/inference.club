@@ -1,0 +1,981 @@
+{
+ "name": "thailand-ltx25",
+ "visibility": "PRIVATE",
+ "image_model": "flux-3-image-klein-nim",
+ "music_model": "acestep-v15-turbo",
+ "video_model": "ltx-2.5",
+ "scores_album": "Thailand Soundtrack",
+ "song_seconds": 75,
+ "film_title": "Thailand - the whole film (LTX-2.5)",
+ "series": [
+  {
+   "id": "bkk-mini",
+   "collection": "Bangkok in Miniature · LTX-2.5",
+   "description": "Bangkok as a toy city seen from above. The same pictures, moved by LTX-2.5.",
+   "style": "Tilt-shift miniature diorama photographed from above, toy-like scale model with tiny handmade figures and vehicles, shallow depth of field, saturated colours, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, clean electric guitar playing bright phin-like pentatonic riffs, bouncy molam groove, hand drums and bass, playful",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, twangy surf-tinged electric guitar lead over a khaen mouth organ drone, mid-tempo shuffle, sunny"
+   ],
+   "stories": [
+    {
+     "id": "bkk-mini-rush",
+     "title": "Rush hour",
+     "shots": [
+      {
+       "image": "A huge Bangkok intersection packed with tiny pink and green taxis, buses and a swarm of motorbikes waiting at the lights, elevated train line overhead",
+       "motion": "The lights change and the swarm of tiny motorbikes surges forward ahead of the cars, the elevated train glides overhead"
+      },
+      {
+       "image": "An elevated skytrain station with a tiny train arriving, crowds on the platform, traffic jam on the road underneath, tall towers behind",
+       "motion": "The tiny train slides into the station and people shuffle on the platform, traffic below creeps forward"
+      },
+      {
+       "image": "Tiny motorbike taxi riders in orange vests weaving between stopped cars on a wide avenue lined with tangled power lines and shop houses",
+       "motion": "The motorbike taxis weave through the gaps between cars, a tuk-tuk pulls out, heat shimmer above the road"
+      }
+     ]
+    },
+    {
+     "id": "bkk-mini-market",
+     "title": "Night market",
+     "shots": [
+      {
+       "image": "A night market of hundreds of glowing coloured tents seen from high above, tiny shoppers filling the lanes",
+       "motion": "Tiny shoppers drift along the lanes between glowing tents, lights twinkle, smoke rises from food stalls"
+      },
+      {
+       "image": "A row of tiny street food carts with umbrellas, woks with little flames, plastic stools and tables crowded with diners",
+       "motion": "Flames flare under the tiny woks, steam rises, diners lean over their bowls, a vendor fans a grill"
+      },
+      {
+       "image": "A tiny fruit stall piled with mangoes, durian and dragon fruit under strings of bulbs, a cat asleep on a crate",
+       "motion": "The string lights sway, a tiny vendor slices a mango, the cat's tail flicks, shoppers pass"
+      }
+     ]
+    },
+    {
+     "id": "bkk-mini-river",
+     "title": "River of kings",
+     "shots": [
+      {
+       "image": "The wide brown Chao Phraya river with tiny long-tail boats, ferries and rice barges, a tall ornate riverside temple spire at sunset",
+       "motion": "Long-tail boats cut across the river leaving white wakes, a ferry crosses, the sunset glints on the spire"
+      },
+      {
+       "image": "A tiny ferry pier crowded with passengers, an orange-flag express boat pulling in, vendors on the dock",
+       "motion": "The express boat bumps the pier and passengers hop on and off, the water sloshes, a rope is thrown"
+      },
+      {
+       "image": "A narrow canal lined with wooden stilt houses and potted plants, a tiny long-tail boat passing, laundry hanging",
+       "motion": "The long-tail boat speeds down the canal and its wake rocks the potted plants, laundry flaps"
+      }
+     ]
+    },
+    {
+     "id": "bkk-mini-chinatown",
+     "title": "Chinatown lights",
+     "shots": [
+      {
+       "image": "A Chinatown road at night with layered neon signs hanging over the street, tiny tuk-tuks and crowds, gold shops glowing",
+       "motion": "Neon signs flicker in sequence, tuk-tuks nudge through the crowd, steam drifts from stalls"
+      },
+      {
+       "image": "A tiny seafood stall on the pavement with green-shirted cooks, grills smoking, tables packed with diners on red stools",
+       "motion": "Smoke billows from the grills, cooks toss prawns, diners clink glasses, a waiter runs past"
+      },
+      {
+       "image": "A quiet back alley shrine with red lanterns, incense coils and a tiny old man sweeping, cats on the steps",
+       "motion": "The lanterns sway, incense smoke curls upward, the old man sweeps slowly, a cat stretches"
+      }
+     ]
+    },
+    {
+     "id": "bkk-mini-park",
+     "title": "Green lungs",
+     "shots": [
+      {
+       "image": "A lush city park with a lake, swan pedal boats, joggers on the path and skyscrapers rising behind the trees",
+       "motion": "Pedal boats drift across the lake, tiny joggers circle the path, trees sway, clouds reflect in the water"
+      },
+      {
+       "image": "An elevated green walkway snaking over wetlands and mangrove trees with tiny cyclists and walkers, towers in the haze",
+       "motion": "Cyclists roll along the elevated walkway, birds lift off from the wetland, reeds sway"
+      },
+      {
+       "image": "A big monitor lizard sunbathing on a park lawn while tiny picnickers and tai chi groups carry on around it",
+       "motion": "The monitor lizard flicks its tongue and ambles toward the lake, the tai chi group moves slowly in unison"
+      }
+     ]
+    },
+    {
+     "id": "bkk-mini-rooftops",
+     "title": "Up top",
+     "shots": [
+      {
+       "image": "Bangkok's skyline of glass towers at blue hour, a rooftop bar with tiny people and glowing tables in the foreground",
+       "motion": "City lights blink on across the skyline, tiny guests raise glasses, a plane crosses the sky"
+      },
+      {
+       "image": "A rooftop swimming pool on a tower with tiny swimmers, the city spreading to the horizon in afternoon haze",
+       "motion": "Swimmers do slow laps and ripples spread across the pool, clouds drift, traffic crawls far below"
+      },
+      {
+       "image": "A thunderstorm rolling over the miniature city, dark clouds, a wall of rain approaching the towers, one shaft of sun",
+       "motion": "The rain curtain sweeps across the city, lightning flickers inside the cloud, lights come on in the towers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bkk-game",
+   "collection": "Bangkok, Third Person · LTX-2.5",
+   "description": "Bangkok as an open-world game you never got to play. The same pictures, moved by LTX-2.5.",
+   "style": "Open-world action video game screenshot, third-person camera, saturated stylised realism with crisp hard shadows and a warm hazy sky, console game rendering, no interface, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, driving molam rock, overdriven electric guitar riff, punchy drums, funky bass, cruising through the city",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, wah electric guitar and organ stabs, tight funk drum break, 1970s Thai funk energy, confident"
+   ],
+   "stories": [
+    {
+     "id": "bkk-game-bike",
+     "title": "Grab a bike",
+     "shots": [
+      {
+       "image": "View from behind a tourist with a backpack riding pillion on a motorbike taxi driven by a rider in a green jacket and helmet, stopped at a Bangkok traffic light among cars and buses",
+       "motion": "The light turns green and the motorbike accelerates between two lanes of cars, the camera follows close behind"
+      },
+      {
+       "image": "The same style: the motorbike taxi squeezing down a narrow soi lined with food carts, hanging power lines and parked scooters, the tourist holding on",
+       "motion": "The bike weaves down the alley past carts and pedestrians, laundry and cables whip by overhead"
+      },
+      {
+       "image": "The motorbike taxi pulling up outside a glowing convenience store at night, the tourist climbing off, wet road reflecting neon",
+       "motion": "The tourist steps off and hands over a helmet, the rider nods and rides away, neon ripples in puddles"
+      }
+     ]
+    },
+    {
+     "id": "bkk-game-tuk",
+     "title": "Tuk-tuk run",
+     "shots": [
+      {
+       "image": "A chrome and blue tuk-tuk with coloured lights speeding along a wide avenue at night, seen from a low chase camera, a tourist in the back seat",
+       "motion": "The tuk-tuk swerves around a bus, its lights streak, the chase camera sways behind it"
+      },
+      {
+       "image": "The tuk-tuk drifting around a big roundabout with a tall monument in the middle, taxis all around, evening sky",
+       "motion": "The tuk-tuk leans through the roundabout, taxis honk and brake, the monument slides past"
+      },
+      {
+       "image": "The tuk-tuk parked by the river at night with its lights still on, the driver stretching, a lit temple spire across the water",
+       "motion": "The tuk-tuk's lights pulse, the driver stretches and yawns, boats pass on the river behind"
+      }
+     ]
+    },
+    {
+     "id": "bkk-game-sky",
+     "title": "Platform level",
+     "shots": [
+      {
+       "image": "A character in a floral shirt walking up the stairs of an elevated train station, the concrete track curving away above a jammed road",
+       "motion": "The character climbs the last steps onto the platform, a train approaches along the curve, camera follows"
+      },
+      {
+       "image": "Inside a clean bright train carriage, the character holding a rail, city towers sliding past the windows, other passengers on phones",
+       "motion": "Towers slide past the windows, the carriage sways gently, handles swing, the character looks out"
+      },
+      {
+       "image": "The character stepping onto a skywalk above a giant intersection with video billboards on shopping malls, dusk",
+       "motion": "Billboards animate with abstract colour, crowds flow along the skywalk, traffic streams below"
+      }
+     ]
+    },
+    {
+     "id": "bkk-game-food",
+     "title": "Side quest: lunch",
+     "shots": [
+      {
+       "image": "The character standing at a street cart where a cook tosses noodles in a flaming wok, plastic stools, a menu board with pictures only",
+       "motion": "The cook flips the noodles and flames leap from the wok, the character leans back, smoke drifts"
+      },
+      {
+       "image": "A metal table with a plate of pad thai, a bowl of spicy soup, a papaya salad and an iced tea in a bag, seen over the character's shoulder",
+       "motion": "Steam rises from the soup, the character squeezes lime over the noodles, ice shifts in the tea"
+      },
+      {
+       "image": "The character walking away down the soi holding a mango sticky rice box, a soi dog trotting behind",
+       "motion": "The character walks on eating, the dog trots after, a scooter passes, leaves blow across the road"
+      }
+     ]
+    },
+    {
+     "id": "bkk-game-neon",
+     "title": "After dark",
+     "shots": [
+      {
+       "image": "A long neon-lit street at night, signs in abstract shapes, taxis and motorbikes, the character crossing at a zebra crossing",
+       "motion": "The character crosses as motorbikes stream past, neon reflections ripple on the wet road"
+      },
+      {
+       "image": "A crowded night market lane with bright stalls selling T-shirts and lamps, the character browsing, camera low behind",
+       "motion": "The character moves through the crowd, stall lights sweep past, a vendor holds up a lantern"
+      },
+      {
+       "image": "A quiet canal bridge at night, the character leaning on the rail, towers lit in the distance, a boat passing below",
+       "motion": "A boat passes under the bridge and its wake shimmers, distant towers twinkle, the character watches"
+      }
+     ]
+    },
+    {
+     "id": "bkk-game-sunset",
+     "title": "Golden hour",
+     "shots": [
+      {
+       "image": "The character on a high rooftop terrace overlooking the whole city at sunset, orange haze, river bending through it",
+       "motion": "The camera slowly orbits the character as the sun sinks, birds wheel, lights come on below"
+      },
+      {
+       "image": "A slow aerial view gliding over a riverside temple with porcelain spires at sunset, boats on the river",
+       "motion": "The camera glides forward over the spires, boats leave wakes, the river glows gold"
+      },
+      {
+       "image": "An elevated expressway at dusk with streams of red tail lights curving between towers, a plane overhead",
+       "motion": "Tail lights flow along the expressway, the plane crosses the sky, towers light up floor by floor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bkk-anime",
+   "collection": "Bangkok, Hand-painted · LTX-2.5",
+   "description": "A slow summer in Bangkok, drawn by hand. The same pictures, moved by LTX-2.5.",
+   "style": "Hand-painted anime film still, soft watercolour backgrounds, towering summer clouds, gentle golden light, whimsical and nostalgic, fine detail, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, gentle clean electric guitar arpeggios with soft khaen pads, brushed drums, dreamy and nostalgic",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, slow luk thung ballad feel, tremolo electric guitar melody, warm bass, light rain mood, tender"
+   ],
+   "stories": [
+    {
+     "id": "bkk-anime-window",
+     "title": "Window seat",
+     "shots": [
+      {
+       "image": "A girl with a small backpack looking out of an elevated train window at an endless city of low roofs and tall towers under huge clouds",
+       "motion": "The city slides past the window, clouds drift, the girl's hair moves in the air conditioning"
+      },
+      {
+       "image": "An elevated train crossing high above a canal and green trees between apartment blocks, seen from far away, cicada summer afternoon",
+       "motion": "The train crosses slowly, leaves shimmer, laundry flutters on balconies, clouds billow"
+      },
+      {
+       "image": "An empty station platform in late afternoon light, a vending cart, a sleeping dog, long shadows",
+       "motion": "A breeze moves the dog's fur and a paper flyer, light flickers through the roof slats"
+      }
+     ]
+    },
+    {
+     "id": "bkk-anime-rain",
+     "title": "Afternoon rain",
+     "shots": [
+      {
+       "image": "A narrow soi under tangled power lines as the first heavy raindrops fall, a boy and girl running with a banana leaf over their heads",
+       "motion": "Rain begins to pour, the children run splashing, awnings shake, a cat darts under a cart"
+      },
+      {
+       "image": "People sheltering under a shop awning beside a noodle cart, rain streaming off the edge, a puddle full of ripples",
+       "motion": "Rain streams off the awning, the noodle pot steams, a motorbike splashes by"
+      },
+      {
+       "image": "The same soi after the rain, sun breaking through, everything shining, a small rainbow above the rooftops",
+       "motion": "Water drips from the cables, sunlight spreads, steam rises from the road, a bird shakes itself"
+      }
+     ]
+    },
+    {
+     "id": "bkk-anime-sweet",
+     "title": "Something sweet",
+     "shots": [
+      {
+       "image": "An old woman at a tiny cart slicing a golden mango beside a mound of sticky rice, a child watching with wide eyes",
+       "motion": "The woman slices the mango in smooth strokes and lays it on the rice, the child bounces on tiptoe"
+      },
+      {
+       "image": "Close on a banana-leaf plate of mango sticky rice with coconut cream being poured over it",
+       "motion": "Coconut cream pours slowly over the rice, sesame seeds are sprinkled, steam curls"
+      },
+      {
+       "image": "The child sitting on a kerb eating happily, a soi dog watching hopefully, evening light",
+       "motion": "The child takes a bite and beams, the dog tilts its head and wags, light flickers through leaves"
+      }
+     ]
+    },
+    {
+     "id": "bkk-anime-canal",
+     "title": "Canal boat",
+     "shots": [
+      {
+       "image": "A long wooden canal boat full of commuters speeding between old wooden houses, water splashing, a boy holding a rope at the back",
+       "motion": "The boat roars along and spray flies up, houses flash past, the boy leans out laughing"
+      },
+      {
+       "image": "An old teak house on stilts over the canal with flower pots, a grandmother feeding fish from the porch",
+       "motion": "Fish swirl at the surface as the grandmother scatters food, the water sparkles, wind chimes move"
+      },
+      {
+       "image": "The canal at dusk with lanterns lit along a small pier and a white egret standing in the shallows",
+       "motion": "Lantern light wobbles on the water, the egret takes one slow step, fireflies appear"
+      }
+     ]
+    },
+    {
+     "id": "bkk-anime-lizard",
+     "title": "The park dragon",
+     "shots": [
+      {
+       "image": "A wide park lake with lotus flowers, skyscrapers behind trees, a large monitor lizard swimming with only its head showing",
+       "motion": "The lizard glides through the lotus pads leaving a V of ripples, dragonflies hover"
+      },
+      {
+       "image": "A small girl on a park bench with an ice cream, staring at the large monitor lizard basking on the grass beside her",
+       "motion": "The lizard flicks its tongue, the girl slowly offers a wave, her ice cream drips"
+      },
+      {
+       "image": "The lizard and the girl sitting side by side on the lake shore watching the sunset over the towers",
+       "motion": "The sun sinks behind the towers, ripples glow, the lizard's tail sways, the girl swings her legs"
+      }
+     ]
+    },
+    {
+     "id": "bkk-anime-lantern",
+     "title": "Market of lights",
+     "shots": [
+      {
+       "image": "A night market lane hung with paper lanterns of every colour, a girl in a summer dress walking through with wonder",
+       "motion": "Lanterns sway overhead, the girl turns in a slow circle, warm light flickers on faces"
+      },
+      {
+       "image": "A stall of grilled skewers with glowing coals and a smiling vendor fanning smoke, cats waiting under the table",
+       "motion": "Coals glow and sparks rise as the vendor fans, skewers turn, a cat reaches up a paw"
+      },
+      {
+       "image": "View from above the market at night, rows of glowing tents like a field of stars, one paper lantern floating up",
+       "motion": "The paper lantern rises slowly past the camera, the tents shimmer below, a soft breeze"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bkk-real",
+   "collection": "Bangkok, As It Is · LTX-2.5",
+   "description": "Bangkok, photographed. The same pictures, moved by LTX-2.5.",
+   "style": "Photoreal travel documentary photograph, 35mm lens, natural light, rich colour, candid moment, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, laid-back night groove, reverb electric guitar lead in a pentatonic scale, steady drums, smoky and cool",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, hypnotic molam riff on electric guitar doubled with phin lute, cowbell and hand claps, street energy"
+   ],
+   "stories": [
+    {
+     "id": "bkk-real-wok",
+     "title": "Wok fire",
+     "shots": [
+      {
+       "image": "A street cook in an apron tossing pad thai in a blackened wok over a roaring gas flame at night, sparks and smoke",
+       "motion": "Flames leap around the wok as noodles are tossed high, smoke rolls, the cook moves fast"
+      },
+      {
+       "image": "Close-up of hands pounding green papaya salad in a clay mortar, chillies, lime and tomatoes around",
+       "motion": "The pestle pounds in rhythm, juice splashes, a spoon turns the salad"
+      },
+      {
+       "image": "A plastic table crowded with dishes, grilled chicken, sticky rice in baskets, cold bottles, friends' hands reaching in",
+       "motion": "Hands reach in and tear sticky rice, condensation runs down the bottles, steam rises"
+      }
+     ]
+    },
+    {
+     "id": "bkk-real-bts",
+     "title": "Above the traffic",
+     "shots": [
+      {
+       "image": "A skytrain pulling into an elevated station at dusk, commuters waiting behind the yellow line, towers glowing",
+       "motion": "The train slides in and stops, doors open, commuters flow in and out"
+      },
+      {
+       "image": "View down from the skytrain platform onto a gridlocked avenue of red tail lights and pink taxis in the rain",
+       "motion": "Tail lights pulse in the rain, wipers sweep, motorbikes thread through the jam"
+      },
+      {
+       "image": "Inside a carriage, standing passengers swaying, the city passing in the window at blue hour, reflections on glass",
+       "motion": "The carriage sways, hanging handles swing, city lights streak past the window"
+      }
+     ]
+    },
+    {
+     "id": "bkk-real-win",
+     "title": "Orange vests",
+     "shots": [
+      {
+       "image": "A row of motorbike taxi drivers in orange vests waiting on a street corner, laughing, bikes lined up, afternoon heat",
+       "motion": "A driver kicks his stand up and pulls out, the others chat, heat shimmers off the road"
+      },
+      {
+       "image": "A motorbike taxi with a passenger in office clothes sitting sideways, slipping between a bus and a taxi",
+       "motion": "The bike slips through the gap and away, the bus edges forward, exhaust haze drifts"
+      },
+      {
+       "image": "A dense pack of motorbikes waiting at the front of a red light, helmets and delivery boxes, low angle",
+       "motion": "The light changes and the pack launches forward together, engines blur, the camera holds low"
+      }
+     ]
+    },
+    {
+     "id": "bkk-real-arun",
+     "title": "River dawn",
+     "shots": [
+      {
+       "image": "A riverside temple with tall porcelain spires at dawn, pink sky, mist on the river, a monk walking along the pier",
+       "motion": "Mist drifts over the river, the monk walks slowly, the first sunlight touches the spire"
+      },
+      {
+       "image": "A long-tail boat with a garland on its bow racing up the river, driver standing at the engine, spray flying",
+       "motion": "The long-tail boat races past throwing spray, the garland flutters, the wake spreads"
+      },
+      {
+       "image": "A flower market at dawn with mountains of marigold garlands, vendors threading flowers, wet floor",
+       "motion": "Hands thread marigolds onto strings, a porter pushes a cart of flowers past, petals fall"
+      }
+     ]
+    },
+    {
+     "id": "bkk-real-green",
+     "title": "The green mile",
+     "shots": [
+      {
+       "image": "An elevated walkway through a wetland park at golden hour, joggers and cyclists, skyscrapers reflected in ponds",
+       "motion": "Joggers pass along the walkway, the water ripples, grasses sway, sun flares between towers"
+      },
+      {
+       "image": "A big monitor lizard crossing a park path while a jogger stops to let it by, tropical trees",
+       "motion": "The lizard ambles across the path with its tongue flicking, the jogger waits and smiles"
+      },
+      {
+       "image": "A leafy side street with a huge banyan tree wrapped in coloured ribbons, a spirit house with offerings, scooters parked",
+       "motion": "Ribbons flutter around the banyan, incense smoke rises from the spirit house, light dapples"
+      }
+     ]
+    },
+    {
+     "id": "bkk-real-night",
+     "title": "City of angels",
+     "shots": [
+      {
+       "image": "Bangkok skyline at night from a high rooftop, a river of traffic below, low clouds lit orange by the city",
+       "motion": "Traffic streams below, clouds drift across the towers, aircraft lights blink"
+      },
+      {
+       "image": "A Chinatown street at night, stacked neon signs, a tuk-tuk passing, steam from a street kitchen",
+       "motion": "The tuk-tuk passes, neon flickers, steam rolls across the frame, people cross"
+      },
+      {
+       "image": "A quiet late-night noodle stall under one bare bulb, an old cook ladling broth, one customer, empty street",
+       "motion": "The cook ladles broth and steam rises through the bulb's light, the customer eats slowly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnx-mini",
+   "collection": "Chiang Mai in Miniature · LTX-2.5",
+   "description": "Chiang Mai as a model town in the hills. The same pictures, moved by LTX-2.5.",
+   "style": "Tilt-shift miniature diorama photographed from above, toy-like scale model with tiny handmade figures and vehicles, shallow depth of field, saturated colours, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, light acoustic and electric guitar duet, phin lute melody, soft shaker and hand drum, morning in the mountains",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, cheerful mid-tempo electric guitar hook with khaen chords, walking bass, festival feeling"
+   ],
+   "stories": [
+    {
+     "id": "cnx-mini-moat",
+     "title": "Inside the moat",
+     "shots": [
+      {
+       "image": "An old brick city gate and wall beside a square moat with fountains, tiny red pickup taxis and scooters circling, mountains behind",
+       "motion": "Scooters and red trucks circle the moat road, fountains spray, pigeons lift off the gate"
+      },
+      {
+       "image": "A quiet lane inside the old city with a tiny golden temple, frangipani trees, a monk in orange walking past a cafe",
+       "motion": "The tiny monk walks down the lane, frangipani petals fall, a scooter putters past"
+      },
+      {
+       "image": "An ancient ruined brick chedi with elephant sculptures in a temple courtyard, tiny visitors, late light",
+       "motion": "Tiny visitors wander around the chedi, shadows lengthen, prayer flags flutter"
+      }
+     ]
+    },
+    {
+     "id": "cnx-mini-sunday",
+     "title": "Walking street",
+     "shots": [
+      {
+       "image": "A long evening walking street market filling an old city road, tiny crowds, handicraft stalls, lanterns, temple roofs alongside",
+       "motion": "The crowd flows slowly down the street, lanterns glow brighter, a busker plays"
+      },
+      {
+       "image": "A temple courtyard turned food court with tiny stalls, noodle bowls, grilled sausages, people eating on steps",
+       "motion": "Steam rises from the stalls, people carry bowls to the steps, strings of lights sway"
+      },
+      {
+       "image": "A row of tiny foot massage chairs along the street with tourists reclining, lantern light",
+       "motion": "Masseurs work on feet, a tourist dozes off, the lanterns sway, the crowd passes behind"
+      }
+     ]
+    },
+    {
+     "id": "cnx-mini-doi",
+     "title": "The mountain temple",
+     "shots": [
+      {
+       "image": "A golden temple with a shining chedi on a forested mountain top, a long staircase with serpent railings climbing to it, city far below",
+       "motion": "Tiny pilgrims climb the serpent staircase, the golden chedi glints, clouds drift past the peak"
+      },
+      {
+       "image": "The temple terrace with rows of bells and tiny visitors ringing them, golden umbrellas, view over the valley",
+       "motion": "Visitors ring the bells one after another, the golden umbrellas shine, flags flap"
+      },
+      {
+       "image": "A winding mountain road through jungle with tiny red trucks and scooters climbing hairpin bends",
+       "motion": "The red trucks and scooters wind up the hairpin bends, mist drifts through the trees"
+      }
+     ]
+    },
+    {
+     "id": "cnx-mini-rice",
+     "title": "Green steps",
+     "shots": [
+      {
+       "image": "Terraced rice fields stepping down a valley, tiny farmers in straw hats, bamboo huts, morning mist",
+       "motion": "Farmers bend and plant in rhythm, mist lifts off the terraces, water glints"
+      },
+      {
+       "image": "A bamboo bridge crossing bright green rice paddies to a small hut, a tiny water buffalo wallowing",
+       "motion": "The buffalo flicks its ears and tail, the rice ripples in waves, a farmer crosses the bridge"
+      },
+      {
+       "image": "A hillside coffee farm with red cherries on bushes, tiny pickers with baskets, a drying yard below",
+       "motion": "Pickers move along the rows dropping cherries in baskets, a breeze moves the leaves"
+      }
+     ]
+    },
+    {
+     "id": "cnx-mini-lanterns",
+     "title": "Sky full of lights",
+     "shots": [
+      {
+       "image": "Hundreds of tiny people in a field at night holding glowing paper lanterns ready to release, a temple behind",
+       "motion": "The tiny people lift their lanterns and let go together, the lanterns rise in a glowing cloud"
+      },
+      {
+       "image": "A river at night covered with small floating candle offerings shaped like lotus flowers, people on the bank",
+       "motion": "The candle floats drift downstream turning slowly, flames flicker, reflections stretch"
+      },
+      {
+       "image": "The old city from above at night with thousands of lanterns floating up past the camera",
+       "motion": "Lanterns drift up past the camera and the city glows below, a soft wind carries them"
+      }
+     ]
+    },
+    {
+     "id": "cnx-mini-red",
+     "title": "Red trucks",
+     "shots": [
+      {
+       "image": "A market street with a line of red pickup taxis with bench seats, tiny passengers climbing in the back, fruit stalls",
+       "motion": "Passengers climb in and one red truck pulls away, a vendor waves, scooters swerve around"
+      },
+      {
+       "image": "A morning market with piles of vegetables, flowers and sticky rice baskets, tiny aunties with shopping baskets",
+       "motion": "Aunties haggle and bags change hands, a porter wheels a trolley through, steam rises"
+      },
+      {
+       "image": "A cafe-lined lane with tiny digital nomads at laptops under trees, bicycles, a cat on a wall",
+       "motion": "People type and sip, leaves fall, a cyclist rolls past, the cat's tail hangs and swings"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnx-game",
+   "collection": "Chiang Mai, Third Person · LTX-2.5",
+   "description": "The quiet northern map. The same pictures, moved by LTX-2.5.",
+   "style": "Open-world action video game screenshot, third-person camera, saturated stylised realism with crisp hard shadows and a warm hazy sky, console game rendering, no interface, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, road trip rock, jangly electric guitar and slide guitar, steady drums, open highway through green hills",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, bluesy electric guitar solo over a relaxed molam beat, organ pads, golden hour"
+   ],
+   "stories": [
+    {
+     "id": "cnx-game-scooter",
+     "title": "Mountain run",
+     "shots": [
+      {
+       "image": "View from behind a traveller in a helmet riding a scooter up a winding jungle mountain road, sun through the canopy",
+       "motion": "The scooter leans through a bend, light strobes through the trees, the camera follows"
+      },
+      {
+       "image": "The scooter passing a roadside stall selling strawberries and coffee on a misty ridge, valley below",
+       "motion": "The scooter slows past the stall, mist blows across the road, a vendor waves"
+      },
+      {
+       "image": "The scooter parked at a viewpoint, the traveller with helmet off looking over layered blue mountains",
+       "motion": "Clouds slide through the valleys, the traveller stretches, the camera drifts slowly outward"
+      }
+     ]
+    },
+    {
+     "id": "cnx-game-truck",
+     "title": "Hop in the back",
+     "shots": [
+      {
+       "image": "View from the bench seat in the back of a red pickup taxi, open rear, the old city moat and brick wall receding behind",
+       "motion": "The road slides away behind the truck, scooters follow closely, trees pass overhead"
+      },
+      {
+       "image": "The red truck stopped at a brick city gate with a plaza and pigeons, the character climbing out",
+       "motion": "The character hops down and pays through the window, pigeons scatter, the truck pulls off"
+      },
+      {
+       "image": "The character walking a shady old city lane past teak houses and a temple wall, bougainvillea",
+       "motion": "The character strolls on, a cat crosses, petals drop from the bougainvillea"
+      }
+     ]
+    },
+    {
+     "id": "cnx-game-bazaar",
+     "title": "Night bazaar",
+     "shots": [
+      {
+       "image": "The character entering a covered night bazaar full of lantern stalls and wood carvings, warm light",
+       "motion": "The character walks in under the lanterns, stall lights slide past, shoppers mill around"
+      },
+      {
+       "image": "A food court stage with a band playing, plastic tables, the character carrying a tray of dishes",
+       "motion": "The band plays under coloured lights, the character finds a seat, smoke drifts from grills"
+      },
+      {
+       "image": "A street stall with a vendor rolling ice cream on a frozen plate, the character watching",
+       "motion": "The vendor scrapes and rolls the ice cream into curls, cold mist rises, the character leans in"
+      }
+     ]
+    },
+    {
+     "id": "cnx-game-temple",
+     "title": "Old stones",
+     "shots": [
+      {
+       "image": "The character taking off shoes at the steps of a dark teak temple with a golden gable, dogs asleep in the shade",
+       "motion": "The character steps out of the shoes and walks up, a dog lifts its head, leaves blow"
+      },
+      {
+       "image": "Inside a temple hall with tall red and gold columns and a serene golden statue, shafts of light, the character kneeling small",
+       "motion": "Dust floats in the shafts of light, candle flames waver, the character bows"
+      },
+      {
+       "image": "A huge ruined brick chedi at sunset with the character walking around it, monks crossing the courtyard",
+       "motion": "The camera orbits the chedi slowly, monks walk past in a line, birds circle the top"
+      }
+     ]
+    },
+    {
+     "id": "cnx-game-falls",
+     "title": "Waterfall trail",
+     "shots": [
+      {
+       "image": "The character hiking a jungle trail with a small pack, giant leaves, a wooden sign with only an arrow",
+       "motion": "The character pushes past leaves along the trail, butterflies scatter, light flickers"
+      },
+      {
+       "image": "A wide limestone waterfall cascading over pale rocks, the character climbing barefoot up the grippy rock",
+       "motion": "Water pours over the pale rock steps, the character climbs steadily, spray drifts"
+      },
+      {
+       "image": "The character sitting on a rock in the pool at the base of the falls, feet in the water, fish around",
+       "motion": "Water tumbles into the pool, small fish dart around the feet, the character leans back"
+      }
+     ]
+    },
+    {
+     "id": "cnx-game-view",
+     "title": "Last light",
+     "shots": [
+      {
+       "image": "The character on a temple terrace on the mountain at sunset, the whole city spread out below, golden chedi beside",
+       "motion": "The sun sinks into haze, city lights appear below, a bell swings gently"
+      },
+      {
+       "image": "Aerial glide over the square old city and its moat at dusk, lights coming on, mountains dark behind",
+       "motion": "The camera glides forward over the moat, lights come on street by street"
+      },
+      {
+       "image": "A campfire at a hillside camp with tents, stars above, the character warming hands, town lights far below",
+       "motion": "The fire crackles and sparks rise, stars twinkle, the character rubs their hands"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnx-anime",
+   "collection": "Chiang Mai, Hand-painted · LTX-2.5",
+   "description": "The north, drawn slowly. The same pictures, moved by LTX-2.5.",
+   "style": "Hand-painted anime film still, soft watercolour backgrounds, towering summer clouds, gentle golden light, whimsical and nostalgic, fine detail, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, tender fingerpicked electric guitar with bamboo flute and soft khaen, slow tempo, misty temple morning",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, floating clean guitar melody with glockenspiel and gentle percussion, lanterns rising, wonder"
+   ],
+   "stories": [
+    {
+     "id": "cnx-anime-khao",
+     "title": "Curry noodles",
+     "shots": [
+      {
+       "image": "A tiny open-front noodle shop with a grandmother ladling golden curry broth into bowls, a boy at a wooden table",
+       "motion": "The grandmother ladles steaming golden broth, the boy watches, a fan turns slowly"
+      },
+      {
+       "image": "Close on a bowl of golden curry noodle soup topped with crispy noodles, lime, shallots and pickles",
+       "motion": "Steam curls up, a hand squeezes lime, the crispy noodles settle into the broth"
+      },
+      {
+       "image": "The boy slurping noodles happily while a fat cat sits on the next stool, afternoon light through the doorway",
+       "motion": "The boy slurps and grins, the cat blinks slowly, dust floats in the light"
+      }
+     ]
+    },
+    {
+     "id": "cnx-anime-alms",
+     "title": "Before the sun",
+     "shots": [
+      {
+       "image": "A line of young monks in orange robes walking barefoot down a misty lane at dawn carrying alms bowls",
+       "motion": "The monks walk slowly in line through the mist, robes sway, a rooster hops off a wall"
+      },
+      {
+       "image": "An old woman kneeling by the road placing sticky rice into a monk's bowl, flowers beside her",
+       "motion": "The woman places rice in the bowl and bows, the monk nods, mist drifts"
+      },
+      {
+       "image": "The smallest monk at the back of the line yawning hugely as the sun rises over temple roofs",
+       "motion": "The little monk yawns and rubs his eyes, the sun breaks over the roofs, birds fly up"
+      }
+     ]
+    },
+    {
+     "id": "cnx-anime-elephant",
+     "title": "River bath",
+     "shots": [
+      {
+       "image": "An elephant and her calf walking down a forest path to a river with a girl in a straw hat",
+       "motion": "The elephants amble along swinging their trunks, the calf trots to keep up, leaves sway"
+      },
+      {
+       "image": "The calf in the river spraying water from its trunk over the laughing girl, the mother beside",
+       "motion": "The calf sprays a fountain of water, the girl shields her face laughing, ripples spread"
+      },
+      {
+       "image": "The elephants and the girl resting under a huge tree after the bath, dappled light, butterflies",
+       "motion": "The mother fans her ears, the calf leans on the girl, butterflies drift, light dapples"
+      }
+     ]
+    },
+    {
+     "id": "cnx-anime-cafe",
+     "title": "Rain on the roof",
+     "shots": [
+      {
+       "image": "A wooden cafe full of plants and books, rain pouring outside the open windows, a girl with a coffee and a sketchbook",
+       "motion": "Rain pours past the windows, steam rises from the cup, the girl sketches, a plant drips"
+      },
+      {
+       "image": "View from the cafe window of a wet lane, a red pickup taxi splashing past, mountains hidden in cloud",
+       "motion": "The red truck splashes through a puddle, rain streaks the glass, clouds roll over the hills"
+      },
+      {
+       "image": "A frog sitting on a lily pad in a clay pot outside the cafe as the rain eases and the sun returns",
+       "motion": "Raindrops plink on the water, the frog blinks, sunlight spreads and droplets sparkle"
+      }
+     ]
+    },
+    {
+     "id": "cnx-anime-yipeng",
+     "title": "Let it go",
+     "shots": [
+      {
+       "image": "A brother and sister holding a large glowing paper lantern between them in a field at night, faces lit warm",
+       "motion": "The lantern swells with warm air and tugs upward, the children hold on, light flickers on faces"
+      },
+      {
+       "image": "The children releasing the lantern, arms up, as hundreds of other lanterns rise around them",
+       "motion": "The lantern lifts out of their hands and rises among hundreds of others, they wave"
+      },
+      {
+       "image": "The night sky over mountains filled with drifting lanterns like slow stars, one very close",
+       "motion": "Lanterns drift slowly upward across the sky, the close one turns gently, clouds glow"
+      }
+     ]
+    },
+    {
+     "id": "cnx-anime-umbrella",
+     "title": "Painted umbrellas",
+     "shots": [
+      {
+       "image": "A courtyard full of hand-painted paper umbrellas drying in the sun, an old craftsman painting flowers on one",
+       "motion": "The craftsman paints a flower in smooth strokes, umbrellas rock in the breeze"
+      },
+      {
+       "image": "A girl spinning a bright red painted umbrella in a lane lined with umbrellas of every colour",
+       "motion": "The girl spins the umbrella and twirls, colours blur, petals blow past"
+      },
+      {
+       "image": "Hundreds of open umbrellas hanging over a village street casting coloured shadows, a cat walking below",
+       "motion": "The umbrellas sway and coloured shadows slide over the street, the cat pads along"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cnx-real",
+   "collection": "Chiang Mai, As It Is · LTX-2.5",
+   "description": "Chiang Mai, photographed. The same pictures, moved by LTX-2.5.",
+   "style": "Photoreal travel documentary photograph, 35mm lens, natural light, rich colour, candid moment, no text",
+   "fresh": true,
+   "songs": [
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, slow hazy psychedelic rock, phased electric guitar, deep bass, sparse drums, mountain mist",
+    "Isaan-style chill rock from northeast Thailand, instrumental, no vocals, warm electric guitar melody with phin and khaen, relaxed groove, evening market, content"
+   ],
+   "stories": [
+    {
+     "id": "cnx-real-soi",
+     "title": "Khao soi",
+     "shots": [
+      {
+       "image": "A cook in a small shophouse kitchen dropping egg noodles into a huge pot of boiling curry broth, steam everywhere",
+       "motion": "Noodles drop into the pot and steam billows, the cook stirs with long chopsticks"
+      },
+      {
+       "image": "A bowl of khao soi with a chicken leg and crispy noodles on a worn wooden table with condiments",
+       "motion": "Steam rises from the bowl, a spoon lifts broth, chilli oil swirls on the surface"
+      },
+      {
+       "image": "An old shophouse front with customers eating at the open doorway, a scooter parked, morning light",
+       "motion": "Customers eat and talk, a scooter pulls up, a curtain moves in the breeze"
+      }
+     ]
+    },
+    {
+     "id": "cnx-real-wat",
+     "title": "Gold and teak",
+     "shots": [
+      {
+       "image": "A golden chedi blazing in sun against a deep blue sky, monks in orange walking around its base",
+       "motion": "The monks walk slowly around the chedi, gold leaf glitters, small bells swing"
+      },
+      {
+       "image": "A novice monk sweeping leaves in a temple courtyard under a giant tree, dogs asleep, soft light",
+       "motion": "The novice sweeps in steady strokes, leaves swirl, a dog's ear twitches"
+      },
+      {
+       "image": "Hundreds of small brass bells with heart-shaped clappers hanging along a temple terrace above a valley",
+       "motion": "The bells swing and their clappers flutter in the wind, the valley hazy behind"
+      }
+     ]
+    },
+    {
+     "id": "cnx-real-morning",
+     "title": "Market morning",
+     "shots": [
+      {
+       "image": "A fresh market at dawn, baskets of herbs, chillies and mushrooms, a vendor wrapping sticky rice in banana leaf",
+       "motion": "The vendor folds the banana leaf with quick hands, steam rises from the rice baskets"
+      },
+      {
+       "image": "A grill of northern sausages coiled over charcoal, smoke rising, a hand turning them with tongs",
+       "motion": "Smoke rolls off the sausages, fat drips and flares, tongs turn the coil"
+      },
+      {
+       "image": "A flower stall with buckets of orchids and marigolds, an old woman stringing jasmine garlands",
+       "motion": "Fingers thread jasmine flowers quickly, petals tremble, a customer points"
+      }
+     ]
+    },
+    {
+     "id": "cnx-real-coffee",
+     "title": "High ground",
+     "shots": [
+      {
+       "image": "A hill tribe farmer picking red coffee cherries on a steep slope, mist in the valley behind",
+       "motion": "Hands strip red cherries into a basket, mist moves through the valley, leaves shake"
+      },
+      {
+       "image": "A barista pouring a slow pour-over in an open-air hillside cafe, mountains layered beyond",
+       "motion": "Water spirals over the coffee grounds and blooms, steam rises, clouds drift over the ridges"
+      },
+      {
+       "image": "A wooden deck with two cups of coffee and feet up on the rail, rice terraces glowing green below",
+       "motion": "Steam curls from the cups, the terraces ripple in the wind, a bird crosses"
+      }
+     ]
+    },
+    {
+     "id": "cnx-real-fest",
+     "title": "Festival night",
+     "shots": [
+      {
+       "image": "A crowd releasing paper lanterns at night, faces lit orange, hands letting go",
+       "motion": "Hands open and the lanterns lift away, faces follow them upward, light flickers"
+      },
+      {
+       "image": "A river with hundreds of candle-lit flower floats drifting, people kneeling at the water's edge",
+       "motion": "The floats drift and spin on the current, candle flames waver, hands push one off"
+      },
+      {
+       "image": "An old city gate strung with thousands of paper lanterns in every colour at night, people walking through",
+       "motion": "The lanterns sway and glow, people walk through the gate, light ripples on the brick"
+      }
+     ]
+    },
+    {
+     "id": "cnx-real-mist",
+     "title": "The long way round",
+     "shots": [
+      {
+       "image": "A mountain road curving through pine forest in thick morning mist, one scooter with headlight on",
+       "motion": "The scooter rides out of the mist and past, its headlight glowing, mist closes behind"
+      },
+      {
+       "image": "A viewpoint above a sea of clouds at sunrise, silhouettes of a few travellers, ridges like islands",
+       "motion": "The sea of clouds flows slowly between the ridges, the sun rises, silhouettes shift"
+      },
+      {
+       "image": "A wooden house on stilts among rice terraces at dusk, smoke from a cooking fire, a dog on the steps",
+       "motion": "Smoke rises from the roof, the rice sways, the dog lifts its head, light fades"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reuse": "thailand"
+}

@@ -122,3 +122,35 @@ def test_hacker_news_link_is_followed_to_the_story(monkeypatch):
     assert a.url == "https://harbour.example/essays/lighthouses"
     assert a.source_url == "https://news.ycombinator.com/item?id=123456"
     assert a.author == "Ada Marsh"
+
+
+def test_date_lines_and_author_labels_are_not_read_aloud():
+    md = (
+        "27 Sep, 2026\n\nAuthor\n\n"
+        + "A first real paragraph that is long enough to be the start of the article itself. " * 2
+        + "\n\nA second paragraph.\n"
+    )
+    a = extract_markdown(md, "https://x.example/post")
+    assert a.published == "2026-09-27"
+    assert [b.text[:7] for b in a.blocks] == ["A first", "A secon"]
+    a = extract_markdown("2026-11-23 5 min read\n\n" + "Body text goes here and keeps going for a while. " * 3, "https://x.example/p")
+    assert a.published == "2026-11-23" and a.blocks[0].text.startswith("Body text")
+
+
+def test_utf8_pages_without_a_declared_charset_keep_their_quotes(monkeypatch):
+    class Resp:
+        status_code = 200
+        is_redirect = False
+        headers = {"content-type": "text/html"}
+        encoding = "ISO-8859-1"  # what requests assumes
+
+        def iter_content(self, n):
+            yield "<p>“I just chose words carefully.”</p>".encode("utf-8")
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(article, "_check_public", lambda url: None)
+    monkeypatch.setattr(article.requests, "get", lambda *a, **k: Resp())
+    _, html = article._fetch("https://x.example/")
+    assert "“I just chose words carefully.”" in html
