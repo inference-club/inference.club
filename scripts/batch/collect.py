@@ -58,23 +58,30 @@ def seconds_of(path):
     return float(r.stdout.strip() or 0)
 
 
-def join(parts, out, music=None):
-    """Join clips end to end. With `music`, replace their sound with it (faded);
-    without, keep the clips' own sound."""
+def join(parts, out, music=None, offset=0.0):
+    """Join clips end to end. With `music` (one path or several), replace their
+    sound with it: the running time is shared equally between the songs, each
+    starting `offset` seconds in and faded. Without, keep the clips' own sound."""
+    if isinstance(music, str):
+        music = [music]
     n = len(parts)
     ins = [x for p in parts for x in ("-i", p)]
     norm = "".join(f"[{i}:v]scale=1024:576,setsar=1,fps=24,format=yuv420p[v{i}];" for i in range(n))
     if music:
         total = sum(seconds_of(p) for p in parts)
-        graph = (norm + "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v];"
-                 f"[{n}:a]atrim=0:{total:.3f},afade=t=in:d=0.25,afade=t=out:st={max(0, total - FADE_OUT):.3f}:d={FADE_OUT},"
-                 f"loudnorm=I=-16:TP=-1.5[a]")
-        ins += ["-stream_loop", "-1", "-i", music]
+        seg = total / len(music)
+        graph = norm + "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v];"
+        for k, path in enumerate(music):
+            ins += ["-i", path]
+            graph += (f"[{n + k}:a]atrim={offset:.3f}:{offset + seg:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.4,"
+                      f"afade=t=out:st={max(0, seg - FADE_OUT):.3f}:d={FADE_OUT}[m{k}];")
+        graph += ("".join(f"[m{k}]" for k in range(len(music))) + f"concat=n={len(music)}:v=0:a=1,"
+                  f"loudnorm=I=-16:TP=-1.5,apad,atrim=0:{total:.3f}[a]")
     else:
         graph = (norm + "".join(f"[v{i}][{i}:a]" for i in range(n)) + f"concat=n={n}:v=1:a=1[v][a]")
     tmp = out + ".part.mp4"
     ffmpeg(*ins, "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "19",
-           "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", tmp)
+           "-preset", "medium", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp)
     os.replace(tmp, out)
 
 
@@ -101,7 +108,7 @@ class Collector:
         return os.path.join(self.out, "Medley", f"{slug(it['title'].replace(' (moving)', ''))}.mp4")
 
     def score_path(self, it):
-        return os.path.join(self.data, "scores", f"{slug(it['story'])}.mp3")
+        return os.path.join(self.data, "scores", f"{it['file']}.mp3")
 
     def film_path(self, series, story):
         return os.path.join(self.out, safe(series), f"{safe(story)}.mp4")
@@ -145,7 +152,7 @@ class Collector:
                 if self.fetch(j.get("video_url") or st["url"], p):
                     news.append(f"clip   {os.path.relpath(p, self.out)}")
                 self.sizes[it["id"]] = os.path.getsize(p)
-            elif it["kind"] == "song" and it.get("story"):
+            elif it["kind"] == "song" and it.get("file"):
                 media = [x for x in j.get("media") or [] if x.get("kind") == "audio"]
                 url = (media[0]["url"] if media else None) or j.get("output_audio_url")
                 if url:
@@ -155,25 +162,43 @@ class Collector:
         for ser in self.m.get("series", []):
             name, films, complete = ser["collection"], [], True
             series_names.append(name)
-            for story in ser["stories"]:
+            songs = [i for i in self.items if i.get("series_song") and i.get("series") == name]
+            songs_settled = all(status(i) in ("done", "failed") for i in songs)
+            song_files = [self.score_path(i) for i in songs if os.path.exists(self.score_path(i))]
+            all_shots = []
+            for idx, story in enumerate(ser["stories"]):
                 shots = [i for i in self.items if i["kind"] == "video" and i.get("story") == story["title"] and i.get("series") == name]
                 score = next((i for i in self.items if i["kind"] == "song" and i.get("story") == story["title"]), None)
                 settled = all(status(i) in ("done", "failed") or status(next(x for x in self.items if x["id"] == i["source"])) == "failed"
-                              for i in shots) and (not score or status(score) in ("done", "failed"))
+                              for i in shots) and (not score or status(score) in ("done", "failed")) and songs_settled
+                all_shots += [self.clip_path(i) for i in shots if os.path.exists(self.clip_path(i))]
                 film = self.film_path(name, story["title"])
                 if not os.path.exists(film):
                     have = [self.clip_path(i) for i in shots if os.path.exists(self.clip_path(i))]
                     if not settled or len(have) < 2:
                         complete = False
                         continue
-                    music = self.score_path(score) if score and os.path.exists(self.score_path(score)) else None
-                    join(have, film, music)
+                    music, offset = (self.score_path(score) if score and os.path.exists(self.score_path(score)) else None), 0.0
+                    if not music and song_files:  # a slice of one of the series songs
+                        music = song_files[idx % len(song_files)]
+                        offset = 4.0 + 16.0 * (idx // len(song_files))
+                    join(have, film, music, offset)
                     news.append(f"film   {os.path.relpath(film, self.out)} ({len(have)} shots, {'score' if music else 'own sound'})")
                 films.append(film)
             reel = os.path.join(self.out, f"{safe(name)} - all stories.mp4")
             if complete and films and not os.path.exists(reel):
-                join(films, reel)
+                if song_files:  # every shot in order, the songs running underneath
+                    join(all_shots, reel, song_files)
+                else:
+                    join(films, reel)
                 news.append(f"reel   {os.path.basename(reel)}")
+        # everything, end to end
+        if self.m.get("film_title") and series_names:
+            reels = [os.path.join(self.out, f"{safe(n)} - all stories.mp4") for n in series_names]
+            whole = os.path.join(self.out, f"{safe(self.m['film_title'])}.mp4")
+            if all(os.path.exists(r) for r in reels) and not os.path.exists(whole):
+                join(reels, whole)
+                news.append(f"film   {os.path.basename(whole)}")
         # the loose clips, to one score
         loose = [i for i in self.items if i["kind"] == "video" and not i.get("series")]
         medley = os.path.join(self.out, "Medley - all clips.mp4")

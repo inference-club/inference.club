@@ -97,6 +97,10 @@ def load_manifest(name):
     return json.load(open(path))
 
 
+def slug_id(s):
+    return "".join(c if c.isalnum() else "-" for c in s.lower()).strip("-")
+
+
 VIDEO_WINDOW = 4  # videos waiting at once; each is about a minute on one card
 
 
@@ -133,19 +137,26 @@ def flatten(m):
                 sid = f"{st['id']}-{k}"
                 base = {"id": sid, "group": group, "about": about, "title": f"{st['title']} · {k}",
                         "series": group, "story": st["title"], "shot": k}
-                if k == 1:
-                    out.append({**base, "kind": "image", "prompt": f"{ser['style']}. {shot['image']}", "size": "1344x768"})
-                else:
+                if k > 1 and (shot.get("edit") or not ser.get("fresh")):
                     out.append({**base, "kind": "edit", "source": first,
-                                "prompt": f"{shot['image']}. Keep the same character design, materials, art style and lighting."})
+                                "prompt": f"{shot.get('edit') or shot['image']}. Keep the same character design, materials, art style and lighting."})
+                else:  # the first shot, and every shot of a series marked "fresh"
+                    out.append({**base, "kind": "image", "prompt": f"{ser['style']}. {shot['image']}", "size": "1344x768"})
                 out.append({**base, "id": f"{sid}-video", "kind": "video", "source": sid, "prompt": shot["motion"],
                             "duration": shot.get("duration", 5), "width": 1024, "height": 576})
             if ser.get("music"):
-                out.append({"id": f"{st['id']}-score", "kind": "song", "group": m.get("scores_album", "Scores"),
+                out.append({"file": slug_id(st["title"]), "id": f"{st['id']}-score", "kind": "song", "group": m.get("scores_album", "Scores"),
                             "about": "Instrumental scores for the short films.", "title": f"{st['title']} (score)",
                             "prompt": f"{ser['music']}, {st.get('mood', 'gentle')}, instrumental, no vocals",
                             "duration": m.get("score_seconds", 30), "cover_of": first,
                             "series": group, "story": st["title"]})
+        # Longer songs laid under the whole series reel, one after another.
+        for n, prompt in enumerate(ser.get("songs", []), 1):
+            out.append({"id": f"{ser['id']}-song-{n}", "file": f"{ser['id']}-song-{n}", "kind": "song",
+                        "group": m.get("scores_album", "Scores"), "about": "Music for the short films.",
+                        "title": f"{group} · song {n}", "prompt": prompt, "duration": m.get("song_seconds", 75),
+                        "cover_of": f"{ser['stories'][(n - 1) % len(ser['stories'])]['id']}-1",
+                        "series": group, "series_song": n})
     for n in (m.get("narrations") or {}).get("items", []):
         out.append({**n, "kind": "narration", "group": "narrations"})
     return out
@@ -304,12 +315,17 @@ def describe_groups(m, club, items):
 def cmd_run(m, items, club, state):
     queued_kinds = ("image", "cover", "song")
     described = False
+    announced = False
     while True:
         st = lambda i: state.get(i["id"]).get("status")  # noqa: E731
+        paused = os.path.exists(state.path + ".paused")
+        if paused != announced:
+            say("  paused: nothing new is sent; what is already queued still finishes" if paused else "  resumed")
+            announced = paused
         # 1) top up the queue
         outstanding = [i for i in items if i["kind"] in queued_kinds + ("video",) and st(i) == "queued"]
         for item in items:
-            if len(outstanding) >= WINDOW:
+            if paused or len(outstanding) >= WINDOW:
                 break
             if item["kind"] in queued_kinds and st(item) in (None, "retry"):
                 try:
@@ -323,7 +339,7 @@ def cmd_run(m, items, club, state):
                 say(f"  queued  {item['kind']:5} {item['id']} (job {job})")
         # videos whose first frame exists
         for item in items:
-            if sum(1 for i in outstanding if i["kind"] == "video") >= VIDEO_WINDOW:
+            if paused or sum(1 for i in outstanding if i["kind"] == "video") >= VIDEO_WINDOW:
                 break
             if item["kind"] == "video" and st(item) in (None, "retry") and state.get(item["source"]).get("status") == "done":
                 try:
@@ -351,7 +367,7 @@ def cmd_run(m, items, club, state):
         # 3) edits whose source picture exists
         edits_now = 0
         for item in items:
-            if edits_now >= 3:  # edits are answered in place; do a few, then go back to collecting
+            if paused or edits_now >= 3:  # edits are answered in place; do a few, then go back to collecting
                 break
             if item["kind"] == "edit" and st(item) is None and state.get(item["source"]).get("status") == "done":
                 edits_now += 1
@@ -376,7 +392,7 @@ def cmd_run(m, items, club, state):
                 say(f"  {'done   ' if ok else 'FAIL   '} narration {talking['id']}: {ep.get('title')} "
                     f"({round((ep.get('audio_seconds') or 0) / 60, 1)} min, {n.get('counts')})")
                 talking = None
-        if not talking:
+        if not talking and not paused:
             nxt = next((i for i in items if i["kind"] == "narration" and st(i) is None), None)
             if nxt:
                 try:
@@ -420,7 +436,7 @@ def cmd_retry(m, items, club, state):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["plan", "run", "status", "retry-failed"])
+    ap.add_argument("command", choices=["plan", "run", "status", "retry-failed", "pause", "resume"])
     ap.add_argument("manifest", help="A manifest name in scripts/batch/ or a path.")
     ap.add_argument("--instance", "-I", required=True)
     ap.add_argument("--only", default="", help="Kinds, collection/album names or ids, comma-separated.")
@@ -428,6 +444,11 @@ def main():
     m = load_manifest(a.manifest)
     items = wanted(flatten(m), a.only)
     club, state = Club(a.instance), State(a.instance, m["name"])
+    if a.command in ("pause", "resume"):  # a running `run` notices within a few seconds
+        flag = state.path + ".paused"
+        open(flag, "w").close() if a.command == "pause" else (os.path.exists(flag) and os.remove(flag))
+        say(f"{a.command}d {m['name']} on {a.instance}")
+        return
     {"plan": cmd_plan, "run": cmd_run, "status": cmd_status, "retry-failed": cmd_retry}[a.command](m, items, club, state)
 
 
