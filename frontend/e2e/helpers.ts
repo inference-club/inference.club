@@ -85,7 +85,25 @@ export async function resolveRoutes(
       return null
     }
   }
+  // The seeded artifact (seed_design_data) and its first HTML block.
+  let artifactId: string | null = null
+  let artifactBlock: string | null = null
+  try {
+    const res = await api.get(`${API}/api/inference/artifacts/`)
+    if (res.ok()) {
+      artifactId = (await res.json())?.results?.[0]?.public_id ?? null
+      if (artifactId) {
+        const one = await api.get(`${API}/api/inference/artifacts/${artifactId}/`)
+        const blocks = one.ok() ? (await one.json())?.blocks ?? [] : []
+        artifactBlock = blocks.find((b: { type: string }) => b.type === 'html')?.id ?? null
+      }
+    }
+  } catch {
+    /* leave null */
+  }
   const extra: Record<string, string | null> = {
+    ':artifactId': artifactId,
+    ':artifactBlock': artifactBlock,
     ':threadId': await firstId('/api/inference/threads/'),
     ':workflowId': await firstId('/v1/workflows'),
     ':runId': await firstId('/v1/workflows/runs'),

@@ -177,7 +177,8 @@
       "roadmap": "路线图",
       "queue": "Queue & workflows",
       "chats": "对话",
-      "narrate": "朗读"
+      "narrate": "朗读",
+      "artifacts": "作品"
     }
   },
   "player": {
@@ -1305,5 +1306,161 @@
       "texture": "质感",
       "utility": "工具"
     }
+  },
+  "artifacts": {
+    "title": "作品",
+    "subtitle": "用社区的模型写一篇文章:文字、生成的图片和视频,以及可全屏运行的实时 HTML 内容。描述想法让模型起草,或者一块一块自己搭建。",
+    "new": "新建作品",
+    "createFailed": "无法创建作品。",
+    "ideasTitle": "从一个想法开始",
+    "ideas": {
+      "solar": {
+        "title": "可以飞行探索的太阳系",
+        "brief": "一段简短有趣的太阳系之旅,配有可旋转、可缩放的 three.js 交互模型,展示行星绕太阳运行,并为每颗巨行星配一张图片。"
+      },
+      "svg": {
+        "title": "生成式 SVG 海报",
+        "brief": "一篇关于生成艺术的随笔,配有两件每次点击都会重绘的实时 SVG 作品,以及一张挂满绘图仪打印作品的画廊墙图片。"
+      },
+      "explainer": {
+        "title": "扩散模型是怎样作画的",
+        "brief": "逐步讲解图像扩散模型如何把噪声变成图片,配有交互画布:拖动滑块即可看到噪声被逐步去除,另附两张示例图片。"
+      },
+      "music": {
+        "title": "看见声音",
+        "brief": "一篇简短的文章,讲解声音如何变成波形与频率,配有交互式 Web Audio 合成器,演奏时会实时绘制自己的波形和频谱。"
+      }
+    },
+    "yours": "你的作品",
+    "empty": "这里还没有内容。从上面的想法开始,或新建一个。",
+    "untitled": "未命名作品",
+    "backToList": "返回作品",
+    "edit": "编辑",
+    "preview": "预览",
+    "save": {
+      "saving": "正在保存…",
+      "saved": "已保存"
+    },
+    "visibility": "谁可以查看",
+    "visibilityOptions": {
+      "PUBLIC": "公开",
+      "UNLISTED": "拥有链接的任何人",
+      "PRIVATE": "成员",
+      "SECRET": "仅自己"
+    },
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制",
+    "openPage": "打开其页面",
+    "delete": "删除作品",
+    "deleteConfirm": "删除这个作品?此操作无法撤销。其中的图片和视频会保留在你的素材库中。",
+    "deleteFailed": "无法删除。",
+    "mediaWarning": "此作品中有 {n} 张图片或视频片段仅你自己可见,你分享给他人后对方会看到空缺。请打开该生成内容并分享,或将其替换。 | 此作品中有 {n} 张图片或视频片段仅你自己可见,你分享给他人后对方会看到空缺。请逐个打开这些生成内容并分享,或将其替换。",
+    "openGeneration": "打开生成内容",
+    "titlePlaceholder": "标题",
+    "titleLabel": "标题",
+    "summaryPlaceholder": "一句话介绍(显示在分享卡片上)",
+    "summaryLabel": "简介",
+    "models": {
+      "writer": "写作模型(文字和 HTML)",
+      "image": "图片",
+      "video": "视频"
+    },
+    "draft": {
+      "open": "用 AI 起草",
+      "title": "用 AI 起草",
+      "body": "描述这篇文章。写作模型会起草文字,并标出图片、视频和实时内容的位置;随后每一项都会自动生成。",
+      "placeholder": "例如:讲解黑洞如何弯曲光线,并配有光线掠过黑洞的交互模拟",
+      "images": "图片",
+      "html": "实时内容",
+      "video": "视频",
+      "go": "开始起草",
+      "writing": "正在起草…",
+      "replaceConfirm": "用新草稿替换现有内容?"
+    },
+    "pending": "有 {n} 个块等待生成。 | 有 {n} 个块等待生成。",
+    "fillAll": "全部生成",
+    "emptyBlocks": "添加第一个块,或使用上方的 AI 起草整篇内容。",
+    "addBlock": "添加块",
+    "blocks": {
+      "text": {
+        "name": "文字",
+        "hint": "Markdown:标题、列表、链接",
+        "placeholder": "用 Markdown 书写…"
+      },
+      "image": {
+        "name": "图片",
+        "hint": "生成一张,或从素材库中选择",
+        "placeholder": "描述图片:主体、风格、光线、色彩",
+        "make": "生成",
+        "redo": "重新生成"
+      },
+      "video": {
+        "name": "视频",
+        "hint": "一段短视频,在队列中渲染",
+        "placeholder": "描述视频:主体、动作、镜头",
+        "make": "生成",
+        "redo": "重新生成"
+      },
+      "audio": {
+        "name": "音频",
+        "hint": "你创作的歌曲、语音或旁白",
+        "titlePlaceholder": "标题",
+        "empty": "从你的生成内容中选择歌曲、语音或旁白。"
+      },
+      "html": {
+        "name": "实时 HTML",
+        "hint": "three.js 场景、SVG 作品或画布小玩具",
+        "placeholder": "描述这个体验:展示什么、如何交互、外观风格",
+        "make": "编写",
+        "redo": "从头重写"
+      }
+    },
+    "running": {
+      "html": "编写中",
+      "image": "绘制中",
+      "video": "渲染中"
+    },
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "removeBlock": "删除块",
+    "stop": "停止",
+    "pick": "从素材库选择",
+    "clearMedia": "移除",
+    "prompt": "提示词",
+    "caption": "说明文字(可选)",
+    "errors": {
+      "noWriter": "目前没有在线的语言模型可用,因此无法写作。",
+      "noImageModel": "目前没有在线的图像模型可用。",
+      "noVideoModel": "目前没有在线的视频模型可用。"
+    },
+    "html": {
+      "frameTitle": "实时 HTML 内容",
+      "reload": "重新开始",
+      "openPage": "在独立页面中打开",
+      "fullscreen": "全屏",
+      "writing": "正在编写代码 · {n} 行",
+      "code": "代码",
+      "preview": "预览",
+      "shape": "比例",
+      "aspects": {
+        "16x9": "宽屏 16:9",
+        "4x3": "经典 4:3",
+        "1x1": "正方形",
+        "3x4": "竖版 3:4",
+        "tall": "长图"
+      },
+      "change": "修改",
+      "changePlaceholder": "提出修改要求,例如让行星发光并添加星空背景"
+    },
+    "video": {
+      "rendering": "正在渲染视频…完成后会显示在这里。",
+      "none": "还没有视频"
+    },
+    "byline": "作者:{who}",
+    "shareFallback": "在 inference.club 上用开放模型制作的作品。",
+    "goneTitle": "这里什么都没有",
+    "goneBody": "此作品不存在,或没有与你共享。",
+    "madeWith": "在 inference.club 上用开放模型制作。",
+    "makeYourOwn": "创作你自己的"
   }
 }

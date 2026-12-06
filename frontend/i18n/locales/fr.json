@@ -177,7 +177,8 @@
       "roadmap": "Feuille de route",
       "queue": "Queue & workflows",
       "chats": "Discussions",
-      "narrate": "Narration"
+      "narrate": "Narration",
+      "artifacts": "Artefacts"
     }
   },
   "player": {
@@ -1305,5 +1306,161 @@
       "texture": "Texture",
       "utility": "Utilitaires"
     }
+  },
+  "artifacts": {
+    "title": "Artefacts",
+    "subtitle": "Rédigez un article avec les modèles du club : texte, images et vidéos générées, et pièces HTML interactives en plein écran. Décrivez-le et laissez un modèle écrire un brouillon, ou construisez-le bloc par bloc.",
+    "new": "Nouvel artefact",
+    "createFailed": "Impossible de créer l'artefact.",
+    "ideasTitle": "Partir d'une idée",
+    "ideas": {
+      "solar": {
+        "title": "Un système solaire à parcourir en vol",
+        "brief": "Une visite courte et ludique du système solaire, avec un modèle three.js interactif des planètes en orbite autour du soleil que l'on peut faire pivoter et zoomer, et une image de chaque planète géante."
+      },
+      "svg": {
+        "title": "Affiches génératives en SVG",
+        "brief": "Un essai sur l'art génératif, avec deux pièces SVG en direct qui se redessinent à chaque clic et une image d'un mur de galerie couvert de tirages de traceur."
+      },
+      "explainer": {
+        "title": "Comment peignent les modèles de diffusion",
+        "brief": "Expliquez pas à pas comment un modèle de diffusion d'images transforme du bruit en image, avec un canevas interactif qui montre le bruit disparaître quand on déplace un curseur, et deux images d'exemple."
+      },
+      "music": {
+        "title": "Voir le son",
+        "brief": "Un court texte sur la façon dont le son devient ondes et fréquences, avec un synthétiseur Web Audio interactif qui dessine sa propre forme d'onde et son spectre pendant que vous jouez."
+      }
+    },
+    "yours": "Vos artefacts",
+    "empty": "Rien ici pour l'instant. Partez d'une idée ci-dessus ou créez-en un nouveau.",
+    "untitled": "Artefact sans titre",
+    "backToList": "Retour aux artefacts",
+    "edit": "Modifier",
+    "preview": "Aperçu",
+    "save": {
+      "saving": "Enregistrement…",
+      "saved": "Enregistré"
+    },
+    "visibility": "Qui peut le voir",
+    "visibilityOptions": {
+      "PUBLIC": "Public",
+      "UNLISTED": "Toute personne ayant le lien",
+      "PRIVATE": "Membres",
+      "SECRET": "Moi uniquement"
+    },
+    "copyLink": "Copier le lien",
+    "linkCopied": "Lien copié",
+    "openPage": "Ouvrir sa page",
+    "delete": "Supprimer l'artefact",
+    "deleteConfirm": "Supprimer cet artefact ? Cette action est irréversible. Les images et vidéos qu'il contient restent dans votre bibliothèque.",
+    "deleteFailed": "Suppression impossible.",
+    "mediaWarning": "{n} image ou clip de cet artefact n'est visible que par vous : les personnes avec qui vous le partagez verront un vide. Ouvrez la génération et partagez-la, ou remplacez-la. | {n} images ou clips de cet artefact ne sont visibles que par vous : les personnes avec qui vous le partagez verront des vides. Ouvrez chaque génération et partagez-la, ou remplacez-la.",
+    "openGeneration": "Ouvrir la génération",
+    "titlePlaceholder": "Titre",
+    "titleLabel": "Titre",
+    "summaryPlaceholder": "Une ligne de présentation (affichée sur la carte de partage)",
+    "summaryLabel": "Résumé",
+    "models": {
+      "writer": "Rédacteur (texte et HTML)",
+      "image": "Images",
+      "video": "Vidéo"
+    },
+    "draft": {
+      "open": "Brouillon par IA",
+      "title": "Brouillon par IA",
+      "body": "Décrivez l'article. Le rédacteur écrit le texte et indique où placer les images, vidéos et pièces interactives ; chacune est ensuite créée pour vous.",
+      "placeholder": "p. ex. Une explication de la façon dont les trous noirs courbent la lumière, avec une simulation interactive de la lumière passant près d'un trou noir",
+      "images": "Images",
+      "html": "Pièces interactives",
+      "video": "Vidéos",
+      "go": "Rédiger le brouillon",
+      "writing": "Rédaction du brouillon…",
+      "replaceConfirm": "Remplacer le contenu actuel par un nouveau brouillon ?"
+    },
+    "pending": "{n} bloc attend d'être créé. | {n} blocs attendent d'être créés.",
+    "fillAll": "Les créer",
+    "emptyBlocks": "Ajoutez votre premier bloc, ou faites rédiger tout le brouillon par l'IA ci-dessus.",
+    "addBlock": "Ajouter un bloc",
+    "blocks": {
+      "text": {
+        "name": "Texte",
+        "hint": "Markdown : titres, listes, liens",
+        "placeholder": "Écrivez en Markdown…"
+      },
+      "image": {
+        "name": "Image",
+        "hint": "Générez-en une, ou choisissez dans votre bibliothèque",
+        "placeholder": "Décrivez l'image : sujet, style, lumière, couleurs",
+        "make": "Générer",
+        "redo": "Générer à nouveau"
+      },
+      "video": {
+        "name": "Vidéo",
+        "hint": "Un court clip, rendu dans la file d'attente",
+        "placeholder": "Décrivez le clip : sujet, mouvement, caméra",
+        "make": "Générer",
+        "redo": "Générer à nouveau"
+      },
+      "audio": {
+        "name": "Audio",
+        "hint": "Un morceau, une voix ou une narration que vous avez créés",
+        "titlePlaceholder": "Titre",
+        "empty": "Choisissez un morceau, une voix ou une narration parmi vos générations."
+      },
+      "html": {
+        "name": "HTML interactif",
+        "hint": "Une scène three.js, une pièce SVG ou un jouet canvas",
+        "placeholder": "Décrivez l'expérience : ce qu'elle montre, comment on interagit, l'apparence",
+        "make": "L'écrire",
+        "redo": "Réécrire de zéro"
+      }
+    },
+    "running": {
+      "html": "Écriture",
+      "image": "Peinture",
+      "video": "Rendu"
+    },
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "removeBlock": "Supprimer le bloc",
+    "stop": "Arrêter",
+    "pick": "Depuis la bibliothèque",
+    "clearMedia": "Retirer",
+    "prompt": "Prompt",
+    "caption": "Légende (facultatif)",
+    "errors": {
+      "noWriter": "Aucun modèle de langage n'est en ligne pour vous pour le moment, rien ne peut donc être écrit.",
+      "noImageModel": "Aucun modèle d'image n'est en ligne pour vous pour le moment.",
+      "noVideoModel": "Aucun modèle vidéo n'est en ligne pour vous pour le moment."
+    },
+    "html": {
+      "frameTitle": "Pièce HTML interactive",
+      "reload": "Redémarrer",
+      "openPage": "Ouvrir sur sa propre page",
+      "fullscreen": "Plein écran",
+      "writing": "Écriture du code · {n} lignes",
+      "code": "Code",
+      "preview": "Aperçu",
+      "shape": "Format",
+      "aspects": {
+        "16x9": "Large 16:9",
+        "4x3": "Classique 4:3",
+        "1x1": "Carré",
+        "3x4": "Portrait 3:4",
+        "tall": "Haut"
+      },
+      "change": "La modifier",
+      "changePlaceholder": "Demandez une modification, p. ex. fais briller les planètes et ajoute un champ d'étoiles"
+    },
+    "video": {
+      "rendering": "Rendu de la vidéo… elle apparaîtra ici une fois terminée.",
+      "none": "Pas encore de vidéo"
+    },
+    "byline": "Par {who}",
+    "shareFallback": "Un artefact créé avec des modèles ouverts sur inference.club.",
+    "goneTitle": "Rien ici",
+    "goneBody": "Cet artefact n'existe pas, ou il n'est pas partagé avec vous.",
+    "madeWith": "Créé avec des modèles ouverts sur inference.club.",
+    "makeYourOwn": "Créez le vôtre"
   }
 }

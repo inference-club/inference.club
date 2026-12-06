@@ -177,7 +177,8 @@
       "roadmap": "로드맵",
       "queue": "Queue & workflows",
       "chats": "채팅",
-      "narrate": "낭독"
+      "narrate": "낭독",
+      "artifacts": "아티팩트"
     }
   },
   "player": {
@@ -1305,5 +1306,161 @@
       "texture": "질감",
       "utility": "유틸리티"
     }
+  },
+  "artifacts": {
+    "title": "아티팩트",
+    "subtitle": "클럽의 모델로 글을 써 보세요. 글, 생성한 이미지와 영상, 전체 화면으로 열리는 라이브 HTML 작품을 담을 수 있습니다. 내용을 설명해 모델이 초안을 쓰게 하거나, 블록 단위로 직접 만들 수 있습니다.",
+    "new": "새 아티팩트",
+    "createFailed": "아티팩트를 만들 수 없습니다.",
+    "ideasTitle": "아이디어로 시작하기",
+    "ideas": {
+      "solar": {
+        "title": "날아다닐 수 있는 태양계",
+        "brief": "태양계를 둘러보는 짧고 재미있는 투어. 태양 주위를 도는 행성의 three.js 인터랙티브 모델(회전과 확대 가능)과 각 거대 행성의 이미지를 담습니다."
+      },
+      "svg": {
+        "title": "제너레이티브 SVG 포스터",
+        "brief": "제너레이티브 아트에 대한 에세이. 클릭할 때마다 다시 그려지는 라이브 SVG 작품 두 점과, 플로터 인쇄물이 걸린 갤러리 벽 이미지를 담습니다."
+      },
+      "explainer": {
+        "title": "확산 모델은 어떻게 그림을 그릴까",
+        "brief": "이미지 확산 모델이 노이즈를 그림으로 바꾸는 과정을 단계별로 설명합니다. 슬라이더를 움직이면 노이즈가 제거되는 모습을 보여 주는 인터랙티브 캔버스와 예시 이미지 두 장을 담습니다."
+      },
+      "music": {
+        "title": "소리 보기",
+        "brief": "소리가 파동과 주파수가 되는 과정을 짧게 다룬 글. 연주하면 자신의 파형과 스펙트럼을 그려 주는 인터랙티브 Web Audio 신시사이저를 담습니다."
+      }
+    },
+    "yours": "내 아티팩트",
+    "empty": "아직 아무것도 없습니다. 위의 아이디어로 시작하거나 새로 만드세요.",
+    "untitled": "제목 없는 아티팩트",
+    "backToList": "아티팩트로 돌아가기",
+    "edit": "편집",
+    "preview": "미리보기",
+    "save": {
+      "saving": "저장 중…",
+      "saved": "저장됨"
+    },
+    "visibility": "공개 범위",
+    "visibilityOptions": {
+      "PUBLIC": "공개",
+      "UNLISTED": "링크가 있는 사람",
+      "PRIVATE": "멤버",
+      "SECRET": "나만"
+    },
+    "copyLink": "링크 복사",
+    "linkCopied": "링크를 복사했습니다",
+    "openPage": "전용 페이지 열기",
+    "delete": "아티팩트 삭제",
+    "deleteConfirm": "이 아티팩트를 삭제할까요? 되돌릴 수 없습니다. 안에 있는 이미지와 영상은 라이브러리에 그대로 남습니다.",
+    "deleteFailed": "삭제할 수 없습니다.",
+    "mediaWarning": "이 아티팩트의 이미지 또는 클립 {n}개는 나에게만 보이므로, 공유받은 사람에게는 빈 칸으로 보입니다. 생성물을 열어 공유하거나 교체하세요. | 이 아티팩트의 이미지 또는 클립 {n}개는 나에게만 보이므로, 공유받은 사람에게는 빈 칸으로 보입니다. 각 생성물을 열어 공유하거나 교체하세요.",
+    "openGeneration": "생성물 열기",
+    "titlePlaceholder": "제목",
+    "titleLabel": "제목",
+    "summaryPlaceholder": "한 줄 소개(공유 카드에 표시됩니다)",
+    "summaryLabel": "요약",
+    "models": {
+      "writer": "작성자(텍스트와 HTML)",
+      "image": "이미지",
+      "video": "영상"
+    },
+    "draft": {
+      "open": "AI로 초안 작성",
+      "title": "AI로 초안 작성",
+      "body": "글의 내용을 설명하세요. 작성 모델이 본문을 초안으로 쓰고 이미지, 영상, 라이브 작품이 들어갈 자리를 표시합니다. 그 뒤 각각이 자동으로 만들어집니다.",
+      "placeholder": "예: 블랙홀이 빛을 휘게 하는 원리 설명, 블랙홀 옆을 지나는 빛의 인터랙티브 시뮬레이션 포함",
+      "images": "이미지",
+      "html": "라이브 작품",
+      "video": "영상",
+      "go": "초안 작성",
+      "writing": "초안을 쓰는 중…",
+      "replaceConfirm": "현재 내용을 새 초안으로 바꿀까요?"
+    },
+    "pending": "블록 {n}개가 생성을 기다리고 있습니다. | 블록 {n}개가 생성을 기다리고 있습니다.",
+    "fillAll": "모두 생성",
+    "emptyBlocks": "첫 블록을 추가하거나, 위의 AI로 전체 초안을 작성하세요.",
+    "addBlock": "블록 추가",
+    "blocks": {
+      "text": {
+        "name": "텍스트",
+        "hint": "Markdown: 제목, 목록, 링크",
+        "placeholder": "Markdown으로 작성…"
+      },
+      "image": {
+        "name": "이미지",
+        "hint": "생성하거나 라이브러리에서 선택",
+        "placeholder": "이미지를 설명하세요: 대상, 스타일, 빛, 색상",
+        "make": "생성",
+        "redo": "다시 생성"
+      },
+      "video": {
+        "name": "영상",
+        "hint": "짧은 클립, 대기열에서 렌더링",
+        "placeholder": "클립을 설명하세요: 대상, 움직임, 카메라",
+        "make": "생성",
+        "redo": "다시 생성"
+      },
+      "audio": {
+        "name": "오디오",
+        "hint": "직접 만든 노래, 음성 또는 내레이션",
+        "titlePlaceholder": "제목",
+        "empty": "생성물에서 노래, 음성 또는 내레이션을 선택하세요."
+      },
+      "html": {
+        "name": "라이브 HTML",
+        "hint": "three.js 장면, SVG 작품, 캔버스 장난감",
+        "placeholder": "경험을 설명하세요: 무엇을 보여 주는지, 어떻게 상호작용하는지, 외형",
+        "make": "작성",
+        "redo": "처음부터 다시 작성"
+      }
+    },
+    "running": {
+      "html": "작성 중",
+      "image": "그리는 중",
+      "video": "렌더링 중"
+    },
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "removeBlock": "블록 삭제",
+    "stop": "중지",
+    "pick": "라이브러리에서",
+    "clearMedia": "제거",
+    "prompt": "프롬프트",
+    "caption": "캡션(선택)",
+    "errors": {
+      "noWriter": "지금은 온라인 상태인 언어 모델이 없어 글을 쓸 수 없습니다.",
+      "noImageModel": "지금은 온라인 상태인 이미지 모델이 없습니다.",
+      "noVideoModel": "지금은 온라인 상태인 영상 모델이 없습니다."
+    },
+    "html": {
+      "frameTitle": "라이브 HTML 작품",
+      "reload": "다시 시작",
+      "openPage": "전용 페이지에서 열기",
+      "fullscreen": "전체 화면",
+      "writing": "코드 작성 중 · {n}줄",
+      "code": "코드",
+      "preview": "미리보기",
+      "shape": "비율",
+      "aspects": {
+        "16x9": "와이드 16:9",
+        "4x3": "클래식 4:3",
+        "1x1": "정사각형",
+        "3x4": "세로 3:4",
+        "tall": "길게"
+      },
+      "change": "수정하기",
+      "changePlaceholder": "변경을 요청하세요. 예: 행성이 빛나게 하고 별 배경 추가"
+    },
+    "video": {
+      "rendering": "영상을 렌더링하는 중… 완료되면 여기에 표시됩니다.",
+      "none": "아직 영상이 없습니다"
+    },
+    "byline": "작성자 {who}",
+    "shareFallback": "inference.club의 오픈 모델로 만든 아티팩트.",
+    "goneTitle": "여기에는 아무것도 없습니다",
+    "goneBody": "이 아티팩트가 존재하지 않거나 나와 공유되지 않았습니다.",
+    "madeWith": "inference.club의 오픈 모델로 제작.",
+    "makeYourOwn": "직접 만들기"
   }
 }

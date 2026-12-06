@@ -34,6 +34,7 @@ from django.db.models import Count
 from django.utils import timezone
 
 from apps.inference.models import (
+    Artifact,
     Bookmark,
     Collection,
     CollectionItem,
@@ -206,6 +207,7 @@ class Command(BaseCommand):
         provider, models = self._seed_provider(user)
         requests = self._seed_requests(user, provider, models)
         self._seed_curation(user, requests)
+        self._seed_artifact(user)
         self._print_verification(user)
 
     # --- user ---------------------------------------------------------------
@@ -819,6 +821,45 @@ class Command(BaseCommand):
 
         self.stdout.write(f"Seeded {len(requests)} inference requests")
         return requests
+
+    # --- artifact (PRD 24) ------------------------------------------------------
+
+    def _seed_artifact(self, user):
+        """One artifact with every non-media block kind, a long unbroken token
+        (overflow guard) and a small canvas piece, at a fixed public_id."""
+        html = (
+            "<!doctype html><html><head><style>html,body{margin:0;height:100%;"
+            "background:#0b1020;overflow:hidden}canvas{display:block}</style></head>"
+            "<body><canvas id=c></canvas><script>"
+            "const c=document.getElementById('c'),x=c.getContext('2d');"
+            "function f(){c.width=innerWidth;c.height=innerHeight}addEventListener('resize',f);f();"
+            "let t=0;(function d(){t+=.01;x.fillStyle='rgba(11,16,32,.2)';x.fillRect(0,0,c.width,c.height);"
+            "for(let i=0;i<60;i++){const a=i/60*Math.PI*2+t,r=Math.min(c.width,c.height)*.35*"
+            "(1+.2*Math.sin(t*3+i));x.fillStyle=`hsl(${i*6+t*40},80%,65%)`;x.beginPath();"
+            "x.arc(c.width/2+Math.cos(a)*r,c.height/2+Math.sin(a)*r,4,0,7);x.fill()}"
+            "requestAnimationFrame(d)})()</script></body></html>"
+        )
+        Artifact.objects.update_or_create(
+            public_id="design-artifact",
+            defaults={
+                "user": user,
+                "title": "Orbits: a seeded artifact for the design tests",
+                "summary": "Prose, a live canvas piece and a long unbroken token.",
+                "visibility": "PUBLIC",
+                "blocks": [
+                    {"id": "intro", "type": "text", "markdown": (
+                        "## Why orbits\n\nEvery point below follows the same rule, a little out "
+                        "of phase with its neighbour. Press the full-screen button to see it big.\n\n"
+                        "averyveryverylongunbrokentokenthatmustwrapratherthanscrollthepagesideways"
+                        "averyveryverylongunbrokentoken"
+                    )},
+                    {"id": "orbits", "type": "html", "aspect": "16/9", "html": html,
+                     "prompt": "Sixty glowing points orbiting the centre, breathing in and out.",
+                     "caption": "A live canvas piece, sandboxed."},
+                    {"id": "outro", "type": "text", "markdown": "That's the whole trick."},
+                ],
+            },
+        )
 
     # --- collection / stars / bookmarks -----------------------------------------
 
