@@ -177,7 +177,8 @@
       "roadmap": "Hoja de ruta",
       "queue": "Queue & workflows",
       "chats": "Chats",
-      "narrate": "Narrar"
+      "narrate": "Narrar",
+      "artifacts": "Artefactos"
     }
   },
   "player": {
@@ -1305,5 +1306,161 @@
       "texture": "Textura",
       "utility": "Utilidades"
     }
+  },
+  "artifacts": {
+    "title": "Artefactos",
+    "subtitle": "Escribe un artículo con los modelos del club: texto, imágenes y vídeo generados, y piezas HTML interactivas a pantalla completa. Descríbelo y deja que un modelo haga el borrador, o constrúyelo bloque a bloque.",
+    "new": "Nuevo artefacto",
+    "createFailed": "No se pudo crear el artefacto.",
+    "ideasTitle": "Empieza con una idea",
+    "ideas": {
+      "solar": {
+        "title": "Un sistema solar por el que puedes volar",
+        "brief": "Un recorrido breve y divertido por el sistema solar, con un modelo interactivo en three.js de los planetas orbitando el sol que puedes rotar y ampliar, y una imagen de cada planeta gigante."
+      },
+      "svg": {
+        "title": "Carteles generativos en SVG",
+        "brief": "Un ensayo sobre arte generativo, con dos piezas SVG en vivo que se redibujan en cada clic y una imagen de una pared de galería con impresiones de plóter."
+      },
+      "explainer": {
+        "title": "Cómo pintan los modelos de difusión",
+        "brief": "Explica paso a paso cómo un modelo de difusión de imágenes convierte el ruido en una imagen, con un lienzo interactivo que muestra cómo se elimina el ruido al mover un control deslizante, y dos imágenes de ejemplo."
+      },
+      "music": {
+        "title": "Ver el sonido",
+        "brief": "Una pieza breve sobre cómo el sonido se convierte en ondas y frecuencias, con un sintetizador interactivo en Web Audio que dibuja su propia forma de onda y su espectro mientras lo tocas."
+      }
+    },
+    "yours": "Tus artefactos",
+    "empty": "Aún no hay nada. Empieza con una idea de arriba o crea uno nuevo.",
+    "untitled": "Artefacto sin título",
+    "backToList": "Volver a los artefactos",
+    "edit": "Editar",
+    "preview": "Vista previa",
+    "save": {
+      "saving": "Guardando…",
+      "saved": "Guardado"
+    },
+    "visibility": "Quién puede verlo",
+    "visibilityOptions": {
+      "PUBLIC": "Público",
+      "UNLISTED": "Cualquiera con el enlace",
+      "PRIVATE": "Miembros",
+      "SECRET": "Solo yo"
+    },
+    "copyLink": "Copiar enlace",
+    "linkCopied": "Enlace copiado",
+    "openPage": "Abrir su página",
+    "delete": "Eliminar artefacto",
+    "deleteConfirm": "¿Eliminar este artefacto? No se puede deshacer. Las imágenes y vídeos que contiene se quedan en tu biblioteca.",
+    "deleteFailed": "No se pudo eliminar.",
+    "mediaWarning": "{n} imagen o clip de este artefacto solo es visible para ti, así que las personas con las que lo compartas verán un hueco. Abre la generación y compártela, o reemplázala. | {n} imágenes o clips de este artefacto solo son visibles para ti, así que las personas con las que lo compartas verán huecos. Abre cada generación y compártela, o reemplázala.",
+    "openGeneration": "Abrir generación",
+    "titlePlaceholder": "Título",
+    "titleLabel": "Título",
+    "summaryPlaceholder": "Una línea sobre él (se muestra en la tarjeta para compartir)",
+    "summaryLabel": "Resumen",
+    "models": {
+      "writer": "Redactor (texto y HTML)",
+      "image": "Imágenes",
+      "video": "Vídeo"
+    },
+    "draft": {
+      "open": "Borrador con IA",
+      "title": "Borrador con IA",
+      "body": "Describe el artículo. El redactor escribe el texto y marca dónde van las imágenes, el vídeo y las piezas interactivas; después se crea cada una por ti.",
+      "placeholder": "p. ej. Una explicación de cómo los agujeros negros curvan la luz, con una simulación interactiva de luz pasando junto a un agujero negro",
+      "images": "Imágenes",
+      "html": "Piezas interactivas",
+      "video": "Vídeos",
+      "go": "Crear borrador",
+      "writing": "Escribiendo el borrador…",
+      "replaceConfirm": "¿Reemplazar lo que hay aquí por un borrador nuevo?"
+    },
+    "pending": "{n} bloque está esperando a crearse. | {n} bloques están esperando a crearse.",
+    "fillAll": "Crearlos",
+    "emptyBlocks": "Añade tu primer bloque o crea todo el borrador con IA arriba.",
+    "addBlock": "Añadir bloque",
+    "blocks": {
+      "text": {
+        "name": "Texto",
+        "hint": "Markdown: títulos, listas, enlaces",
+        "placeholder": "Escribe en Markdown…"
+      },
+      "image": {
+        "name": "Imagen",
+        "hint": "Genera una o elige de tu biblioteca",
+        "placeholder": "Describe la imagen: tema, estilo, luz, colores",
+        "make": "Generar",
+        "redo": "Generar de nuevo"
+      },
+      "video": {
+        "name": "Vídeo",
+        "hint": "Un clip corto, renderizado en la cola",
+        "placeholder": "Describe el clip: tema, movimiento, cámara",
+        "make": "Generar",
+        "redo": "Generar de nuevo"
+      },
+      "audio": {
+        "name": "Audio",
+        "hint": "Una canción, voz o narración que hayas creado",
+        "titlePlaceholder": "Título",
+        "empty": "Elige una canción, voz o narración de tus generaciones."
+      },
+      "html": {
+        "name": "HTML en vivo",
+        "hint": "Una escena three.js, pieza SVG o juguete en canvas",
+        "placeholder": "Describe la experiencia: qué muestra, cómo se interactúa, el aspecto",
+        "make": "Escribirlo",
+        "redo": "Reescribir desde cero"
+      }
+    },
+    "running": {
+      "html": "Escribiendo",
+      "image": "Pintando",
+      "video": "Renderizando"
+    },
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "removeBlock": "Quitar bloque",
+    "stop": "Detener",
+    "pick": "De la biblioteca",
+    "clearMedia": "Quitar",
+    "prompt": "Prompt",
+    "caption": "Pie de foto (opcional)",
+    "errors": {
+      "noWriter": "Ahora mismo no hay ningún modelo de lenguaje en línea para ti, así que no se puede escribir nada.",
+      "noImageModel": "Ahora mismo no hay ningún modelo de imagen en línea para ti.",
+      "noVideoModel": "Ahora mismo no hay ningún modelo de vídeo en línea para ti."
+    },
+    "html": {
+      "frameTitle": "Pieza HTML en vivo",
+      "reload": "Reiniciar",
+      "openPage": "Abrir en su propia página",
+      "fullscreen": "Pantalla completa",
+      "writing": "Escribiendo código · {n} líneas",
+      "code": "Código",
+      "preview": "Vista previa",
+      "shape": "Forma",
+      "aspects": {
+        "16x9": "Panorámico 16:9",
+        "4x3": "Clásico 4:3",
+        "1x1": "Cuadrado",
+        "3x4": "Vertical 3:4",
+        "tall": "Alto"
+      },
+      "change": "Cambiarlo",
+      "changePlaceholder": "Pide un cambio, p. ej. haz que los planetas brillen y añade un campo de estrellas"
+    },
+    "video": {
+      "rendering": "Renderizando el vídeo… aparecerá aquí cuando termine.",
+      "none": "Aún no hay vídeo"
+    },
+    "byline": "Por {who}",
+    "shareFallback": "Un artefacto creado con modelos abiertos en inference.club.",
+    "goneTitle": "No hay nada aquí",
+    "goneBody": "Este artefacto no existe o no está compartido contigo.",
+    "madeWith": "Creado con modelos abiertos en inference.club.",
+    "makeYourOwn": "Crea el tuyo"
   }
 }

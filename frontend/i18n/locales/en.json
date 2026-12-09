@@ -182,7 +182,8 @@
       "queue": "Queue & workflows",
       "anonAccess": "Anonymous access",
       "roadmap": "Roadmap",
-      "narrate": "Narrate"
+      "narrate": "Narrate",
+      "artifacts": "Artifacts"
     }
   },
   "queue": {
@@ -1399,5 +1400,161 @@
       "texture": "Texture",
       "utility": "Utility"
     }
+  },
+  "artifacts": {
+    "title": "Artifacts",
+    "subtitle": "Write an article with the club's models: prose, generated pictures and video, and live HTML pieces that go full screen. Describe it and let a model draft it, or build it block by block.",
+    "new": "New artifact",
+    "createFailed": "Could not create the artifact.",
+    "ideasTitle": "Start from an idea",
+    "ideas": {
+      "solar": {
+        "title": "A solar system you can fly through",
+        "brief": "A short, playful tour of the solar system, with an interactive three.js model of the planets orbiting the sun that you can rotate and zoom, and a picture of each of the giant planets."
+      },
+      "svg": {
+        "title": "Generative SVG posters",
+        "brief": "An essay on generative art, with two live SVG pieces that redraw on every click and a picture of a gallery wall of plotter prints."
+      },
+      "explainer": {
+        "title": "How diffusion models paint",
+        "brief": "Explain how an image diffusion model turns noise into a picture, step by step, with an interactive canvas that shows noise being removed as you drag a slider, and two example pictures."
+      },
+      "music": {
+        "title": "Seeing sound",
+        "brief": "A short piece on how sound becomes waves and frequencies, with an interactive Web Audio synth that draws its own waveform and spectrum as you play it."
+      }
+    },
+    "yours": "Your artifacts",
+    "empty": "Nothing here yet. Start from an idea above, or make a new one.",
+    "untitled": "Untitled artifact",
+    "backToList": "Back to artifacts",
+    "edit": "Edit",
+    "preview": "Preview",
+    "save": {
+      "saving": "Saving…",
+      "saved": "Saved"
+    },
+    "visibility": "Who can see it",
+    "visibilityOptions": {
+      "PUBLIC": "Public",
+      "UNLISTED": "Anyone with the link",
+      "PRIVATE": "Members",
+      "SECRET": "Only me"
+    },
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "openPage": "Open its page",
+    "delete": "Delete artifact",
+    "deleteConfirm": "Delete this artifact? This cannot be undone. The pictures and videos in it stay in your library.",
+    "deleteFailed": "Could not delete it.",
+    "mediaWarning": "{n} picture or clip in this artifact is visible only to you, so people you share it with will see a gap. Open the generation and share it, or replace it. | {n} pictures or clips in this artifact are visible only to you, so people you share it with will see gaps. Open each generation and share it, or replace it.",
+    "openGeneration": "Open generation",
+    "titlePlaceholder": "Title",
+    "titleLabel": "Title",
+    "summaryPlaceholder": "One line about it (shown on the share card)",
+    "summaryLabel": "Summary",
+    "models": {
+      "writer": "Writer (text and HTML)",
+      "image": "Pictures",
+      "video": "Video"
+    },
+    "draft": {
+      "open": "Draft with AI",
+      "title": "Draft with AI",
+      "body": "Describe the article. The writer drafts the text and marks where pictures, video and live pieces go; then each one is made for you.",
+      "placeholder": "e.g. An explainer on how black holes bend light, with an interactive simulation of light passing a black hole",
+      "images": "Pictures",
+      "html": "Live pieces",
+      "video": "Videos",
+      "go": "Draft it",
+      "writing": "Writing the draft…",
+      "replaceConfirm": "Replace what is here with a new draft?"
+    },
+    "pending": "{n} block is waiting to be made. | {n} blocks are waiting to be made.",
+    "fillAll": "Make them",
+    "emptyBlocks": "Add your first block, or draft the whole thing with AI above.",
+    "addBlock": "Add block",
+    "blocks": {
+      "text": {
+        "name": "Text",
+        "hint": "Markdown: headings, lists, links",
+        "placeholder": "Write in Markdown…"
+      },
+      "image": {
+        "name": "Picture",
+        "hint": "Generate one, or pick from your library",
+        "placeholder": "Describe the picture: subject, style, light, colours",
+        "make": "Generate",
+        "redo": "Generate again"
+      },
+      "video": {
+        "name": "Video",
+        "hint": "A short clip, rendered in the queue",
+        "placeholder": "Describe the clip: subject, motion, camera",
+        "make": "Generate",
+        "redo": "Generate again"
+      },
+      "audio": {
+        "name": "Audio",
+        "hint": "A song, voice or narration you made",
+        "titlePlaceholder": "Title",
+        "empty": "Pick a song, voice or narration from your generations."
+      },
+      "html": {
+        "name": "Live HTML",
+        "hint": "A three.js scene, SVG piece or canvas toy",
+        "placeholder": "Describe the experience: what it shows, how you interact, the look",
+        "make": "Write it",
+        "redo": "Rewrite from scratch"
+      }
+    },
+    "running": {
+      "html": "Writing",
+      "image": "Painting",
+      "video": "Rendering"
+    },
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeBlock": "Remove block",
+    "stop": "Stop",
+    "pick": "From library",
+    "clearMedia": "Remove",
+    "prompt": "Prompt",
+    "caption": "Caption (optional)",
+    "errors": {
+      "noWriter": "No language model is online for you right now, so nothing can be written.",
+      "noImageModel": "No image model is online for you right now.",
+      "noVideoModel": "No video model is online for you right now."
+    },
+    "html": {
+      "frameTitle": "Live HTML piece",
+      "reload": "Restart",
+      "openPage": "Open on its own page",
+      "fullscreen": "Full screen",
+      "writing": "Writing code · {n} lines",
+      "code": "Code",
+      "preview": "Preview",
+      "shape": "Shape",
+      "aspects": {
+        "16x9": "Wide 16:9",
+        "4x3": "Classic 4:3",
+        "1x1": "Square",
+        "3x4": "Portrait 3:4",
+        "tall": "Tall"
+      },
+      "change": "Change it",
+      "changePlaceholder": "Ask for a change, e.g. make the planets glow and add a starfield"
+    },
+    "video": {
+      "rendering": "Rendering the video… it appears here when done.",
+      "none": "No video yet"
+    },
+    "byline": "By {who}",
+    "shareFallback": "An artifact made with open models on inference.club.",
+    "goneTitle": "Nothing here",
+    "goneBody": "This artifact does not exist, or it is not shared with you.",
+    "madeWith": "Made with open models on inference.club.",
+    "makeYourOwn": "Make your own"
   }
 }

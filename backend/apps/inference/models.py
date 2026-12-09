@@ -2005,3 +2005,63 @@ class PinnedModel(BaseModel):
     def public_id(self) -> str:
         """The namespaced id used as the model id throughout inference.club."""
         return f"{self.provider}:{self.model_id}"
+
+
+class Artifact(BaseModel):
+    """An article made with the club's models: Markdown, generated images,
+    video and audio, and live HTML experiences, as an ordered list of blocks.
+    See docs/prd/24-artifacts.md.
+
+    Media blocks point at generations by URL rather than owning the bytes, so an
+    artifact is a light document over media that already lives in MediaAsset.
+    HTML blocks hold model-written code that only ever runs in a sandboxed,
+    opaque-origin iframe on the client.
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="artifacts",
+    )
+    public_id = models.CharField(
+        max_length=24, unique=True, null=True, blank=True, editable=False
+    )
+    title = models.CharField(max_length=200, blank=True, default="")
+    summary = models.CharField(max_length=500, blank=True, default="")
+    blocks = models.JSONField(default=list, blank=True)
+    # Owner-only until shared; the public_id is the capability for UNLISTED.
+    visibility = models.CharField(
+        max_length=12,
+        choices=VISIBILITY_CHOICES,
+        default=VISIBILITY_SECRET,
+        db_index=True,
+    )
+    # The LLM last used to write it, so the editor starts with the same one.
+    model = models.CharField(max_length=255, blank=True, default="")
+
+    class Meta:
+        ordering = ["-modified_on"]
+        indexes = [
+            models.Index(fields=["user", "modified_on"], name="artifact_user_mod_idx"),
+        ]
+
+    def __str__(self):
+        return f"Artifact {self.public_id} ({self.title or 'untitled'})"
+
+    def save(self, *args, **kwargs):
+        if not self.public_id:
+            self.public_id = generate_public_id()
+        super().save(*args, **kwargs)
+
+    def is_visible_to(self, user) -> bool:
+        if (
+            user is not None
+            and getattr(user, "is_authenticated", False)
+            and self.user_id == user.id
+        ):
+            return True
+        if self.visibility in (VISIBILITY_PUBLIC, VISIBILITY_UNLISTED):
+            return True
+        if self.visibility == VISIBILITY_PRIVATE:
+            return _is_member_viewer(user)
+        return False
