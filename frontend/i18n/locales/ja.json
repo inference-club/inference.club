@@ -178,7 +178,8 @@
       "queue": "Queue & workflows",
       "chats": "チャット",
       "narrate": "ナレーション",
-      "artifacts": "アーティファクト"
+      "artifacts": "アーティファクト",
+      "reimagine": "Lost in Description"
     }
   },
   "player": {
@@ -1462,5 +1463,96 @@
     "goneBody": "このアーティファクトは存在しないか、あなたに共有されていません。",
     "madeWith": "inference.club のオープンモデルで作成。",
     "makeYourOwn": "自分で作る"
+  },
+  "reimagine": {
+    "title": "Lost in Description",
+    "subtitle": "画像を見せてください。ビジョンモデルが見えたものをすべて言葉にし、画像モデルがその言葉だけから新しい絵を描きます。旅のあと、どれだけ残るでしょう？",
+    "back": "すべてのラウンド",
+    "notFound": "このラウンドは存在しないか、あなたのものではありません。",
+    "untitled": "無題",
+    "roundN": "ラウンド {n}",
+    "original": "元の画像",
+    "imagined": "再想像",
+    "yours": "あなたのラウンド",
+    "empty": "まだラウンドがありません。画像をドロップして最初のラウンドを始めましょう。",
+    "chain": "引き継がれたラウンド",
+    "likeness": "類似度",
+    "kept": "残ったもの",
+    "lost": "失われたもの",
+    "painting": "{n} 語から描いています…",
+    "waitingWords": "言葉を待っています…",
+    "notPainted": "まだ描かれていません。",
+    "seed": "シード {n}",
+    "start": {
+      "drop": "ここに画像をドロップ、または貼り付け",
+      "hint": "写真、絵画、スクリーンショットなど、見どころのあるものなら何でも。",
+      "upload": "画像をアップロード",
+      "library": "自分の画像を使う",
+      "uploading": "アップロード中…"
+    },
+    "models": {
+      "describer": "説明する（画像を見られるモデル）",
+      "painter": "描き直す"
+    },
+    "panels": {
+      "saw": "見たもの",
+      "said": "語ったこと",
+      "imagined": "想像したもの"
+    },
+    "words": {
+      "prompt": "画家が聞いた言葉",
+      "count": "{n} 語",
+      "copy": "プロンプトをコピー",
+      "copied": "プロンプトをコピーしました",
+      "looking": "じっくり観察中…",
+      "none": "まだ言葉がありません。",
+      "lenses": "見方"
+    },
+    "lens": {
+      "subject": "被写体",
+      "composition": "構図",
+      "light": "光",
+      "color": "色",
+      "medium": "画材",
+      "texture": "細部",
+      "mood": "雰囲気"
+    },
+    "stage": {
+      "describing": "説明中",
+      "painting": "描画中",
+      "judging": "2枚を比較中"
+    },
+    "status": {
+      "describing": "説明中",
+      "painting": "描画中",
+      "judging": "判定中",
+      "done": "完了",
+      "failed": "失敗"
+    },
+    "compare": {
+      "side": "並べて表示",
+      "wipe": "ワイプ",
+      "handle": "ドラッグして比較"
+    },
+    "actions": {
+      "stop": "停止",
+      "resume": "このラウンドを完了",
+      "passOn": "次に回す",
+      "again": "もう一度",
+      "delete": "ラウンドを削除",
+      "deleteConfirm": "このラウンドを削除しますか？画像はライブラリに残ります。"
+    },
+    "made": {
+      "describer": "説明: {m}",
+      "painter": "描画: {m}",
+      "judge": "判定済み"
+    },
+    "errors": {
+      "notImage": "画像ではありません。",
+      "upload": "画像をアップロードできませんでした",
+      "start": "ラウンドを開始できませんでした",
+      "delete": "ラウンドを削除できませんでした",
+      "noModels": "プレイするには画像を見られるモデルと画像生成モデルが必要ですが、現在利用できるものがありません。"
+    }
   }
 }

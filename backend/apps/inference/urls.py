@@ -2,6 +2,7 @@ from django.urls import path
 from .openai_views import RetryInferenceRequestView
 from .job_views import QueueSummaryView
 from .artifacts import ArtifactDetailView, ArtifactListCreateView
+from .reimagine import ReimaginingDetailView, ReimaginingListCreateView
 from .external_provider_views import ProviderModelsView, ProviderPinsView
 from .views import (
     AgentHeartbeatView,
@@ -167,6 +168,12 @@ urlpatterns = [
     ),
     path("artifacts/", ArtifactListCreateView.as_view(), name="artifact-list"),
     path("artifacts/<str:public_id>/", ArtifactDetailView.as_view(), name="artifact-detail"),
+    path("reimaginings/", ReimaginingListCreateView.as_view(), name="reimagining-list"),
+    path(
+        "reimaginings/<str:public_id>/",
+        ReimaginingDetailView.as_view(),
+        name="reimagining-detail",
+    ),
     path("threads/", ChatThreadView.as_view(), name="chat-thread-list"),
     path(
         "threads/<str:id>/",

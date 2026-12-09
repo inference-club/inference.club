@@ -178,7 +178,8 @@
       "queue": "Queue & workflows",
       "chats": "Chats",
       "narrate": "Narrar",
-      "artifacts": "Artefactos"
+      "artifacts": "Artefactos",
+      "reimagine": "Lost in Description"
     }
   },
   "player": {
@@ -1462,5 +1463,96 @@
     "goneBody": "Este artefacto no existe o no está compartido contigo.",
     "madeWith": "Creado con modelos abiertos en inference.club.",
     "makeYourOwn": "Crea el tuyo"
+  },
+  "reimagine": {
+    "title": "Lost in Description",
+    "subtitle": "Muéstrale una imagen. Un modelo de visión anota todo lo que ve y luego un modelo de imagen pinta una nueva solo a partir de las palabras. ¿Cuánto sobrevive al viaje?",
+    "back": "Todas las rondas",
+    "notFound": "Esta ronda no existe o no es tuya.",
+    "untitled": "Sin título",
+    "roundN": "Ronda {n}",
+    "original": "Original",
+    "imagined": "Reimaginada",
+    "yours": "Tus rondas",
+    "empty": "Aún no hay rondas. Suelta una imagen para jugar la primera.",
+    "chain": "Rondas encadenadas",
+    "likeness": "parecido",
+    "kept": "Conservó",
+    "lost": "Perdió",
+    "painting": "Pintando a partir de {n} palabras…",
+    "waitingWords": "Esperando las palabras…",
+    "notPainted": "Aún sin pintar.",
+    "seed": "semilla {n}",
+    "start": {
+      "drop": "Suelta aquí una imagen o pégala",
+      "hint": "Fotos, cuadros, capturas de pantalla: cualquier cosa con algo que mirar.",
+      "upload": "Subir una imagen",
+      "library": "Usar una tuya",
+      "uploading": "Subiendo…"
+    },
+    "models": {
+      "describer": "La describe (debe ver imágenes)",
+      "painter": "La vuelve a pintar"
+    },
+    "panels": {
+      "saw": "Lo que vio",
+      "said": "Lo que dijo",
+      "imagined": "Lo que imaginó"
+    },
+    "words": {
+      "prompt": "Lo que oyó el pintor",
+      "count": "{n} palabras",
+      "copy": "Copiar el prompt",
+      "copied": "Prompt copiado",
+      "looking": "Mirando con atención…",
+      "none": "Aún no hay palabras.",
+      "lenses": "Formas de mirar"
+    },
+    "lens": {
+      "subject": "Tema",
+      "composition": "Composición",
+      "light": "Luz",
+      "color": "Color",
+      "medium": "Técnica",
+      "texture": "Detalle",
+      "mood": "Ambiente"
+    },
+    "stage": {
+      "describing": "Describiendo",
+      "painting": "Pintando",
+      "judging": "Comparando las dos"
+    },
+    "status": {
+      "describing": "Describiendo",
+      "painting": "Pintando",
+      "judging": "Evaluando",
+      "done": "Listo",
+      "failed": "Falló"
+    },
+    "compare": {
+      "side": "Lado a lado",
+      "wipe": "Cortinilla",
+      "handle": "Arrastra para comparar"
+    },
+    "actions": {
+      "stop": "Detener",
+      "resume": "Terminar esta ronda",
+      "passOn": "Pásala",
+      "again": "Intentar de nuevo",
+      "delete": "Eliminar ronda",
+      "deleteConfirm": "¿Eliminar esta ronda? Sus imágenes se quedan en tu biblioteca."
+    },
+    "made": {
+      "describer": "Descrita por {m}",
+      "painter": "Pintada por {m}",
+      "judge": "Evaluada"
+    },
+    "errors": {
+      "notImage": "Eso no es una imagen.",
+      "upload": "No se pudo subir la imagen",
+      "start": "No se pudo iniciar una ronda",
+      "delete": "No se pudo eliminar la ronda",
+      "noModels": "Para jugar hace falta un modelo que vea imágenes y un modelo de imagen, y ahora mismo no tienes ninguno disponible."
+    }
   }
 }

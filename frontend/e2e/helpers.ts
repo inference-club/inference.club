@@ -101,8 +101,17 @@ export async function resolveRoutes(
   } catch {
     /* leave null */
   }
+  // The newest Lost in Description round (seed_design_data seeds one).
+  let reimagineId: string | null = null
+  try {
+    const res = await api.get(`${API}/api/inference/reimaginings/?limit=1`)
+    if (res.ok()) reimagineId = (await res.json())?.[0]?.public_id ?? null
+  } catch {
+    /* leave null */
+  }
   const extra: Record<string, string | null> = {
     ':artifactId': artifactId,
+    ':reimagineId': reimagineId,
     ':artifactBlock': artifactBlock,
     ':threadId': await firstId('/api/inference/threads/'),
     ':workflowId': await firstId('/v1/workflows'),

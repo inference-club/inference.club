@@ -183,7 +183,8 @@
       "anonAccess": "Anonymous access",
       "roadmap": "Roadmap",
       "narrate": "Narrate",
-      "artifacts": "Artifacts"
+      "artifacts": "Artifacts",
+      "reimagine": "Lost in Description"
     }
   },
   "queue": {
@@ -1556,5 +1557,96 @@
     "goneBody": "This artifact does not exist, or it is not shared with you.",
     "madeWith": "Made with open models on inference.club.",
     "makeYourOwn": "Make your own"
+  },
+  "reimagine": {
+    "title": "Lost in Description",
+    "subtitle": "Show it a picture. A vision model writes down everything it sees, then an image model paints a new picture from the words alone. How much survives the trip?",
+    "back": "All rounds",
+    "notFound": "This round doesn't exist, or it isn't yours.",
+    "untitled": "Untitled",
+    "roundN": "Round {n}",
+    "original": "Original",
+    "imagined": "Reimagined",
+    "yours": "Your rounds",
+    "empty": "No rounds yet. Drop in a picture to play the first one.",
+    "chain": "Rounds passed on",
+    "likeness": "likeness",
+    "kept": "It kept",
+    "lost": "It lost",
+    "painting": "Painting from {n} words…",
+    "waitingWords": "Waiting for the words…",
+    "notPainted": "Not painted yet.",
+    "seed": "seed {n}",
+    "start": {
+      "drop": "Drop a picture here, or paste one",
+      "hint": "Photos, paintings, screenshots: anything with something to look at.",
+      "upload": "Upload a picture",
+      "library": "Use one of yours",
+      "uploading": "Uploading…"
+    },
+    "models": {
+      "describer": "Describes it (must see images)",
+      "painter": "Paints it again"
+    },
+    "panels": {
+      "saw": "What it saw",
+      "said": "What it said",
+      "imagined": "What it imagined"
+    },
+    "words": {
+      "prompt": "What the painter heard",
+      "count": "{n} words",
+      "copy": "Copy the prompt",
+      "copied": "Prompt copied",
+      "looking": "Looking closely…",
+      "none": "No words yet.",
+      "lenses": "Ways of looking"
+    },
+    "lens": {
+      "subject": "Subject",
+      "composition": "Composition",
+      "light": "Light",
+      "color": "Color",
+      "medium": "Medium",
+      "texture": "Detail",
+      "mood": "Mood"
+    },
+    "stage": {
+      "describing": "Describing",
+      "painting": "Painting",
+      "judging": "Comparing the two"
+    },
+    "status": {
+      "describing": "Describing",
+      "painting": "Painting",
+      "judging": "Judging",
+      "done": "Done",
+      "failed": "Failed"
+    },
+    "compare": {
+      "side": "Side by side",
+      "wipe": "Wipe",
+      "handle": "Drag to compare"
+    },
+    "actions": {
+      "stop": "Stop",
+      "resume": "Finish this round",
+      "passOn": "Pass it on",
+      "again": "Try again",
+      "delete": "Delete round",
+      "deleteConfirm": "Delete this round? Its pictures stay in your library."
+    },
+    "made": {
+      "describer": "Described by {m}",
+      "painter": "Painted by {m}",
+      "judge": "Judged"
+    },
+    "errors": {
+      "notImage": "That isn't an image.",
+      "upload": "Couldn't upload the picture",
+      "start": "Couldn't start a round",
+      "delete": "Couldn't delete the round",
+      "noModels": "Playing needs a model that can see images and an image model, and none are available to you right now."
+    }
   }
 }

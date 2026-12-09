@@ -43,6 +43,7 @@ from apps.inference.models import (
     Provider,
     ProviderModel,
     ProviderService,
+    Reimagining,
     ServiceManifest,
     Star,
     link_catalog_model,
@@ -208,6 +209,7 @@ class Command(BaseCommand):
         requests = self._seed_requests(user, provider, models)
         self._seed_curation(user, requests)
         self._seed_artifact(user)
+        self._seed_reimagining(user)
         self._print_verification(user)
 
     # --- user ---------------------------------------------------------------
@@ -823,6 +825,79 @@ class Command(BaseCommand):
         return requests
 
     # --- artifact (PRD 24) ------------------------------------------------------
+
+    def _seed_reimagining(self, user):
+        """A finished Lost in Description round and one passed on from it, at
+        fixed public_ids, using showcase images the frontend already serves."""
+        description = (
+            "# Couriers at Dusk\n\n"
+            "## Subject\nThree couriers on cargo bikes cross a wet street, left to right.\n\n"
+            "## Composition\nWide shot at street level; the riders fill the lower third.\n\n"
+            "## Light\nLow amber sun from behind, long shadows toward the camera.\n\n"
+            "## Color\nAmber, teal and slate; neon signs in magenta.\n\n"
+            "## Medium and style\nCinematic digital illustration with soft grain.\n\n"
+            "## Texture and detail\nPuddles reflect the signs; a sign reads "
+            "\"OPEN-LATE-OPEN-LATE-OPEN-LATE-OPEN-LATE-OPEN-LATE\".\n\n"
+            "## Mood\nBusy, warm, a little tired.\n\n"
+            "## Prompt\nA cinematic digital illustration of three couriers on cargo bikes "
+            "crossing a rain-wet city street from left to right at dusk, wide street-level "
+            "shot, riders in the lower third, low amber sun behind them casting long shadows "
+            "toward the viewer, amber teal and slate palette with magenta neon reflected in "
+            "puddles, soft film grain, busy and warm."
+        )
+        prompt = description.split("## Prompt\n", 1)[1]
+        common = {
+            "user": user,
+            "status": Reimagining.STATUS_DONE,
+            "describer": "qwen/qwen4-35b-a3b-fp8",
+            "painter": "flux-3-image-klein-fp8",
+            "title": "Couriers at Dusk",
+            "description": description,
+            "prompt": prompt,
+            "timings": {"describe": 21.4, "paint": 17.1, "judge": 5.2},
+        }
+        first, _ = Reimagining.objects.update_or_create(
+            public_id="design-reimagine",
+            defaults={
+                **common,
+                "round": 1,
+                "source_url": "/showcase/couriers.webp",
+                "source_width": 1280,
+                "source_height": 732,
+                "width": 1344,
+                "height": 768,
+                "seed": 7,
+                "output_url": "/showcase/board-walkers.webp",
+                "score": 64,
+                "judge": {
+                    "kept": ["Riders crossing a wet street", "Dusk palette and neon"],
+                    "lost": ["Cargo bikes became walkers", "Camera sits higher"],
+                    "verdict": "Same evening, different commute.",
+                },
+            },
+        )
+        Reimagining.objects.update_or_create(
+            public_id="design-reimagine-2",
+            defaults={
+                **common,
+                "parent": first,
+                "round": 2,
+                "source_url": "/showcase/board-walkers.webp",
+                "source_width": 1344,
+                "source_height": 768,
+                "width": 1344,
+                "height": 768,
+                "seed": 11,
+                "output_url": "/showcase/paper-forest.webp",
+                "score": 31,
+                "judge": {
+                    "kept": ["Warm light"],
+                    "lost": ["The street is gone", "No riders left"],
+                    "verdict": "Somewhere in round two the street grew into a forest.",
+                },
+            },
+        )
+        self.stdout.write("Seeded Lost in Description rounds design-reimagine(-2)")
 
     def _seed_artifact(self, user):
         """One artifact with every non-media block kind, a long unbroken token

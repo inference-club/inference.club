@@ -59,6 +59,8 @@ export const ROUTES: RouteSpec[] = [
   { name: 'playground', path: '/dashboard/playground', auth: true },
   { name: 'artifacts', path: '/dashboard/artifacts', auth: true },
   { name: 'artifact-edit', path: '/dashboard/artifacts/:artifactId', auth: true, dynamic: true },
+  { name: 'reimagine', path: '/dashboard/reimagine', auth: true },
+  { name: 'reimagine-round', path: '/dashboard/reimagine/:reimagineId', auth: true, dynamic: true },
   { name: 'playground-images', path: '/dashboard/playground/images', auth: true },
   { name: 'playground-music', path: '/dashboard/playground/music', auth: true },
   { name: 'playground-model3d', path: '/dashboard/playground/model3d', auth: true },

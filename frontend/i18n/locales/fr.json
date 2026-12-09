@@ -178,7 +178,8 @@
       "queue": "Queue & workflows",
       "chats": "Discussions",
       "narrate": "Narration",
-      "artifacts": "Artefacts"
+      "artifacts": "Artefacts",
+      "reimagine": "Lost in Description"
     }
   },
   "player": {
@@ -1462,5 +1463,96 @@
     "goneBody": "Cet artefact n'existe pas, ou il n'est pas partagé avec vous.",
     "madeWith": "Créé avec des modèles ouverts sur inference.club.",
     "makeYourOwn": "Créez le vôtre"
+  },
+  "reimagine": {
+    "title": "Lost in Description",
+    "subtitle": "Montrez-lui une image. Un modèle de vision note tout ce qu’il voit, puis un modèle d’image en peint une nouvelle à partir des seuls mots. Que reste-t-il après le voyage ?",
+    "back": "Toutes les manches",
+    "notFound": "Cette manche n’existe pas, ou elle n’est pas à vous.",
+    "untitled": "Sans titre",
+    "roundN": "Manche {n}",
+    "original": "Original",
+    "imagined": "Réimaginée",
+    "yours": "Vos manches",
+    "empty": "Aucune manche pour l’instant. Déposez une image pour jouer la première.",
+    "chain": "Manches transmises",
+    "likeness": "ressemblance",
+    "kept": "Ce qui est resté",
+    "lost": "Ce qui s’est perdu",
+    "painting": "Peinture à partir de {n} mots…",
+    "waitingWords": "En attente des mots…",
+    "notPainted": "Pas encore peinte.",
+    "seed": "graine {n}",
+    "start": {
+      "drop": "Déposez une image ici, ou collez-en une",
+      "hint": "Photos, tableaux, captures d’écran : tout ce qui a quelque chose à regarder.",
+      "upload": "Importer une image",
+      "library": "Choisir parmi les vôtres",
+      "uploading": "Import en cours…"
+    },
+    "models": {
+      "describer": "La décrit (doit voir les images)",
+      "painter": "La repeint"
+    },
+    "panels": {
+      "saw": "Ce qu’il a vu",
+      "said": "Ce qu’il a dit",
+      "imagined": "Ce qu’il a imaginé"
+    },
+    "words": {
+      "prompt": "Ce que le peintre a entendu",
+      "count": "{n} mots",
+      "copy": "Copier le prompt",
+      "copied": "Prompt copié",
+      "looking": "Observation attentive…",
+      "none": "Pas encore de mots.",
+      "lenses": "Façons de regarder"
+    },
+    "lens": {
+      "subject": "Sujet",
+      "composition": "Composition",
+      "light": "Lumière",
+      "color": "Couleur",
+      "medium": "Technique",
+      "texture": "Détail",
+      "mood": "Ambiance"
+    },
+    "stage": {
+      "describing": "Description",
+      "painting": "Peinture",
+      "judging": "Comparaison des deux"
+    },
+    "status": {
+      "describing": "Description",
+      "painting": "Peinture",
+      "judging": "Évaluation",
+      "done": "Terminé",
+      "failed": "Échec"
+    },
+    "compare": {
+      "side": "Côte à côte",
+      "wipe": "Volet",
+      "handle": "Glissez pour comparer"
+    },
+    "actions": {
+      "stop": "Arrêter",
+      "resume": "Terminer cette manche",
+      "passOn": "Faire passer",
+      "again": "Réessayer",
+      "delete": "Supprimer la manche",
+      "deleteConfirm": "Supprimer cette manche ? Ses images restent dans votre bibliothèque."
+    },
+    "made": {
+      "describer": "Décrite par {m}",
+      "painter": "Peinte par {m}",
+      "judge": "Évaluée"
+    },
+    "errors": {
+      "notImage": "Ce n’est pas une image.",
+      "upload": "Impossible d’importer l’image",
+      "start": "Impossible de lancer une manche",
+      "delete": "Impossible de supprimer la manche",
+      "noModels": "Pour jouer, il faut un modèle capable de voir les images et un modèle d’image, et aucun ne vous est accessible pour le moment."
+    }
   }
 }

@@ -178,7 +178,8 @@
       "queue": "Queue & workflows",
       "chats": "对话",
       "narrate": "朗读",
-      "artifacts": "作品"
+      "artifacts": "作品",
+      "reimagine": "Lost in Description"
     }
   },
   "player": {
@@ -1462,5 +1463,96 @@
     "goneBody": "此作品不存在,或没有与你共享。",
     "madeWith": "在 inference.club 上用开放模型制作。",
     "makeYourOwn": "创作你自己的"
+  },
+  "reimagine": {
+    "title": "Lost in Description",
+    "subtitle": "给它看一张图。视觉模型把看到的一切写下来，图像模型再仅凭这些文字画出一张新图。一路下来，还能留下多少？",
+    "back": "所有回合",
+    "notFound": "这个回合不存在，或者不属于你。",
+    "untitled": "未命名",
+    "roundN": "第 {n} 回合",
+    "original": "原图",
+    "imagined": "重新想象",
+    "yours": "你的回合",
+    "empty": "还没有回合。拖入一张图片，开始第一回合吧。",
+    "chain": "传递下去的回合",
+    "likeness": "相似度",
+    "kept": "保留了",
+    "lost": "丢失了",
+    "painting": "正在根据 {n} 个词作画…",
+    "waitingWords": "正在等待文字…",
+    "notPainted": "尚未作画。",
+    "seed": "种子 {n}",
+    "start": {
+      "drop": "把图片拖到这里，或直接粘贴",
+      "hint": "照片、画作、截图：只要有东西可看都行。",
+      "upload": "上传图片",
+      "library": "使用你的图片",
+      "uploading": "正在上传…"
+    },
+    "models": {
+      "describer": "描述它（必须能看图）",
+      "painter": "重新画出来"
+    },
+    "panels": {
+      "saw": "它看到了什么",
+      "said": "它说了什么",
+      "imagined": "它想象了什么"
+    },
+    "words": {
+      "prompt": "画家听到的话",
+      "count": "{n} 个词",
+      "copy": "复制提示词",
+      "copied": "已复制提示词",
+      "looking": "正在仔细看…",
+      "none": "还没有文字。",
+      "lenses": "观察角度"
+    },
+    "lens": {
+      "subject": "主体",
+      "composition": "构图",
+      "light": "光线",
+      "color": "色彩",
+      "medium": "媒介",
+      "texture": "细节",
+      "mood": "氛围"
+    },
+    "stage": {
+      "describing": "描述中",
+      "painting": "作画中",
+      "judging": "正在比较两张图"
+    },
+    "status": {
+      "describing": "描述中",
+      "painting": "作画中",
+      "judging": "评判中",
+      "done": "完成",
+      "failed": "失败"
+    },
+    "compare": {
+      "side": "并排",
+      "wipe": "滑动对比",
+      "handle": "拖动以比较"
+    },
+    "actions": {
+      "stop": "停止",
+      "resume": "完成这一回合",
+      "passOn": "传下去",
+      "again": "再试一次",
+      "delete": "删除回合",
+      "deleteConfirm": "删除这个回合？其中的图片会保留在你的媒体库中。"
+    },
+    "made": {
+      "describer": "由 {m} 描述",
+      "painter": "由 {m} 绘制",
+      "judge": "已评判"
+    },
+    "errors": {
+      "notImage": "这不是图片。",
+      "upload": "无法上传图片",
+      "start": "无法开始回合",
+      "delete": "无法删除回合",
+      "noModels": "游戏需要一个能看图的模型和一个图像模型，但你目前没有可用的。"
+    }
   }
 }

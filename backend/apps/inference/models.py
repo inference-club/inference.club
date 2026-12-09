@@ -2065,3 +2065,90 @@ class Artifact(BaseModel):
         if self.visibility == VISIBILITY_PRIVATE:
             return _is_member_viewer(user)
         return False
+
+
+class Reimagining(BaseModel):
+    """One round of "Lost in Description": a vision model describes an image
+    in words, an image model paints a new picture from those words alone, and
+    the vision model scores how close it came.
+
+    The page drives the model calls through /v1 and saves each stage here, so
+    a round survives a reload and the history can be browsed. ``parent`` chains
+    rounds when the painted image is passed on to be described again, like a
+    game of telephone.
+    """
+
+    STATUS_DESCRIBING = "describing"
+    STATUS_PAINTING = "painting"
+    STATUS_JUDGING = "judging"
+    STATUS_DONE = "done"
+    STATUS_FAILED = "failed"
+    STATUS_CHOICES = [
+        (STATUS_DESCRIBING, "Describing"),
+        (STATUS_PAINTING, "Painting"),
+        (STATUS_JUDGING, "Judging"),
+        (STATUS_DONE, "Done"),
+        (STATUS_FAILED, "Failed"),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="reimaginings",
+    )
+    public_id = models.CharField(
+        max_length=24, unique=True, null=True, blank=True, editable=False
+    )
+    parent = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="children",
+    )
+    round = models.PositiveSmallIntegerField(default=1)
+    status = models.CharField(
+        max_length=12, choices=STATUS_CHOICES, default=STATUS_DESCRIBING
+    )
+    error = models.TextField(blank=True, default="")
+
+    # What was looked at.
+    source_url = models.CharField(max_length=1000)
+    source_asset_id = models.CharField(max_length=24, blank=True, default="")
+    source_width = models.PositiveIntegerField(null=True, blank=True)
+    source_height = models.PositiveIntegerField(null=True, blank=True)
+
+    # What the vision model saw: the full multi-angle Markdown, and the prompt
+    # paragraph taken from it that the painter actually received.
+    describer = models.CharField(max_length=255, blank=True, default="")
+    title = models.CharField(max_length=200, blank=True, default="")
+    description = models.TextField(blank=True, default="")
+    prompt = models.TextField(blank=True, default="")
+
+    # What was painted from the words.
+    painter = models.CharField(max_length=255, blank=True, default="")
+    width = models.PositiveIntegerField(null=True, blank=True)
+    height = models.PositiveIntegerField(null=True, blank=True)
+    seed = models.BigIntegerField(null=True, blank=True)
+    output_url = models.CharField(max_length=1000, blank=True, default="")
+    output_asset_id = models.CharField(max_length=24, blank=True, default="")
+
+    # How close it came: {"kept": [...], "lost": [...], "verdict": "..."}.
+    score = models.PositiveSmallIntegerField(null=True, blank=True)
+    judge = models.JSONField(default=dict, blank=True)
+    # Seconds per stage: {"describe": 21.4, "paint": 17.1, "judge": 5.2}.
+    timings = models.JSONField(default=dict, blank=True)
+
+    class Meta:
+        ordering = ["-created_on"]
+        indexes = [
+            models.Index(fields=["user", "created_on"], name="reimagine_user_created_idx"),
+        ]
+
+    def __str__(self):
+        return f"Reimagining {self.public_id} ({self.title or 'untitled'})"
+
+    def save(self, *args, **kwargs):
+        if not self.public_id:
+            self.public_id = generate_public_id()
+        super().save(*args, **kwargs)

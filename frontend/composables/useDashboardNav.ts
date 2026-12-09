@@ -28,6 +28,7 @@ export const dashboardNav: DashboardNavGroup[] = [
       { titleKey: 'dashboard.items.chat', url: '/dashboard/playground' },
       { titleKey: 'dashboard.items.narrate', url: '/dashboard/narrate' },
       { titleKey: 'dashboard.items.artifacts', url: '/dashboard/artifacts' },
+      { titleKey: 'dashboard.items.reimagine', url: '/dashboard/reimagine' },
       { titleKey: 'dashboard.items.voiceAgent', url: '/dashboard/playground/voice' },
       { titleKey: 'dashboard.items.transcription', url: '/dashboard/playground/transcribe' },
       { titleKey: 'dashboard.items.scrape', url: '/dashboard/playground/scrape' },
