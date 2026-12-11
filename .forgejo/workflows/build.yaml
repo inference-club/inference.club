@@ -9,12 +9,32 @@ on:
   # the mirror is the hosted CI's "deploy: … [skip ci]" commit, which Forgejo
   # skips too.
   workflow_dispatch:
+  # Weekly rebuild on a fresh base image (security patches). Monday, UTC.
+  schedule:
+    - cron: '20 11 * * 1'
 
 jobs:
   build:
     runs-on: docker
     steps:
       - uses: actions/checkout@v4
+
+      - name: Pick image tag
+        # A push builds the pushed commit, tagged with its SHA. The weekly
+        # schedule and manual runs rebuild the SAME commit on a freshly pulled
+        # base image with no layer cache, so OS and dependency patches land
+        # without a code change. Those runs get a dated tag of their own, or
+        # nothing would roll out (the SHA tag already exists and is deployed).
+        run: |
+          TAG="${GITHUB_SHA::12}"
+          FLAGS=""
+          if [ "${GITHUB_EVENT_NAME}" != "push" ]; then
+            TAG="${TAG}-r$(date -u +%Y%m%d)"
+            FLAGS="--pull --no-cache"
+          fi
+          echo "IMAGE_TAG=$TAG" >> "$GITHUB_ENV"
+          echo "DOCKER_BUILD_FLAGS=$FLAGS" >> "$GITHUB_ENV"
+          echo "tag=$TAG flags=$FLAGS"
 
       - name: Log in to Harbor
         env:
@@ -24,10 +44,10 @@ jobs:
 
       - name: Build and push images
         run: |
-          TAG="${GITHUB_SHA::12}"
+          TAG="$IMAGE_TAG"
           for c in backend frontend; do
             IMAGE="harbor.lan/apps/inference-club-$c"
-            docker build -t "$IMAGE:$TAG" "./$c"
+            docker build $DOCKER_BUILD_FLAGS -t "$IMAGE:$TAG" "./$c"
             docker push "$IMAGE:$TAG"
           done
 
@@ -35,7 +55,7 @@ jobs:
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_REPO_TOKEN }}
         run: |
-          TAG="${GITHUB_SHA::12}"
+          TAG="$IMAGE_TAG"
           git clone "https://forgejo-actions:${DEPLOY_TOKEN}@forgejo.lan/brian/inference-club-deploy.git" deploy-repo
           cd deploy-repo
           # Both images share the one commit sha.
