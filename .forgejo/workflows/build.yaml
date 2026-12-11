@@ -28,7 +28,12 @@ jobs:
         run: |
           TAG="${GITHUB_SHA::12}"
           FLAGS=""
-          if [ "${GITHUB_EVENT_NAME}" != "push" ]; then
+          REBUILD=0
+          [ "${GITHUB_EVENT_NAME}" != "push" ] && REBUILD=1
+          # A push whose commit subject contains [rebuild] is a fresh rebuild
+          # too:  git commit --allow-empty -m "rebuild [rebuild]" && git push
+          git log -1 --pretty=%s | grep -qF "[rebuild]" && REBUILD=1
+          if [ "$REBUILD" = 1 ]; then
             TAG="${TAG}-r$(date -u +%Y%m%d)"
             FLAGS="--pull --no-cache"
           fi
