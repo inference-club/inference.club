@@ -55,7 +55,7 @@ DEFAULT_SETTINGS = {
     "writing": {"temperature": 0.6},
     "dice": {"continue": 55, "camera": 22, "cut": 13, "callback": 10,
              "subtle": 35, "clear": 45, "bold": 20, "cards": 3},
-    "refresh": {"policy": "auto", "threshold": 62, "every": 4},
+    "refresh": {"policy": "auto", "threshold": 70, "every": 4, "recut_below": 45},
     "style": "",
 }
 
@@ -70,6 +70,7 @@ MAX_BRIEF = 4000
 MAX_NOTE = 500
 MAX_NOTES = 100
 RECENT_BEATS = 12
+RECUT_REFERENCES = 2  # recent good frames a forced re-cut paints from
 MAX_AVOID = 40
 MAX_REFERENCES = 3
 CALLBACK_MIN_SCENES = 4
@@ -100,6 +101,7 @@ _RANGES = {
     ("writing", "temperature"): (0, 2, float),
     ("refresh", "threshold"): (0, 100, int),
     ("refresh", "every"): (1, 100, int),
+    ("refresh", "recut_below"): (0, 100, int),
     ("dice", "cards"): (0, 8, int),
     **{("dice", k): (0, 1000, int) for k in (*KINDS, *BOLDNESS)},
 }
@@ -725,6 +727,10 @@ def _next_action(run, scene) -> bool:
         _start_look(run, scene, cfg, attempt=len(steps) + 1)
         return True
 
+    # 1b. a frame beyond a touch-up becomes a cut (decided once, recorded)
+    if not opening and scene.picked is None:
+        _decide_recut(run, scene, cfg)
+
     # 2. ideate, then the dice pick one
     if scene.picked is None:
         steps = _steps(scene, "ideate")
@@ -747,6 +753,8 @@ def _next_action(run, scene) -> bool:
             _mark_soft(scene, "write", "The writer's reply was unusable; the beat is the prompt.")
             if scene.kind == "callback":
                 _fallback_reference(run, scene)
+            elif _is_recut(scene):
+                _recut_reference(run, scene, cfg)
             return True
         _start_write(run, scene, cfg, attempt=len(steps) + 1)
         return True
@@ -787,6 +795,72 @@ def _next_action(run, scene) -> bool:
 
     _finish_scene(run, scene)
     return True
+
+
+def _is_recut(scene) -> bool:
+    return (scene.draw or {}).get("forced") == "unusable_frame"
+
+
+def _decide_recut(run, scene, cfg):
+    """Once, after the look: when the frame is beyond a touch-up (quality under
+    ``refresh.recut_below``, or the look calls it unusable), a carried scene
+    becomes a ``cut`` whatever the dice drew, so a fresh picture is painted instead of
+    carrying a ruined one forward. This overrides "never two cuts in a row"."""
+    draw = scene.draw or {}
+    if "recut" in draw:
+        return
+    look = scene.look or {}
+    quality = look.get("quality")
+    usable = look.get("usable", True) is not False
+    below = cfg["refresh"].get("recut_below", DEFAULT_SETTINGS["refresh"]["recut_below"])
+    fire = bool(look) and (not usable or (quality is not None and quality < below))
+    draw = dict(draw)
+    # A cut or callback paints a fresh first frame anyway; only a carried
+    # frame needs the override.
+    applied = fire and scene.kind in CARRIED_KINDS
+    draw["recut"] = {"quality": quality, "usable": usable, "below": below, "fire": fire,
+                     "applied": applied, "kind": scene.kind}
+    update = ["draw", "modified_on"]
+    if applied:
+        draw["forced"] = "unusable_frame"
+        scene.kind = "cut"
+        scene.frame_source = "cut"
+        scene.start_frame = None
+        update += ["kind", "frame_source", "start_frame"]
+        reason = "unusable" if not usable else f"quality {quality}"
+        _event(run, f"Scene {scene.index + 1}: the last frame is beyond a touch-up ({reason}); "
+                    "painting a fresh one.", scene=scene.index)
+        _save_state(run)
+    scene.draw = draw
+    scene.save(update_fields=update)
+
+
+def _good_reference(scene, cfg) -> bool:
+    """Whether a finished scene's frame is a good picture to paint from: a
+    painted or restored first frame, or a carried one the look scored well."""
+    if scene.frame_source in ("generated", "cut", "refreshed"):
+        return True
+    look = scene.look or {}
+    if look.get("usable") is False:
+        return False
+    q = look.get("quality")
+    return q is None or q >= cfg["refresh"]["threshold"]
+
+
+def _recut_reference(run, scene, cfg):
+    """A forced re-cut always paints from real earlier frames: when the writer
+    named none, the most recent good scenes are used."""
+    if scene.reference_scenes:
+        return
+    pool = [s.index for s in _reference_scenes(run, scene, good_only=cfg)]
+    picked = pool[-RECUT_REFERENCES:]
+    if not picked:
+        return
+    scene.reference_scenes = picked
+    draw = dict(scene.draw or {})
+    draw["reference"] = {"pool": pool, "picked": picked, "rule": "most_recent_good"}
+    scene.draw = draw
+    scene.save(update_fields=["reference_scenes", "draw", "modified_on"])
 
 
 def _wants_refresh(run, scene, cfg) -> bool:
@@ -974,6 +1048,7 @@ def _start_ideate(run, scene, cfg, attempt):
         recent_beats=recent, look=scene.look, kind=scene.kind, boldness=scene.boldness,
         cards=scene.cards, notes=_notes_for(run, scene.index), avoid=avoid, count=count,
         opening=(scene.draw or {}).get("forced") == "opening", callbacks=callbacks,
+        recut=_is_recut(scene),
     )
     model = model_for(run, cfg, "language")
     temp, top_p = cfg["ideas"]["temperature"], cfg["ideas"]["top_p"]
@@ -984,18 +1059,27 @@ def _start_ideate(run, scene, cfg, attempt):
                                     "prompt": text}})
 
 
-def _reference_scenes(run, scene):
-    """Earlier finished scenes a cut may borrow frames from."""
-    return [s for s in _recent(run, scene) if s.start_frame_id or s.last_frame_id]
+def _reference_scenes(run, scene, good_only=None):
+    """Earlier finished scenes a cut may borrow frames from. A forced re-cut
+    (pass the settings as ``good_only``) offers only scenes with good frames."""
+    out = [s for s in _recent(run, scene) if s.start_frame_id or s.last_frame_id]
+    if good_only:
+        out = [s for s in out if _good_reference(s, good_only)]
+    return out
+
+
+def _cut_references(run, scene):
+    cfg = (run.settings or default_settings()) if _is_recut(scene) else None
+    return _reference_scenes(run, scene, good_only=cfg)
 
 
 def _start_write(run, scene, cfg, attempt):
     needs_image = scene.frame_source in ("generated", "cut")
-    refs = [f"{s.index + 1}: {_option_title(s)} - {s.beat}" for s in _reference_scenes(run, scene)] \
+    refs = [f"{s.index + 1}: {_option_title(s)} - {s.beat}" for s in _cut_references(run, scene)] \
         if needs_image and scene.frame_source == "cut" else []
     text = P.write_text(brief=run.brief, beat=scene.beat, title=_option_title(scene),
                         look=scene.look, kind=scene.kind, style=cfg.get("style"),
-                        references=refs[-30:])
+                        references=refs[-30:], recut=_is_recut(scene))
     system = P.write_system(needs_image=needs_image, seconds=cfg["clip"]["seconds"])
     model = model_for(run, cfg, "language")
     temp = cfg["writing"]["temperature"]
@@ -1148,7 +1232,7 @@ def _harvest(run, scene, step, job):
             return
         # write
         needs_image = scene.frame_source in ("generated", "cut")
-        allowed = [s.index for s in _reference_scenes(run, scene)] \
+        allowed = [s.index for s in _cut_references(run, scene)] \
             if scene.frame_source == "cut" else []
         parsed = P.parse_write(text, needs_image=needs_image, allowed_refs=allowed)
         if parsed is None:
@@ -1162,6 +1246,8 @@ def _harvest(run, scene, step, job):
                                   "modified_on"])
         if scene.kind == "callback":
             _fallback_reference(run, scene)
+        elif _is_recut(scene):
+            _recut_reference(run, scene, run.settings or default_settings())
         _close_step(step, ok=True, **info)
         return
     if kind in ("frame", "refresh"):

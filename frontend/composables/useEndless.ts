@@ -34,7 +34,7 @@ export const ENDLESS_FALLBACK_SETTINGS: EndlessSettings = {
   ideas: { count: 20, temperature: 1.15, top_p: 0.95 },
   writing: { temperature: 0.6 },
   dice: { continue: 55, camera: 22, cut: 13, callback: 10, subtle: 35, clear: 45, bold: 20, cards: 3 },
-  refresh: { policy: 'auto', threshold: 62, every: 4 },
+  refresh: { policy: 'auto', threshold: 70, every: 4, recut_below: 45 },
   style: '',
 }
 

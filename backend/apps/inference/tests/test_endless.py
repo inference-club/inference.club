@@ -100,9 +100,10 @@ class Upstream:
     system prompt asked. Every call is recorded for assertions."""
 
     def __init__(self, *, quality=90, n_options=20, refs=None, video_fail=None,
-                 ideate_text=None):
+                 ideate_text=None, usable=True):
         self.calls = []
         self.quality = quality  # int, or callable(call_number) -> int
+        self.usable = usable  # bool, or callable(call_number) -> bool
         self.n_options = n_options
         self.refs = refs or []
         self.video_fail = video_fail  # callable(video_call_number) -> bool
@@ -123,7 +124,9 @@ class Upstream:
                 q = self.quality(n) if callable(self.quality) else self.quality
                 text = json.dumps({"subject": "a lighthouse", "setting": "a rocky coast",
                                    "camera": "wide", "light": "dusk", "mood": "calm",
-                                   "motion_hint": "waves", "quality": q, "problems": []})
+                                   "motion_hint": "waves", "quality": q,
+                                   "usable": self.usable(n) if callable(self.usable) else self.usable,
+                                   "problems": []})
             elif system == P.IDEATE_SYSTEM:
                 n = self._count("ideate")
                 text = self.ideate_text(n) if self.ideate_text else None
@@ -214,6 +217,15 @@ class TestSettings:
         with pytest.raises(endless.EndlessError):
             endless.validate_settings(raw)
 
+    def test_refresh_defaults_and_recut_below(self):
+        cfg = endless.validate_settings(None)
+        assert cfg["refresh"]["threshold"] == 70 and cfg["refresh"]["recut_below"] == 45
+        cfg = endless.validate_settings({"refresh": {"recut_below": "30"}})
+        assert cfg["refresh"]["recut_below"] == 30 and cfg["refresh"]["threshold"] == 70
+        for bad in (-1, 101, 12.5, None, True, "x"):
+            with pytest.raises(endless.EndlessError):
+                endless.validate_settings({"refresh": {"recut_below": bad}})
+
     def test_nullable_model_defaults(self):
         cfg = endless.validate_settings({"clip": {"steps": 30, "guidance": None},
                                          "image": {"steps": ""}})
@@ -289,7 +301,26 @@ class TestParsing:
     def test_look(self):
         look = P.parse_look('Here: {"subject": "x", "quality": "71.6", "problems": "blur"}')
         assert look["quality"] == 72 and look["problems"] == ["blur"]
+        assert look["usable"] is True  # missing → usable
+        assert P.parse_look('{"subject": "x", "quality": 20, "usable": false}')["usable"] is False
+        assert P.parse_look('{"subject": "x", "usable": "no"}')["usable"] is False
+        assert P.parse_look('{"subject": "x", "usable": "true"}')["usable"] is True
+        assert P.parse_look('{"subject": "x", "usable": null}')["usable"] is True
         assert P.parse_look("no json at all") is None
+
+    def test_prompts_guard_the_last_frame(self):
+        assert "first frame of a new video clip" in P.LOOK_SYSTEM and '"usable"' in P.LOOK_SYSTEM
+        assert "obscuring the frame" in P.IDEATE_SYSTEM
+        for needs_image in (False, True):
+            assert "first frame of the next clip" in P.write_system(needs_image=needs_image, seconds=5)
+        opening = P.ideate_text(brief="b", scene_index=0, target=4, recent_beats=[], look=None,
+                                kind="cut", boldness="clear", cards=[], notes=[], avoid=[],
+                                count=5, opening=True)
+        assert "main subject clearly in frame" in opening
+        later = P.ideate_text(brief="b", scene_index=2, target=4, recent_beats=[], look=None,
+                              kind="continue", boldness="clear", cards=[], notes=[], avoid=[],
+                              count=5)
+        assert "The brief is the spine" in later
 
     def test_write_refs_are_checked(self):
         w = P.parse_write('{"video_prompt": "v", "image_prompt": "i", "reference_scenes": [1, "#3", 9]}',
@@ -373,13 +404,15 @@ class TestRun:
 
 class TestRefresh:
     def test_refresh_fires_below_threshold(self, user, models):
-        up = Upstream(quality=40)
+        up = Upstream(quality=55)  # under the threshold (70), over recut_below (45)
         run = _start(user, up, scenes=2, seed=3,
                      settings={"dice": {"continue": 100, "camera": 0, "cut": 0, "callback": 0}})
         _drive(up)
         s0, s1 = _scenes(run)
         assert s1.kind == "continue"
-        assert s1.draw["refresh"]["fire"] is True and s1.draw["refresh"]["quality"] == 40
+        assert s1.draw["refresh"]["fire"] is True and s1.draw["refresh"]["quality"] == 55
+        assert s1.draw["refresh"]["threshold"] == 70
+        assert s1.draw["recut"]["fire"] is False and s1.draw["forced"] is None
         assert s1.frame_source == "refreshed"
         assert s1.refreshed_from_id == s0.last_frame_id
         assert s1.start_frame_id != s0.last_frame_id
@@ -408,6 +441,70 @@ class TestRefresh:
         _drive(up)
         fired = [s.index for s in _scenes(run) if (s.draw.get("refresh") or {}).get("fire")]
         assert fired == [2]
+
+
+class TestRecut:
+    def _run(self, user, up, **dice):
+        return _start(user, up, scenes=3, seed=3, settings={
+            "dice": {"continue": 100, "camera": 0, "cut": 0, "callback": 0, **dice}})
+
+    def test_low_quality_forces_a_cut(self, user, models):
+        # Scene 1 looks at a ruined frame (30 < 45); scene 2 at a good one.
+        up = Upstream(quality=lambda n: 30 if n == 1 else 90)
+        run = self._run(user, up)
+        _drive(up)
+        s0, s1, s2 = _scenes(run)
+        assert s1.status == "done" and s1.kind == "cut" and s1.frame_source == "cut"
+        assert s1.draw["forced"] == "unusable_frame"
+        assert s1.draw["recut"] == {"quality": 30, "usable": True, "below": 45, "fire": True,
+                                    "applied": True, "kind": "continue"}
+        assert "refresh" not in s1.draw  # painted, not touched up
+        assert s1.start_frame_id and s1.start_frame_id != s0.last_frame_id
+        # The writer named no references; the most recent good frame is used.
+        assert s1.reference_scenes == [0]
+        assert s1.draw["reference"]["rule"] == "most_recent_good"
+        frame = EndlessStep.objects.get(scene=s1, kind="frame")
+        assert frame.job.payload["edit"] is True
+        assert frame.detail["asked"]["references"] == [{"scene": 0, "asset": s0.start_frame.public_id}]
+        # The ideas and writer prompts know the frame was unusable.
+        ideate = EndlessStep.objects.get(scene=s1, kind="ideate")
+        assert "unusable frame" in ideate.detail["asked"]["prompt"]
+        assert s2.kind == "continue" and s2.draw["recut"]["fire"] is False
+
+    def test_unusable_forces_a_cut_even_after_a_cut(self, user, models):
+        # Scene 1 recuts (quality); scene 2 follows a cut but its frame is
+        # flagged unusable, so it is cut again despite the no-two-cuts rule.
+        up = Upstream(quality=lambda n: 20 if n == 1 else 88,
+                      usable=lambda n: n != 2)
+        run = self._run(user, up)
+        _drive(up)
+        s0, s1, s2 = _scenes(run)
+        assert s1.kind == "cut" and s1.draw["forced"] == "unusable_frame"
+        assert s2.draw["weights"]["kind"].get("cut") is None  # the dice could not cut
+        assert s2.kind == "cut" and s2.frame_source == "cut"
+        assert s2.draw["forced"] == "unusable_frame"
+        assert s2.draw["recut"]["usable"] is False and s2.draw["recut"]["quality"] == 88
+        assert s2.reference_scenes == [0, 1]
+
+    def test_recut_is_deterministic(self, user, models):
+        a = self._run(user, Upstream(quality=30))
+        _drive(Upstream(quality=30))
+        b_user = User.objects.create_user(email="r@example.com", password="x")
+        b = self._run(b_user, Upstream(quality=30))
+        _drive(Upstream(quality=30))
+        ka = [(s.kind, s.draw.get("forced"), s.reference_scenes) for s in _scenes(a)]
+        kb = [(s.kind, s.draw.get("forced"), s.reference_scenes) for s in _scenes(b)]
+        assert ka == kb and [k for k, *_ in ka] == ["cut", "cut", "cut"]
+
+    def test_recut_below_zero_never_recuts(self, user, models):
+        up = Upstream(quality=10)
+        run = _start(user, up, scenes=2, seed=3, settings={
+            "dice": {"continue": 100, "camera": 0, "cut": 0, "callback": 0},
+            "refresh": {"recut_below": 0}})
+        _drive(up)
+        s1 = _scenes(run)[1]
+        assert s1.kind == "continue" and s1.frame_source == "refreshed"
+        assert s1.draw["recut"]["fire"] is False
 
 
 class TestCuts:

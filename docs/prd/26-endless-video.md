@@ -45,7 +45,8 @@ picture. Every later scene runs the whole list.
 
 1. **look** — vision model reads the previous scene's last frame. JSON back:
    `subject, setting, camera, light, mood, motion_hint, quality (0-100),
-   problems[]`. This is both "where are we" and the quality check.
+   usable, problems[]`. This is both "where are we" and the quality check;
+   quality means "how good is this as the first frame of a new clip".
 2. **dice** (Python, no model) — draws, with the scene's own seeded RNG:
    - `kind`: `continue` · `camera` · `cut` · `callback` (weights in settings;
      `callback` only once there are 4+ scenes; never two `cut`s in a row)
@@ -67,9 +68,13 @@ picture. Every later scene runs the whole list.
 6. **frame** — the clip's first frame:
    - `continue`/`camera`: the previous last frame, as is — unless the refresh
      policy says otherwise (`never` · `auto` (default: when the look's quality
-     is under the threshold, default 62) · `every_n` · `always`). A refresh is a
+     is under the threshold, default 70) · `every_n` · `always`). A refresh is a
      FLUX Klein edit of that frame with a fixed "same picture, restored"
      prompt. Both frames are kept so the trace shows before and after.
+   - A frame beyond a touch-up (quality under `refresh.recut_below`, default
+     45, or `usable: false`) turns a `continue`/`camera` scene into a `cut`,
+     even right after a cut, recorded as `draw.forced: "unusable_frame"`; it is
+     painted from the most recent good earlier frames.
    - `cut`/`callback`: FLUX Klein makes a new picture from the image prompt,
      with the chosen earlier frames as reference images (that is how a
      character or place comes back).
@@ -152,7 +157,7 @@ asked and what came back, trimmed), `started_at`, `finished_at`.
   "writing": {"temperature": 0.6},
   "dice": {"continue": 55, "camera": 22, "cut": 13, "callback": 10,
            "subtle": 35, "clear": 45, "bold": 20, "cards": 3},
-  "refresh": {"policy": "auto", "threshold": 62, "every": 4},
+  "refresh": {"policy": "auto", "threshold": 70, "every": 4, "recut_below": 45},
   "style": ""          // appended to every picture and clip prompt
 }
 ```
