@@ -155,6 +155,10 @@ export interface InferenceRequest {
   cover_image_url?: string | null
   /** Human name for the result; blank falls back to the prompt. */
   title?: string
+  /** Lowercase `facet:value` labels (music library; see utils/musicTags). */
+  tags?: string[]
+  /** MUSIC only: the requested tempo. */
+  bpm?: number | null
 
   // List (slim) serializer only
   prompt_preview?: string
@@ -183,12 +187,17 @@ export interface FeaturedItem extends InferenceRequest {
   featured_at: string
 }
 
+/** album = made together (a generation batch); playlist = curated by hand;
+ * collection = untyped (older sets, image collections). */
+export type CollectionKind = 'collection' | 'album' | 'playlist'
+
 // A user-named group of inference requests.
 export interface Collection {
   id: number
   name: string
   slug: string
   description: string
+  kind?: CollectionKind
   visibility: Visibility
   item_count: number
   // Per-modality counts + total music runtime, so list views can decide which

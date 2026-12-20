@@ -238,7 +238,15 @@ class BatchListCreateView(APIView):
             ibody = item.get("body")
             if not isinstance(ibody, dict):
                 return self._bad_item(i, "needs a `body` object")
-            prepared.append((itype, dict(ibody)))
+            ibody = dict(ibody)
+            if "tags" in ibody:
+                from .music_tags import TagError, normalize_tags
+
+                try:
+                    ibody["tags"] = normalize_tags(ibody["tags"])
+                except TagError as e:
+                    return self._bad_item(i, f"has invalid tags: {e}")
+            prepared.append((itype, ibody))
 
         batch = Batch.objects.create(user=request.user, label=body.get("label") or "")
         for itype, ibody in prepared:

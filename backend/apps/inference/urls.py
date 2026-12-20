@@ -34,6 +34,7 @@ from .views import (
     RequestTitleView,
     RequestFeatureView,
     InferenceRequestView,
+    MusicTagFacetsView,
     LeaderboardView,
     MediaAssetView,
     ModelCatalogView,
@@ -64,6 +65,7 @@ app_name = "inference"
 
 urlpatterns = [
     path("requests/", InferenceRequestView.as_view(), name="inference-requests"),
+    path("music/tags/", MusicTagFacetsView.as_view(), name="music-tag-facets"),
     path(
         "requests/all/",
         AllInferenceRequestView.as_view(),

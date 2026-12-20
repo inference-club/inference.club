@@ -8,8 +8,10 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.db import transaction
-from django.db.models import Count, Exists, Max, OuterRef, Prefetch, Q, Sum
-from django.db.models.functions import Coalesce, TruncDate
+from django.db.models import (
+    Case, Count, Exists, IntegerField, Max, OuterRef, Prefetch, Q, Sum, When,
+)
+from django.db.models.functions import Coalesce, Lower, TruncDate
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -29,6 +31,7 @@ from apps.core.permissions import IsFullMember
 
 from .manifest_validator import SERVICE_TYPES
 from .manifest_validator import validate as validate_manifest
+from .music_tags import facet_counts, parse_tag_filter
 from .sharing import unique_collection_slug
 from .models import (
     Bookmark,
@@ -109,6 +112,7 @@ def _annotate_viewer_flags(qs, user):
 
 # Valid inference_type values, used to validate the ?type= query param.
 _INFERENCE_TYPES = {t[0] for t in InferenceRequest.INFERENCE_TYPES}
+_STATUSES = {t[0] for t in InferenceRequest.STATUS_CHOICES}
 
 
 def _apply_request_filters(qs, params, user=None):
@@ -140,13 +144,24 @@ def _apply_request_filters(qs, params, user=None):
     if model:
         qs = qs.filter(model_name=model)
 
+    status_filter = (params.get("status") or "").upper().strip()
+    if status_filter in _STATUSES:
+        qs = qs.filter(status=status_filter)
+
     search = (params.get("search") or "").strip()
     if search:
         qs = qs.filter(
             Q(payload__prompt__icontains=search)
             | Q(title__icontains=search)
             | Q(model_name__icontains=search)
+            | Q(tags__icontains=search)
         )
+
+    # ?tag=family:afro-cuban&tag=instrument:congas (or ?tags=a,b): every tag
+    # must be present (jsonb @>, GIN-indexed).
+    tags = parse_tag_filter(params)
+    if tags:
+        qs = qs.filter(tags__contains=tags)
 
     collection = (params.get("collection") or "").strip()
     if collection:
@@ -159,8 +174,18 @@ def _apply_request_filters(qs, params, user=None):
             id__in=CollectionItem.objects.filter(collection__in=cols).values("request_id")
         )
 
-    if (params.get("sort") or "").lower() in ("popular", "stars"):
+    sort = (params.get("sort") or "").lower()
+    if sort in ("popular", "stars"):
         qs = qs.order_by("-star_count", "-created_on")
+    elif sort == "oldest":
+        qs = qs.order_by("created_on")
+    elif sort == "title":
+        # Untitled rows sort by their prompt, after the titled ones.
+        qs = qs.order_by(
+            Case(When(title="", then=1), default=0, output_field=IntegerField()),
+            Lower("title"),
+            "-created_on",
+        )
     return qs
 
 
@@ -202,6 +227,47 @@ class AllInferenceRequestView(generics.ListAPIView):
         qs = _requests_with_owner().filter(visible_list_q(self.request.user))
         qs = _annotate_viewer_flags(qs, self.request.user)
         return _apply_request_filters(qs, self.request.query_params, self.request.user)
+
+
+class MusicTagFacetsView(APIView):
+    """``GET /api/inference/music/tags/`` (also ``GET /v1/music/tags``) — how
+    many finished songs carry each tag, grouped by facet.
+
+    ``?scope=mine`` (the default when signed in) counts the caller's own
+    songs; ``?scope=all`` counts every song the caller may list (the same
+    visibility rule as the network feed; anonymous callers always get
+    ``all``, which for them is PUBLIC only). ``?tag=`` (repeatable) and
+    ``?search=`` narrow the set first, so the counts become "what else is in
+    here": the facets of a tag page.
+    """
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        user = request.user
+        signed_in = getattr(user, "is_authenticated", False)
+        scope = (request.query_params.get("scope") or "").lower()
+        if scope not in ("mine", "all"):
+            scope = "mine" if signed_in else "all"
+        if scope == "mine" and not signed_in:
+            scope = "all"
+        qs = InferenceRequest.objects.filter(inference_type="MUSIC", status="PROCESSED")
+        qs = qs.filter(user=user) if scope == "mine" else qs.filter(visible_list_q(user))
+        params = request.query_params.copy()
+        params.pop("type", None)
+        params.pop("status", None)
+        params.pop("sort", None)
+        qs = _apply_request_filters(qs, params, user)
+        rows = list(qs.values_list("tags", "audio_seconds"))
+        return Response(
+            {
+                "scope": scope,
+                "selected": parse_tag_filter(request.query_params),
+                "total": len(rows),
+                "total_seconds": round(sum(sec or 0 for _, sec in rows), 1),
+                "facets": facet_counts(tags for tags, _ in rows),
+            }
+        )
 
 
 class RetrieveInferenceRequestView(generics.RetrieveUpdateDestroyAPIView):
@@ -3091,9 +3157,15 @@ class CollectionListCreateView(generics.ListCreateAPIView):
     serializer_class = CollectionSerializer
 
     def get_queryset(self):
-        return _collections_annotated(
-            Collection.objects.filter(user=self.request.user)
-        )
+        qs = Collection.objects.filter(user=self.request.user)
+        # ?kind=album / playlist / collection (comma-separated for several).
+        kinds = [
+            k for k in (self.request.query_params.get("kind") or "").lower().split(",")
+            if k in {c[0] for c in Collection.KIND_CHOICES}
+        ]
+        if kinds:
+            qs = qs.filter(kind__in=kinds)
+        return _collections_annotated(qs)
 
     def create(self, request, *args, **kwargs):
         ser = CollectionWriteSerializer(data=request.data)

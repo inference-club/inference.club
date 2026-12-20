@@ -3,6 +3,7 @@ from django.urls import path
 from .audio_effect_views import AudioEffectsView
 
 from .catalog import CatalogView
+from .views import MusicTagFacetsView
 from .file_views import FileContentView, FileDetailView, FilesView
 from .job_views import (
     BatchDetailView,
@@ -107,6 +108,8 @@ urlpatterns = [
     path("3d/generations/", Mesh3DGenerationsView.as_view()),
     path("music/generations", MusicGenerationsView.as_view(), name="music-generations"),
     path("music/generations/", MusicGenerationsView.as_view()),
+    path("music/tags", MusicTagFacetsView.as_view(), name="music-tags"),
+    path("music/tags/", MusicTagFacetsView.as_view()),
     path("videos/generations", VideoGenerationsView.as_view(), name="videos-generations"),
     path("videos/generations/", VideoGenerationsView.as_view()),
     path("videos/compose", ComposeView.as_view(), name="videos-compose"),

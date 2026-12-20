@@ -171,8 +171,17 @@ def enqueue_job(
         if existing is not None:
             return existing
 
+    # Library metadata carried in the stored payload (music: title + tags) is
+    # also set on the row at once, so a queued song is named and filterable
+    # before it renders. Tags were validated by the submitting view.
+    meta = payload if isinstance(payload, dict) else {}
+    title = " ".join(str(meta.get("title") or "").split())[:160]
+    tags = meta.get("tags") if isinstance(meta.get("tags"), list) else []
+
     job = InferenceRequest.objects.create(
         user=user,
+        title=title,
+        tags=tags,
         model_name=model_name or (payload or {}).get("model") or "",
         inference_type=inference_type,
         payload=payload,

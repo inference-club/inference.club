@@ -109,7 +109,19 @@ export async function resolveRoutes(
   } catch {
     /* leave null */
   }
+  // A seeded, tagged song (seed_design_data's music library).
+  let musicId: string | null = null
+  try {
+    const res = await api.get(`${API}/api/inference/requests/?type=MUSIC&status=PROCESSED&tag=family:afro-cuban`)
+    if (res.ok()) {
+      const first = (await res.json())?.results?.[0]
+      musicId = first?.id != null ? String(first.id) : null
+    }
+  } catch {
+    /* leave null */
+  }
   const extra: Record<string, string | null> = {
+    ':musicId': musicId,
     ':artifactId': artifactId,
     ':reimagineId': reimagineId,
     ':artifactBlock': artifactBlock,

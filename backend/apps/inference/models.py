@@ -2,6 +2,7 @@ import secrets
 from datetime import timedelta
 
 from django.conf import settings
+from django.contrib.postgres.indexes import GinIndex
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
@@ -960,10 +961,15 @@ class InferenceRequest(BaseModel):
     # featured), null = not. The showcase pulls the most recently featured
     # PUBLIC request per inference_type; only staff may toggle it.
     featured_at = models.DateTimeField(null=True, blank=True, db_index=True)
+    # Lowercase ``facet:value`` labels (music: kind/family/style/region/
+    # instrument/mood/meter). Validated in music_tags.normalize_tags; a GIN
+    # index backs the ``tags__contains`` filter behind tag pages.
+    tags = models.JSONField(default=list, blank=True)
 
     class Meta:
         ordering = ["-created_on"]
         indexes = [
+            GinIndex(fields=["tags"], name="ir_tags_gin"),
             models.Index(fields=["user", "status", "created_on"]),
             # Powers the leaderboard's time-windowed token aggregation.
             models.Index(fields=["created_on"], name="ir_created_on_idx"),
@@ -1432,9 +1438,25 @@ class Collection(BaseModel):
         on_delete=models.CASCADE,
         related_name="collections",
     )
+    # What the collection is, for the media libraries: an ``album`` is a set
+    # made together (one generation batch, e.g. one family of the rhythm
+    # atlas); a ``playlist`` is curated by hand; ``collection`` is the
+    # untyped default every older collection (and every image set) keeps.
+    KIND_COLLECTION = "collection"
+    KIND_ALBUM = "album"
+    KIND_PLAYLIST = "playlist"
+    KIND_CHOICES = (
+        (KIND_COLLECTION, "Collection"),
+        (KIND_ALBUM, "Album"),
+        (KIND_PLAYLIST, "Playlist"),
+    )
+
     name = models.CharField(max_length=120)
     slug = models.SlugField(max_length=140)
     description = models.TextField(blank=True, default="")
+    kind = models.CharField(
+        max_length=12, choices=KIND_CHOICES, default=KIND_COLLECTION, db_index=True
+    )
     visibility = models.CharField(
         max_length=12, choices=VISIBILITY_CHOICES, default=DEFAULT_VISIBILITY
     )

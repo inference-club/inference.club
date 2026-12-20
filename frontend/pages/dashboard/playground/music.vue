@@ -9,9 +9,11 @@ import {
   useMusicAssist, ASSIST_PRESETS, type SongIdea,
 } from '@/composables/useMusicAssist'
 import type { ModelInfo } from '@/composables/usePlayground'
+import { normalizeTag } from '@/utils/musicTags'
 
 definePageMeta({ layout: 'app', requireAuth: true, gateTitleKey: 'dashboard.items.musicGeneration' })
 
+const { t } = useI18n()
 const { listMusicModels, generate } = useMusicGeneration()
 const { listChatModels, composeIdeas } = useMusicAssist()
 const prefill = usePlaygroundPrefill()
@@ -80,6 +82,20 @@ const randomizeSeed = ref(true)
 const seed = ref(0)
 const bpm = ref('')
 const keyScale = ref('')
+// Library metadata: a name and facet:value tags, kept on the song.
+const songTitle = ref('')
+const tagsText = ref('')
+const parsedTags = computed(() => {
+  const out: string[] = []
+  for (const raw of tagsText.value.split(/[,\n]/)) {
+    const tag = raw.trim() ? normalizeTag(raw) : null
+    if (tag && !out.includes(tag)) out.push(tag)
+  }
+  return out
+})
+const badTags = computed(() =>
+  tagsText.value.split(/[,\n]/).map((x) => x.trim()).filter((x) => x && !normalizeTag(x)),
+)
 
 // --- run state -------------------------------------------------------------
 const running = ref(false)
@@ -115,6 +131,8 @@ const run = async () => {
         audio_format: format.value,
         bpm: num(bpm.value),
         key_scale: keyScale.value.trim() || undefined,
+        title: songTitle.value.trim() || undefined,
+        tags: parsedTags.value,
       },
       controller.signal,
     )
@@ -152,6 +170,8 @@ const onQueue = (count: number) => {
       audio_format: format.value,
       bpm: num(bpm.value),
       key_scale: keyScale.value.trim() || undefined,
+      title: songTitle.value.trim() || undefined,
+      tags: parsedTags.value.length ? parsedTags.value : undefined,
     },
     count,
     'song',
@@ -175,6 +195,8 @@ const applyPrefill = () => {
   if (typeof p.seed === 'number') seed.value = p.seed
   if (p.bpm != null) bpm.value = String(p.bpm)
   if (typeof p.key_scale === 'string') keyScale.value = p.key_scale
+  if (typeof p.title === 'string') songTitle.value = p.title
+  if (Array.isArray(p.tags)) tagsText.value = (p.tags as string[]).join(', ')
   if (typeof p.model === 'string' && models.value.some((m) => m.id === p.model)) model.value = p.model
 }
 
@@ -361,6 +383,36 @@ onBeforeUnmount(() => {
               placeholder="e.g. dreamy lo-fi hip-hop with mellow piano, soft vinyl crackle, 80 BPM"
               class="mt-1 resize-none text-sm"
             />
+          </div>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div class="min-w-0">
+              <Label for="song-title" class="text-xs text-muted-foreground">{{ t('music.playground.title') }}</Label>
+              <Input
+                id="song-title"
+                v-model="songTitle"
+                maxlength="160"
+                :placeholder="t('music.playground.titlePlaceholder')"
+                class="mt-1 h-9 text-sm"
+                data-testid="song-title"
+              />
+            </div>
+            <div class="min-w-0">
+              <Label for="song-tags" class="text-xs text-muted-foreground">{{ t('music.playground.tags') }}</Label>
+              <Input
+                id="song-tags"
+                v-model="tagsText"
+                :placeholder="t('music.playground.tagsPlaceholder')"
+                class="mt-1 h-9 font-mono text-xs"
+                autocapitalize="off"
+                data-testid="song-tags"
+              />
+              <p class="mt-1 text-[11px]" :class="badTags.length ? 'text-destructive' : 'text-muted-foreground'">
+                {{ badTags.length ? t('music.playground.badTags', { tags: badTags.join(', ') }) : t('music.playground.tagsHint') }}
+              </p>
+            </div>
+          </div>
+          <div v-if="parsedTags.length" class="flex flex-wrap gap-1.5">
+            <MusicTagChip v-for="tag in parsedTags" :key="tag" :tag="tag" :to="false" size="sm" show-facet />
           </div>
           <div>
             <Label class="text-xs text-muted-foreground">Lyrics (optional)</Label>
