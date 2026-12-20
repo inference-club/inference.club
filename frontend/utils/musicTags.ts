@@ -46,7 +46,8 @@ export function normalizeTag(raw: string): string | null {
   return `${facet}:${v}`
 }
 
-const capitalize = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s)
+const ACRONYMS = new Set(['usa', 'uk', 'uae', 'drc'])
+const capitalize = (s: string) => (ACRONYMS.has(s) ? s.toUpperCase() : s ? s[0].toUpperCase() + s.slice(1) : s)
 
 /** Human form of a tag value. Places and families are proper nouns
  * ("West African"), meters read as fractions ("6/8"), the rest as words. */
