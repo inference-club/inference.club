@@ -36,7 +36,8 @@ US, RS = "\x1f", "\x1e"
 
 def utc(iso: str) -> str:
     """Normalise a git ISO date to UTC 'Z' (no committer timezone in a public file)."""
-    dt = datetime.fromisoformat(iso).astimezone(timezone.utc).replace(microsecond=0)
+    # git prints a bare 'Z' for UTC commits; Python < 3.11 cannot parse that.
+    dt = datetime.fromisoformat(iso.strip().replace('Z', '+00:00')).astimezone(timezone.utc).replace(microsecond=0)
     return dt.isoformat().replace("+00:00", "Z")
 
 
@@ -130,8 +131,8 @@ def main() -> int:
     args = parser.parse_args()
     try:
         info = build_info(args.limit)
-    except (OSError, subprocess.CalledProcessError) as exc:
-        print(f"build_info: git unavailable, nothing written ({exc})", file=sys.stderr)
+    except Exception as exc:  # noqa: BLE001 - metadata must never break a build
+        print(f"build_info: nothing written ({type(exc).__name__}: {exc})", file=sys.stderr)
         return 1
     args.output.write_text(json.dumps(info, indent=1) + "\n")
     print(
