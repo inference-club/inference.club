@@ -87,6 +87,9 @@ class Club:
                     say(f"    busy, waiting {wait}s")
                     time.sleep(wait)
                     continue
+                if e.code in (502, 503, 504) and attempt < 5:  # the server is restarting
+                    time.sleep(15)
+                    continue
                 raise RuntimeError(f"{method} {path} -> {e.code}: {detail!r}") from None
             except OSError as e:  # URLError, timeouts, and resets while the server restarts
                 if attempt < 3:
