@@ -140,6 +140,7 @@
       "imageTo3d": "画像から3D",
       "videoGeneration": "動画生成",
       "imageToVideo": "画像 → 動画",
+      "endless": "エンドレス",
       "textToSpeech": "テキスト読み上げ",
       "voiceCloning": "ボイスクローン",
       "audioEnhance": "音声強調",
@@ -816,6 +817,298 @@
       "stray": "カットした余計な音",
       "score": "平均スコア",
       "lexicon": "使用した読み方"
+    }
+  },
+  "endless": {
+    "title": "エンドレス",
+    "subtitle": "テーマとシーン数を決めたら、あとは任せてください。各クリップは前のクリップの最後のフレームから始まり、モデルが次の展開を何案も出し、どの案に進むかはサイコロが決めます。",
+    "playgroundHint": "シーンが次々と自動で続いていく動画",
+    "untitled": "無題",
+    "back": "すべての実行",
+    "notFound": "この実行は存在しないか、あなたのものではありません。",
+    "yours": "あなたの実行",
+    "refreshing": "実行中のあいだ自動更新しています",
+    "rename": "名前を変更",
+    "seed": "シード {n}",
+    "sceneN": "シーン {n}",
+    "form": {
+      "brief": "どんな動画にしますか？",
+      "briefPlaceholder": "灯台が自動化される前夜、灯台守の最後の夜。霧、猫、だんだん大きくなる波の音…",
+      "title": "タイトル（任意）",
+      "titlePlaceholder": "空欄なら自動で付けます",
+      "scenes": "シーン数",
+      "start": "開始画像（任意）：",
+      "upload": "アップロード",
+      "library": "自分の画像から",
+      "startPicked": "この画像から始めます",
+      "startClear": "開始画像を外す",
+      "underTheHood": "詳細設定",
+      "go": "{n} シーンを開始"
+    },
+    "how": {
+      "look": {
+        "title": "見る",
+        "body": "ビジョンモデルが最後のフレームを読み取り、何が写っているか、画質がまだ保たれているかを確かめます。"
+      },
+      "dice": {
+        "title": "振る",
+        "body": "サイコロが展開の種類を決めてカードを配り、高温のモデルが多くの案を出し、サイコロがひとつを選びます。"
+      },
+      "film": {
+        "title": "撮る",
+        "body": "選ばれた案をプロンプトにして、動画モデルがそのフレームから撮影します。"
+      },
+      "again": {
+        "title": "繰り返す",
+        "body": "新しいクリップの最後のフレームが次のシーンの始まりになり、全シーンがそろうまで続きます。"
+      }
+    },
+    "empty": {
+      "title": "まだ実行はありません",
+      "body": "上から始めて、あとで戻ってきてください。実行は順番待ちするので、寝る前にいくつか仕込めます。アイデアが欲しければ、こちらをどうぞ："
+    },
+    "examples": {
+      "lighthouse": "灯台が自動化される前夜、霧が立ちこめる中の灯台守の最後の夜",
+      "market": "雨の夜市を、一匹の野良犬の目線で",
+      "forest": "森の小川を海へと流れていく紙の舟"
+    },
+    "card": {
+      "scenes": "{done} / {total} シーン",
+      "film": "映画"
+    },
+    "status": {
+      "queued": "待機中",
+      "running": "実行中",
+      "paused": "一時停止",
+      "stopped": "停止",
+      "done": "完了",
+      "error": "エラー"
+    },
+    "sceneStatus": {
+      "pending": "待機中",
+      "running": "作成中",
+      "done": "完了",
+      "failed": "失敗"
+    },
+    "step": {
+      "look": "観察",
+      "ideate": "アイデア",
+      "write": "執筆",
+      "frame": "フレーム",
+      "refresh": "修復",
+      "film": "撮影",
+      "last_frame": "最終フレーム"
+    },
+    "stepState": {
+      "pending": "待機中",
+      "running": "実行中",
+      "done": "完了",
+      "failed": "失敗"
+    },
+    "kind": {
+      "continue": {
+        "label": "継続",
+        "hint": "同じショットのまま動きが続きます"
+      },
+      "camera": {
+        "label": "カメラ",
+        "hint": "同じ瞬間を、カメラが動くか角度を変えて映します"
+      },
+      "cut": {
+        "label": "カット",
+        "hint": "新しく作った画像から別のショットへ"
+      },
+      "callback": {
+        "label": "回帰",
+        "hint": "以前のシーンの場所や人物が戻ってきます"
+      }
+    },
+    "boldness": {
+      "subtle": "控えめ",
+      "clear": "はっきり",
+      "bold": "大胆"
+    },
+    "frameSource": {
+      "generated": "生成した画像",
+      "carried": "引き継いだフレーム",
+      "refreshed": "修復したフレーム",
+      "cut": "新しい画像"
+    },
+    "look": {
+      "subject": "被写体",
+      "setting": "場所",
+      "camera": "カメラ",
+      "light": "光",
+      "mood": "雰囲気",
+      "motion_hint": "動き"
+    },
+    "visibility": {
+      "PUBLIC": "公開",
+      "UNLISTED": "限定公開（リンクのみ）",
+      "PRIVATE": "メンバーのみ",
+      "SECRET": "自分のみ"
+    },
+    "player": {
+      "label": "エンドレスのプレーヤー。スペースで再生・一時停止、矢印キーでシーンを移動します。",
+      "firstOnWay": "最初のクリップを作成中です。できしだいここで再生されます。",
+      "noClips": "まだクリップはありません。",
+      "waiting": "次のシーンを作成中",
+      "moreComing": "続くシーンを作成中です",
+      "play": "再生",
+      "pause": "一時停止",
+      "prev": "前のシーン",
+      "next": "次のシーン",
+      "scrubber": "シーン",
+      "view": "再生するもの",
+      "film": "映画",
+      "scenes": "シーン",
+      "captions": "字幕",
+      "mute": "ミュート",
+      "unmute": "ミュート解除",
+      "fullscreen": "全画面"
+    },
+    "strip": {
+      "title": "シーン",
+      "label": "この実行のシーン",
+      "follow": "再生に合わせる"
+    },
+    "trace": {
+      "title": "このシーンの作り方",
+      "empty": "シーンはできあがるたびにここに表示されます。",
+      "playScene": "このシーンを再生",
+      "noBeat": "まだ展開は選ばれていません。",
+      "look": "モデルが見たもの",
+      "lookedAt": "見たフレーム",
+      "noLook": "まだ見ていません。",
+      "noLookFirst": "最初のシーンは説明文から始まるため、見るものはありませんでした。",
+      "quality": "画質",
+      "threshold": "{n} 未満で修復",
+      "dice": "サイコロ",
+      "noDice": "まだ振っていません。",
+      "kind": "種類",
+      "boldness": "大胆さ",
+      "draw": "抽選",
+      "pickedOf": "{total} 案中 {n} 番目",
+      "seed": "シード",
+      "references": "再利用したフレーム",
+      "cards": "配られたカード",
+      "rawDraw": "すべての抽選",
+      "options": "候補のアイデア（{n}）",
+      "noOptions": "まだアイデアはありません。",
+      "picked": "サイコロが選択",
+      "frames": "フレーム",
+      "before": "修復前",
+      "after": "修復後",
+      "refreshedNote": "引き継いだフレームがぼやけてきたため、撮影前に修復しました。",
+      "start": "最初のフレーム",
+      "last": "最後のフレーム",
+      "prompts": "プロンプト",
+      "noPrompts": "まだ書かれていません。",
+      "videoPrompt": "動画プロンプト",
+      "imagePrompt": "画像プロンプト",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "steps": "ステップ",
+      "noSteps": "まだステップはありません。",
+      "attempt": "{n} 回目",
+      "local": "ワーカー上で実行",
+      "seconds": "{n} 秒",
+      "openRequest": "リクエスト",
+      "detail": "依頼した内容と返ってきた内容"
+    },
+    "controls": {
+      "pause": "一時停止",
+      "resume": "再開",
+      "stop": "停止",
+      "pausedHint": "一時停止中です。実行中のステップが終わると、そのまま待機します。",
+      "addScenes": "シーンを追加",
+      "add": "{n} 件追加",
+      "steer": "方向づけ",
+      "steerHint": "次のシーン以降のアイデアに反映されるメモです。例：「街をもっと近くに」。",
+      "steerPlaceholder": "何を増やしますか？ 減らしますか？",
+      "send": "メモを送信",
+      "fromScene": "シーン {n} から",
+      "film": "映画",
+      "filmHint": "完成したクリップを一本の動画につなぎます。曲を重ねることもできます。",
+      "filmReady": "映画ができました。新しいシーンを入れたり曲を変えたりするには、もう一度つなぎ直してください。",
+      "pickSong": "曲を追加",
+      "noSong": "曲なし",
+      "assemble": "映画をつなぐ",
+      "reassemble": "もう一度つなぐ",
+      "assembling": "つないでいます…",
+      "download": "映画をダウンロード",
+      "visibility": "公開範囲",
+      "delete": "削除",
+      "deleteTitle": "この実行を削除しますか？",
+      "deleteBody": "実行とその記録が削除されます。画像、クリップ、リクエストはライブラリに残ります。",
+      "deleteConfirm": "実行を削除",
+      "cancel": "キャンセル",
+      "log": "これまでの経過（{n}）"
+    },
+    "toast": {
+      "paused": "現在のステップのあとで一時停止します",
+      "resumed": "再開しました",
+      "stopped": "現在のステップのあとで停止します",
+      "extended": "{n} シーンを追加しました",
+      "steered": "メモを追加しました。次のシーンから反映されます",
+      "assembling": "映画をつないでいます",
+      "saved": "保存しました"
+    },
+    "errors": {
+      "start": "実行を開始できませんでした。",
+      "action": "うまくいきませんでした。",
+      "delete": "実行を削除できませんでした。",
+      "upload": "画像をアップロードできませんでした。",
+      "notImage": "画像ではありません。"
+    },
+    "settings": {
+      "models": "モデル",
+      "model": {
+        "language": "アイデアと執筆",
+        "vision": "観察",
+        "image": "画像",
+        "video": "動画"
+      },
+      "auto": "自動（最初に使えるもの）",
+      "clip": "クリップ",
+      "seconds": "クリップの秒数",
+      "size": "サイズ",
+      "fps": "フレームレート",
+      "quality": "画質",
+      "qualityFast": "高速",
+      "qualityHq": "高画質",
+      "steps": "ステップ数",
+      "guidance": "ガイダンス",
+      "imageStrength": "フレームの強さ",
+      "default": "既定",
+      "seed": "実行のシード",
+      "random": "ランダム",
+      "negative": "すべてのクリップで避けるもの",
+      "negativeHint": "例：文字、透かし、ぼやけ",
+      "ideas": "アイデア",
+      "ideasHint": "シーンごとに出す案の数と、その突飛さ。選ばれた案は執筆役がプロンプトにします。",
+      "ideaCount": "シーンごとの案の数",
+      "ideaTemperature": "アイデアの温度",
+      "topP": "Top p",
+      "writingTemperature": "執筆の温度",
+      "dice": "サイコロ",
+      "diceHint": "各シーンの展開の種類、大胆さの重みと、配るカードの枚数。",
+      "cards": "カード",
+      "refresh": "フレームの修復",
+      "refreshHint": "引き継いだフレームは少しずつ細部が失われます。修復すると、撮影前にフレームを整えます。",
+      "policy": "タイミング",
+      "policies": {
+        "never": "しない",
+        "auto": "フレームの評価が低いとき",
+        "every_n": "数シーンごと",
+        "always": "毎シーン"
+      },
+      "threshold": "この点数未満",
+      "every": "N シーンごと",
+      "style": "スタイル",
+      "styleHint": "すべての画像・クリップのプロンプトに追加されます。",
+      "stylePlaceholder": "例：35mm フィルム、やわらかな粒子、落ち着いた色",
+      "reset": "既定に戻す"
     }
   },
   "lightbox": {

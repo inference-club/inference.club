@@ -4149,11 +4149,54 @@ def _retry_save_output_audio(ir, audio, out_ct, ext, seconds):
     return asset
 
 
+def _inline_stored_images(body, user):
+    """Turn stored image parts back into something a model server can read.
+
+    A stored chat payload keeps images as ``{"type": "image_url", "image_url":
+    {"url": "/api/inference/assets/<id>/"}, "asset_id": "<id>"}`` (see
+    ``_slim_payload_for_storage``): no base64 in the database, but also not a
+    URL the model server can fetch. Replays (retries, async jobs such as the
+    Endless "look" step) read each referenced asset and send it inline again,
+    and drop the ``asset_id`` key vLLM would reject. Changes ``body`` in place
+    (its ``messages`` list is replaced, the stored payload is untouched)."""
+    import base64
+
+    from .models import MediaAsset  # noqa: F811
+
+    msgs = body.get("messages")
+    if not isinstance(msgs, list):
+        return
+    out = []
+    for m in msgs:
+        content = m.get("content") if isinstance(m, dict) else None
+        if not isinstance(content, list) or not any(
+            isinstance(p, dict) and "asset_id" in p for p in content
+        ):
+            out.append(m)
+            continue
+        parts = []
+        for p in content:
+            if isinstance(p, dict) and "asset_id" in p:
+                aid = p.get("asset_id")
+                p = {k: v for k, v in p.items() if k != "asset_id"}
+                if p.get("type") == "image_url" and aid:
+                    a = MediaAsset.objects.filter(public_id=aid).first()
+                    if a is not None and a.file and a.is_visible_to(user):
+                        with a.file.open("rb") as fh:
+                            raw = base64.b64encode(fh.read()).decode("ascii")
+                        p = {"type": "image_url",
+                             "image_url": {"url": f"data:{a.content_type or 'image/png'};base64,{raw}"}}
+            parts.append(p)
+        out.append({**m, "content": parts})
+    body["messages"] = out
+
+
 def _rerun_llm(ir, provider_model):
     provider = provider_model.provider
     body = dict(ir.payload or {})
     body["model"] = provider_model.name or body.get("model") or ir.model_name
     body["stream"] = False  # retries are always buffered
+    _inline_stored_images(body, ir.user)
     path = "/chat/completions" if "messages" in body else "/completions"
     started = time.monotonic()
     try:
@@ -4400,7 +4443,8 @@ def _rerun_enhance(ir, provider_model):
 def _rerun_image(ir, provider_model):
     provider = provider_model.provider
     p = ir.payload or {}
-    requested_format = p.get("response_format") or "url"
+    if p.get("edit"):
+        return _rerun_image_edit(ir, provider_model)
     forward = {
         "model": provider_model.name or p.get("model") or ir.model_name,
         "prompt": p.get("prompt") or "",
@@ -4423,6 +4467,56 @@ def _rerun_image(ir, provider_model):
         return _retry_store_exc(ir, started, e)
     if not upstream.ok:
         return _retry_store_upstream_error(ir, started, upstream)
+    return _rerun_image_store(ir, provider, upstream, started)
+
+
+def _rerun_image_edit(ir, provider_model):
+    """Replay an image edit from its stored sources: every INPUT_IMAGE on the
+    request, oldest first (the first stays the primary image), sent as
+    multipart like ``ImageEditsView``. This is what lets an async job (Endless
+    frame refreshes and reference-guided cuts) or a retry run an edit."""
+    from .models import MediaAsset  # noqa: F811
+
+    provider = provider_model.provider
+    p = ir.payload or {}
+    sources = []
+    for a in ir.assets.filter(kind=MediaAsset.INPUT_IMAGE).order_by("created_on", "id"):
+        try:
+            with a.file.open("rb") as fh:
+                sources.append((a.file.name.rsplit("/", 1)[-1] or "image.png", fh.read(),
+                                a.content_type or "image/png"))
+        except Exception as e:
+            logger.warning("retry: reading edit source failed: %s", e)
+    if not sources:
+        return _retry_simple_fail(
+            ir, "The source image(s) for this edit weren't stored, so it can't be run again."
+        )
+    sources = sources[:ImageEditsView.MAX_INPUT_IMAGES]
+    field = "image" if len(sources) == 1 else "image[]"
+    files = [(field, (name, data, ctype)) for name, data, ctype in sources]
+    data_fields = [("prompt", p.get("prompt") or ""), ("response_format", "b64_json"),
+                   ("model", provider_model.name or p.get("model") or ir.model_name)]
+    for key in ("size", "n"):
+        if p.get(key) not in (None, ""):
+            data_fields.append((key, str(p[key])))
+    for key, v in _image_extras(p).items():
+        data_fields.append((key, str(v)))
+    started = time.monotonic()
+    try:
+        upstream = requests.post(
+            _retry_endpoint(provider, "/images/edits"), files=files, data=data_fields,
+            timeout=UPSTREAM_TIMEOUT_SECONDS, verify=False, proxies=_tailnet_proxies(),
+        )
+    except requests.RequestException as e:
+        return _retry_store_exc(ir, started, e)
+    if not upstream.ok:
+        return _retry_store_upstream_error(ir, started, upstream)
+    return _rerun_image_store(ir, provider, upstream, started)
+
+
+def _rerun_image_store(ir, provider, upstream, started):
+    """Store a replayed image request's outputs and finalize the row."""
+    p = ir.payload or {}
     try:
         payload = upstream.json()
     except ValueError:
@@ -4615,6 +4709,8 @@ def _rerun_video(ir, provider_model):
         if src is not None and src.is_visible_to(ir.user):
             with src.file.open("rb") as fh:
                 forward["image"] = f"data:{src.content_type or 'image/png'};base64,{base64.b64encode(fh.read()).decode('ascii')}"
+            if p.get("image_strength") is not None:
+                forward["image_strength"] = p["image_strength"]
             input_assets.append(src)
     started = time.monotonic()
     try:

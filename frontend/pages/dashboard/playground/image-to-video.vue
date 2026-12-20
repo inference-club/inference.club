@@ -2,13 +2,14 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import {
-  Check, Clapperboard, Film, ImageIcon, ImagePlus, Loader2, Pencil, RefreshCw,
+  Check, Clapperboard, Film, ImageIcon, ImagePlus, Infinity as InfinityIcon, Loader2, Pencil, RefreshCw,
   Sparkles, Square, Upload, Wand2, X,
 } from 'lucide-vue-next'
 import { useImageToVideo } from '@/composables/useImageToVideo'
 import type { ModelInfo } from '@/composables/usePlayground'
 
 definePageMeta({ layout: 'app', requireAuth: true, gateTitleKey: 'dashboard.items.imageToVideo' })
+const { t } = useI18n()
 
 const { listModels, generateImage, suggestPrompts, generateVideo } = useImageToVideo()
 
@@ -274,13 +275,20 @@ onBeforeUnmount(() => {
 <template>
   <div class="mx-auto w-full max-w-4xl px-3 sm:px-6 py-6 space-y-6">
     <!-- Header -->
-    <div>
-      <h1 class="text-2xl font-bold flex items-center gap-2">
-        <Clapperboard class="h-6 w-6" /> Image → Video
-      </h1>
-      <p class="text-sm text-muted-foreground mt-1">
-        Make a first frame, let the AI pitch funny continuations, then render a short video — all in one guided flow.
-      </p>
+    <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="min-w-0">
+        <h1 class="text-2xl font-bold flex items-center gap-2">
+          <Clapperboard class="h-6 w-6" /> Image → Video
+        </h1>
+        <p class="text-sm text-muted-foreground mt-1">
+          Make a first frame, let the AI pitch funny continuations, then render a short video — all in one guided flow.
+        </p>
+      </div>
+      <Button variant="ghost" size="sm" class="gap-1.5" as-child :title="t('endless.playgroundHint')">
+        <NuxtLink to="/dashboard/endless">
+          <InfinityIcon class="size-4" /> {{ t('endless.title') }}
+        </NuxtLink>
+      </Button>
     </div>
 
     <div v-if="modelsError" class="p-3 bg-muted text-muted-foreground rounded text-sm">

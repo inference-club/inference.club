@@ -201,6 +201,49 @@ TOOLS = [
         "inputSchema": _obj({"run_id": _S}, ["run_id"]),
         "annotations": {"readOnlyHint": True},
     },
+    # --- Endless (PRD 26): a long video that continues itself ---
+    {
+        "name": "endless_start",
+        "description": "Start an Endless video: the club makes a clip, looks at its last "
+                       "frame, decides what happens next and continues from it, scene after "
+                       "scene (about 5 s each, a few minutes per scene). Runs for hours on the "
+                       "server; one run per account at a time, others queue. Returns the run id.",
+        "inputSchema": _obj({
+            "brief": {**_S, "description": "What the video is about."},
+            "scenes": {**_I, "minimum": 1, "maximum": 500, "description": "Default 12."},
+            "title": _S,
+            "start_image": {**_S, "description": "Optional first frame: asset:<id> of an image."},
+            "seed": {**_I, "description": "Fixes every dice draw (same seed, same choices)."},
+            "settings": {"type": "object", "description": "Optional overrides; see GET "
+                         "/v1/endless/defaults (e.g. {\"style\": \"35mm film\"})."},
+        }, ["brief"]),
+    },
+    {
+        "name": "endless_status",
+        "description": "One Endless run's progress (scenes with their beats, clips and "
+                       "frame quality), or, without run_id, your runs.",
+        "inputSchema": _obj({"run_id": _S}),
+        "annotations": {"readOnlyHint": True},
+    },
+    {
+        "name": "endless_steer",
+        "description": "Give a running Endless video a director's note (e.g. 'bring the city "
+                       "closer'); it applies from the next ideas step on.",
+        "inputSchema": _obj({"run_id": _S, "text": _S}, ["run_id", "text"]),
+    },
+    {
+        "name": "endless_extend",
+        "description": "Add scenes to an Endless run; a finished or stopped run carries on.",
+        "inputSchema": _obj({"run_id": _S, "scenes": {**_I, "minimum": 1, "maximum": 500}},
+                            ["run_id", "scenes"]),
+    },
+    {
+        "name": "endless_assemble",
+        "description": "Join an Endless run's finished clips into one MP4, optionally over a "
+                       "song from the library (asset:<id>). Takes a minute; read film_url "
+                       "with endless_status.",
+        "inputSchema": _obj({"run_id": _S, "music": _S}, ["run_id"]),
+    },
 ] + CONTROL_TOOLS
 _TOOL_NAMES = {t["name"] for t in TOOLS}
 
@@ -475,7 +518,70 @@ def _tool_get_workflow_run(outer, args):
     return {"run_id": rid, "status": data.get("status"), "steps": steps}
 
 
+def _endless_id(args):
+    rid = str(args.get("run_id") or "").strip()
+    if not rid or "/" in rid:
+        raise ToolError("run_id must be the id endless_start returned.")
+    return rid
+
+
+def _endless_brief(run):
+    """A compact view of a run for an agent's context."""
+    out = {k: run.get(k) for k in ("id", "title", "status", "target_scenes", "scenes_done",
+                                   "seconds", "current", "error", "film_url", "cover_url")}
+    if "scenes" in run:
+        out["scenes"] = [{
+            "index": s.get("index"), "status": s.get("status"), "kind": s.get("kind"),
+            "beat": s.get("beat"), "quality": (s.get("look") or {}).get("quality"),
+            "frame_source": s.get("frame_source"),
+            "clip_url": (s.get("clip") or {}).get("url"), "error": s.get("error") or None,
+        } for s in run["scenes"]]
+        out["notes"] = [n.get("text") for n in run.get("notes") or []]
+    out["summary"] = (f"'{run.get('title')}' is {run.get('status')}: "
+                      f"{run.get('scenes_done')} of {run.get('target_scenes')} scenes done.")
+    return out
+
+
+def _tool_endless_start(outer, args):
+    body = {k: args[k] for k in ("brief", "scenes", "title", "start_image", "seed", "settings")
+            if args.get(k) is not None}
+    code, data, _ = _internal(outer, "POST", "/v1/endless", body)
+    if code != 201:
+        raise ToolError(_err_text(code, data))
+    out = _endless_brief(data)
+    out["hint"] = ("It runs on the server for a long time. Check it with endless_status; "
+                   "steer it with endless_steer.")
+    return out
+
+
+def _tool_endless_status(outer, args):
+    if not args.get("run_id"):
+        code, data, _ = _internal(outer, "GET", "/v1/endless", query={"limit": "20"})
+        if code != 200:
+            raise ToolError(_err_text(code, data))
+        return {"runs": [_endless_brief(r) for r in (data or {}).get("data") or []]}
+    code, data, _ = _internal(outer, "GET", f"/v1/endless/{_endless_id(args)}")
+    if code != 200:
+        raise ToolError(_err_text(code, data))
+    return _endless_brief(data)
+
+
+def _endless_action(action, keys):
+    def handler(outer, args):
+        body = {k: args[k] for k in keys if args.get(k) is not None}
+        code, data, _ = _internal(outer, "POST", f"/v1/endless/{_endless_id(args)}/{action}", body)
+        if code not in (200, 202):
+            raise ToolError(_err_text(code, data))
+        return _endless_brief(data)
+    return handler
+
+
 _HANDLERS = {
+    "endless_start": _tool_endless_start,
+    "endless_status": _tool_endless_status,
+    "endless_steer": _endless_action("steer", ("text",)),
+    "endless_extend": _endless_action("extend", ("scenes",)),
+    "endless_assemble": _endless_action("assemble", ("music",)),
     "list_models": _tool_list_models,
     "get_capacity": _tool_get_capacity,
     "chat": _tool_chat,

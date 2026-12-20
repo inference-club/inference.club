@@ -140,6 +140,7 @@
       "imageTo3d": "이미지를 3D로",
       "videoGeneration": "동영상 생성",
       "imageToVideo": "이미지 → 동영상",
+      "endless": "엔드리스",
       "textToSpeech": "텍스트 음성 변환",
       "voiceCloning": "음성 복제",
       "audioEnhance": "오디오 향상",
@@ -816,6 +817,298 @@
       "stray": "자른 잡음",
       "score": "평균 점수",
       "lexicon": "사용한 발음"
+    }
+  },
+  "endless": {
+    "title": "엔드리스",
+    "subtitle": "무엇에 관한 영상인지와 장면 수만 정하고 맡겨 두세요. 각 클립은 이전 클립의 마지막 프레임에서 시작하고, 모델이 다음 전개를 여러 개 제안하면 주사위가 그중 하나를 고릅니다.",
+    "playgroundHint": "장면이 끝없이 저절로 이어지는 영상",
+    "untitled": "제목 없음",
+    "back": "모든 실행",
+    "notFound": "이 실행이 없거나 내 실행이 아닙니다.",
+    "yours": "내 실행",
+    "refreshing": "실행 중인 동안 자동으로 새로 고칩니다",
+    "rename": "이름 바꾸기",
+    "seed": "시드 {n}",
+    "sceneN": "장면 {n}",
+    "form": {
+      "brief": "어떤 영상인가요?",
+      "briefPlaceholder": "등대가 자동화되기 전날, 등대지기의 마지막 밤. 안개, 고양이, 점점 커지는 파도 소리…",
+      "title": "제목 (선택)",
+      "titlePlaceholder": "비워 두면 알아서 지어 드려요",
+      "scenes": "장면 수",
+      "start": "시작 이미지 (선택):",
+      "upload": "업로드",
+      "library": "내 이미지에서",
+      "startPicked": "이 이미지에서 시작합니다",
+      "startClear": "시작 이미지 빼기",
+      "underTheHood": "세부 설정",
+      "go": "{n}개 장면 시작"
+    },
+    "how": {
+      "look": {
+        "title": "보기",
+        "body": "비전 모델이 마지막 프레임을 읽고 무엇이 있는지, 화질이 아직 괜찮은지 확인합니다."
+      },
+      "dice": {
+        "title": "굴리기",
+        "body": "주사위가 전개 종류를 정하고 카드를 나눠 주면, 온도가 높은 모델이 여러 아이디어를 내고 주사위가 하나를 고릅니다."
+      },
+      "film": {
+        "title": "촬영",
+        "body": "고른 아이디어를 프롬프트로 바꾸고, 영상 모델이 그 프레임에서 촬영합니다."
+      },
+      "again": {
+        "title": "반복",
+        "body": "새 클립의 마지막 프레임이 다음 장면의 시작이 되어, 모든 장면을 만들 때까지 이어집니다."
+      }
+    },
+    "empty": {
+      "title": "아직 실행이 없습니다",
+      "body": "위에서 하나 시작하고 나중에 다시 오세요. 실행은 차례로 대기하니 자기 전에 여러 개를 걸어 둘 수 있어요. 아이디어가 필요하면 이걸 써 보세요:"
+    },
+    "examples": {
+      "lighthouse": "등대가 자동화되기 전날, 안개가 밀려오는 등대지기의 마지막 밤",
+      "market": "비 내리는 야시장을 떠돌이 개의 눈으로",
+      "forest": "숲속 개울을 따라 바다로 떠내려가는 종이배"
+    },
+    "card": {
+      "scenes": "{done} / {total} 장면",
+      "film": "영화"
+    },
+    "status": {
+      "queued": "대기 중",
+      "running": "실행 중",
+      "paused": "일시 정지",
+      "stopped": "중지됨",
+      "done": "완료",
+      "error": "오류"
+    },
+    "sceneStatus": {
+      "pending": "대기 중",
+      "running": "작업 중",
+      "done": "완료",
+      "failed": "실패"
+    },
+    "step": {
+      "look": "보는 중",
+      "ideate": "아이디어",
+      "write": "작성",
+      "frame": "프레임",
+      "refresh": "복원",
+      "film": "촬영",
+      "last_frame": "마지막 프레임"
+    },
+    "stepState": {
+      "pending": "대기",
+      "running": "진행 중",
+      "done": "완료",
+      "failed": "실패"
+    },
+    "kind": {
+      "continue": {
+        "label": "계속",
+        "hint": "같은 숏에서 동작이 이어집니다"
+      },
+      "camera": {
+        "label": "카메라",
+        "hint": "같은 순간을 카메라가 움직이거나 각도를 바꿔 보여 줍니다"
+      },
+      "cut": {
+        "label": "컷",
+        "hint": "새로 만든 이미지로 다른 숏을 시작합니다"
+      },
+      "callback": {
+        "label": "회상",
+        "hint": "앞 장면의 장소나 인물이 다시 등장합니다"
+      }
+    },
+    "boldness": {
+      "subtle": "은은하게",
+      "clear": "분명하게",
+      "bold": "과감하게"
+    },
+    "frameSource": {
+      "generated": "생성한 이미지",
+      "carried": "이어받은 프레임",
+      "refreshed": "복원한 프레임",
+      "cut": "새 이미지"
+    },
+    "look": {
+      "subject": "피사체",
+      "setting": "장소",
+      "camera": "카메라",
+      "light": "빛",
+      "mood": "분위기",
+      "motion_hint": "움직임"
+    },
+    "visibility": {
+      "PUBLIC": "공개",
+      "UNLISTED": "일부 공개 (링크만)",
+      "PRIVATE": "회원만",
+      "SECRET": "나만"
+    },
+    "player": {
+      "label": "엔드리스 플레이어. 스페이스로 재생/일시 정지, 화살표로 장면을 이동합니다.",
+      "firstOnWay": "첫 클립을 만드는 중입니다. 준비되는 대로 여기서 재생됩니다.",
+      "noClips": "아직 클립이 없습니다.",
+      "waiting": "다음 장면을 만드는 중",
+      "moreComing": "장면이 더 만들어지고 있습니다",
+      "play": "재생",
+      "pause": "일시 정지",
+      "prev": "이전 장면",
+      "next": "다음 장면",
+      "scrubber": "장면",
+      "view": "재생할 것",
+      "film": "영화",
+      "scenes": "장면",
+      "captions": "자막",
+      "mute": "음소거",
+      "unmute": "음소거 해제",
+      "fullscreen": "전체 화면"
+    },
+    "strip": {
+      "title": "장면",
+      "label": "이 실행의 장면",
+      "follow": "재생 따라가기"
+    },
+    "trace": {
+      "title": "이 장면을 만든 과정",
+      "empty": "장면이 만들어지는 대로 여기에 나타납니다.",
+      "playScene": "이 장면 재생",
+      "noBeat": "아직 고른 전개가 없습니다.",
+      "look": "모델이 본 것",
+      "lookedAt": "모델이 본 프레임",
+      "noLook": "아직 보지 않았습니다.",
+      "noLookFirst": "첫 장면은 설명에서 시작하므로 볼 것이 없었습니다.",
+      "quality": "화질",
+      "threshold": "{n} 미만이면 복원",
+      "dice": "주사위",
+      "noDice": "아직 굴리지 않았습니다.",
+      "kind": "종류",
+      "boldness": "과감함",
+      "draw": "추첨",
+      "pickedOf": "{total}개 중 {n}번째 아이디어",
+      "seed": "시드",
+      "references": "다시 쓴 프레임",
+      "cards": "받은 카드",
+      "rawDraw": "모든 추첨",
+      "options": "후보 아이디어 ({n})",
+      "noOptions": "아직 아이디어가 없습니다.",
+      "picked": "주사위가 고름",
+      "frames": "프레임",
+      "before": "복원 전",
+      "after": "복원 후",
+      "refreshedNote": "이어받은 프레임이 흐려져서 촬영 전에 복원했습니다.",
+      "start": "첫 프레임",
+      "last": "마지막 프레임",
+      "prompts": "프롬프트",
+      "noPrompts": "아직 작성되지 않았습니다.",
+      "videoPrompt": "영상 프롬프트",
+      "imagePrompt": "이미지 프롬프트",
+      "copy": "복사",
+      "copied": "복사했습니다",
+      "steps": "단계",
+      "noSteps": "아직 단계가 없습니다.",
+      "attempt": "{n}번째 시도",
+      "local": "워커에서 실행",
+      "seconds": "{n}초",
+      "openRequest": "요청",
+      "detail": "요청한 내용과 돌아온 내용"
+    },
+    "controls": {
+      "pause": "일시 정지",
+      "resume": "다시 시작",
+      "stop": "중지",
+      "pausedHint": "일시 정지됨. 진행 중인 단계가 끝나면 기다립니다.",
+      "addScenes": "장면 추가",
+      "add": "{n}개 추가",
+      "steer": "방향 잡기",
+      "steerHint": "다음 장면부터 아이디어에 반영되는 메모입니다. 예: \"도시를 더 가까이\".",
+      "steerPlaceholder": "무엇을 더, 혹은 덜 하면 좋을까요?",
+      "send": "메모 보내기",
+      "fromScene": "장면 {n}부터",
+      "film": "영화",
+      "filmHint": "완성된 클립을 하나의 영상으로 이어 붙입니다. 노래를 깔 수도 있어요.",
+      "filmReady": "영화가 준비됐습니다. 새 장면을 넣거나 노래를 바꾸려면 다시 이어 붙이세요.",
+      "pickSong": "노래 추가",
+      "noSong": "노래 없음",
+      "assemble": "영화 만들기",
+      "reassemble": "다시 만들기",
+      "assembling": "이어 붙이는 중…",
+      "download": "영화 다운로드",
+      "visibility": "공개 범위",
+      "delete": "삭제",
+      "deleteTitle": "이 실행을 삭제할까요?",
+      "deleteBody": "실행과 그 기록이 삭제됩니다. 이미지, 클립, 요청은 라이브러리에 남습니다.",
+      "deleteConfirm": "실행 삭제",
+      "cancel": "취소",
+      "log": "지금까지의 기록 ({n})"
+    },
+    "toast": {
+      "paused": "현재 단계가 끝나면 일시 정지합니다",
+      "resumed": "다시 시작했습니다",
+      "stopped": "현재 단계가 끝나면 중지합니다",
+      "extended": "장면 {n}개를 더 대기열에 넣었습니다",
+      "steered": "메모를 추가했습니다. 다음 장면부터 적용됩니다",
+      "assembling": "영화를 이어 붙이는 중",
+      "saved": "저장했습니다"
+    },
+    "errors": {
+      "start": "실행을 시작하지 못했습니다.",
+      "action": "잘 되지 않았습니다.",
+      "delete": "실행을 삭제하지 못했습니다.",
+      "upload": "이미지를 업로드하지 못했습니다.",
+      "notImage": "이미지가 아닙니다."
+    },
+    "settings": {
+      "models": "모델",
+      "model": {
+        "language": "아이디어와 작성",
+        "vision": "보기",
+        "image": "이미지",
+        "video": "영상"
+      },
+      "auto": "자동 (처음 연결되는 모델)",
+      "clip": "클립",
+      "seconds": "클립 길이(초)",
+      "size": "크기",
+      "fps": "초당 프레임",
+      "quality": "품질",
+      "qualityFast": "빠르게",
+      "qualityHq": "고품질",
+      "steps": "스텝",
+      "guidance": "가이던스",
+      "imageStrength": "프레임 강도",
+      "default": "기본값",
+      "seed": "실행 시드",
+      "random": "무작위",
+      "negative": "모든 클립에서 피할 것",
+      "negativeHint": "예: 글자, 워터마크, 흐림",
+      "ideas": "아이디어",
+      "ideasHint": "장면마다 제안할 아이디어 수와 얼마나 엉뚱할지. 고른 아이디어는 작성 모델이 프롬프트로 바꿉니다.",
+      "ideaCount": "장면당 아이디어 수",
+      "ideaTemperature": "아이디어 온도",
+      "topP": "Top p",
+      "writingTemperature": "작성 온도",
+      "dice": "주사위",
+      "diceHint": "장면마다 전개 종류와 과감함의 가중치, 나눠 줄 카드 수입니다.",
+      "cards": "카드",
+      "refresh": "프레임 복원",
+      "refreshHint": "이어받은 프레임은 조금씩 디테일을 잃습니다. 복원하면 다시 촬영하기 전에 프레임을 되살립니다.",
+      "policy": "언제",
+      "policies": {
+        "never": "안 함",
+        "auto": "프레임 점수가 낮을 때",
+        "every_n": "몇 장면마다",
+        "always": "매 장면"
+      },
+      "threshold": "이 점수 미만",
+      "every": "N개 장면마다",
+      "style": "스타일",
+      "styleHint": "모든 이미지와 클립 프롬프트에 덧붙입니다.",
+      "stylePlaceholder": "예: 35mm 필름, 부드러운 그레인, 차분한 색감",
+      "reset": "기본값으로 되돌리기"
     }
   },
   "lightbox": {

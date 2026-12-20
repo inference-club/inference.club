@@ -3,6 +3,12 @@ from django.urls import path
 from .audio_effect_views import AudioEffectsView
 
 from .catalog import CatalogView
+from .endless_views import (
+    EndlessActionView,
+    EndlessDefaultsView,
+    EndlessDetailView,
+    EndlessListCreateView,
+)
 from .file_views import FileContentView, FileDetailView, FilesView
 from .job_views import (
     BatchDetailView,
@@ -115,6 +121,22 @@ urlpatterns = [
     path("voice/generations/", VoiceGenerationsView.as_view()),
     path("scrape", ScrapeView.as_view(), name="scrape"),
     path("scrape/", ScrapeView.as_view()),
+    # --- Endless (PRD 26); defaults must precede the <id> routes ---
+    path("endless", EndlessListCreateView.as_view(), name="endless"),
+    path("endless/", EndlessListCreateView.as_view()),
+    path("endless/defaults", EndlessDefaultsView.as_view(), name="endless-defaults"),
+    path("endless/defaults/", EndlessDefaultsView.as_view()),
+    path("endless/<str:id>", EndlessDetailView.as_view(), name="endless-detail"),
+    path("endless/<str:id>/", EndlessDetailView.as_view()),
+    *[
+        p
+        for action in ("extend", "steer", "pause", "resume", "stop", "assemble")
+        for p in (
+            path(f"endless/<str:id>/{action}", EndlessActionView.as_view(action=action),
+                 name=f"endless-{action}"),
+            path(f"endless/<str:id>/{action}/", EndlessActionView.as_view(action=action)),
+        )
+    ],
     # --- media assets + provenance (PRD 12) ---
     path("assets/<str:ref>", MediaAssetDetailView.as_view(), name="asset-detail"),
     path("assets/<str:ref>/", MediaAssetDetailView.as_view()),

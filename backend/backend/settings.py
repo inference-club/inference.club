@@ -415,6 +415,12 @@ if ASYNC_ENABLED:
         "task": "apps.inference.tasks.reap_stuck_jobs",
         "schedule": 60.0,
     }
+    # Endless runs (PRD 26) advance on job hooks; this re-advances any that
+    # went quiet (a lost hook, a worker restart) and starts queued ones.
+    CELERY_BEAT_SCHEDULE["endless-tick"] = {
+        "task": "apps.inference.tasks.endless_tick",
+        "schedule": 60.0,
+    }
 
 AUTHENTICATION_BACKENDS = (
     "social_core.backends.github.GithubOAuth2",

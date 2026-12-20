@@ -140,6 +140,7 @@
       "imageTo3d": "Image vers 3D",
       "videoGeneration": "Génération de vidéo",
       "imageToVideo": "Image → Vidéo",
+      "endless": "Sans fin",
       "textToSpeech": "Synthèse vocale",
       "voiceCloning": "Clonage de voix",
       "audioEnhance": "Amélioration audio",
@@ -816,6 +817,298 @@
       "stray": "Bruit parasite coupé",
       "score": "Note moyenne",
       "lexicon": "Prononciations utilisées"
+    }
+  },
+  "endless": {
+    "title": "Sans fin",
+    "subtitle": "Dites de quoi ça parle et combien de scènes, puis laissez faire. Chaque clip part de la dernière image du précédent ; un modèle propose la suite et les dés choisissent l'idée suivie.",
+    "playgroundHint": "Une vidéo qui continue toute seule, scène après scène",
+    "untitled": "Sans titre",
+    "back": "Toutes les séries",
+    "notFound": "Cette série n'existe pas, ou elle n'est pas à vous.",
+    "yours": "Vos séries",
+    "refreshing": "Actualisation tant que des séries tournent",
+    "rename": "Renommer",
+    "seed": "graine {n}",
+    "sceneN": "Scène {n}",
+    "form": {
+      "brief": "De quoi parle la vidéo ?",
+      "briefPlaceholder": "La dernière nuit d'un gardien de phare avant l'automatisation. Brouillard, un chat, la mer qui gronde…",
+      "title": "Titre (facultatif)",
+      "titlePlaceholder": "Laissez vide pour qu'un titre soit inventé",
+      "scenes": "Scènes",
+      "start": "Image de départ (facultatif) :",
+      "upload": "Importer",
+      "library": "Depuis vos images",
+      "startPicked": "Commence avec cette image",
+      "startClear": "Retirer l'image de départ",
+      "underTheHood": "Sous le capot",
+      "go": "Lancer {n} scènes"
+    },
+    "how": {
+      "look": {
+        "title": "Regarder",
+        "body": "Un modèle de vision lit la dernière image : ce qu'elle montre, et si elle est encore nette."
+      },
+      "dice": {
+        "title": "Lancer",
+        "body": "Les dés choisissent le type de rebondissement et distribuent des cartes ; un modèle chaud propose de nombreuses idées et les dés en retiennent une."
+      },
+      "film": {
+        "title": "Filmer",
+        "body": "L'idée devient un prompt, et le modèle vidéo la filme à partir de cette image."
+      },
+      "again": {
+        "title": "Encore",
+        "body": "La dernière image du nouveau clip lance la scène suivante, jusqu'à la dernière."
+      }
+    },
+    "empty": {
+      "title": "Aucune série pour l'instant",
+      "body": "Lancez-en une ci-dessus et revenez plus tard. Les séries font la queue : vous pouvez en lancer plusieurs avant d'aller dormir. Besoin d'une idée ? Essayez :"
+    },
+    "examples": {
+      "lighthouse": "La dernière nuit d'un gardien de phare avant l'automatisation, le brouillard qui monte",
+      "market": "Un marché de nuit sous la pluie, vu par un chien errant",
+      "forest": "Un bateau en papier qui descend un ruisseau de forêt vers la mer"
+    },
+    "card": {
+      "scenes": "{done} / {total} scènes",
+      "film": "Film"
+    },
+    "status": {
+      "queued": "En file",
+      "running": "En cours",
+      "paused": "En pause",
+      "stopped": "Arrêtée",
+      "done": "Terminée",
+      "error": "Erreur"
+    },
+    "sceneStatus": {
+      "pending": "En attente",
+      "running": "En cours",
+      "done": "Prête",
+      "failed": "Échec"
+    },
+    "step": {
+      "look": "Regard",
+      "ideate": "Idées",
+      "write": "Écriture",
+      "frame": "Image",
+      "refresh": "Restauration",
+      "film": "Tournage",
+      "last_frame": "Dernière image"
+    },
+    "stepState": {
+      "pending": "en attente",
+      "running": "en cours",
+      "done": "fait",
+      "failed": "échec"
+    },
+    "kind": {
+      "continue": {
+        "label": "Suite",
+        "hint": "L'action continue dans le même plan"
+      },
+      "camera": {
+        "label": "Caméra",
+        "hint": "Même instant, la caméra bouge ou change d'angle"
+      },
+      "cut": {
+        "label": "Coupe",
+        "hint": "Un nouveau plan à partir d'une image toute neuve"
+      },
+      "callback": {
+        "label": "Rappel",
+        "hint": "Un lieu ou un personnage d'une scène précédente revient"
+      }
+    },
+    "boldness": {
+      "subtle": "Subtil",
+      "clear": "Net",
+      "bold": "Audacieux"
+    },
+    "frameSource": {
+      "generated": "Image créée",
+      "carried": "Image reprise",
+      "refreshed": "Image restaurée",
+      "cut": "Nouvelle image"
+    },
+    "look": {
+      "subject": "Sujet",
+      "setting": "Décor",
+      "camera": "Caméra",
+      "light": "Lumière",
+      "mood": "Ambiance",
+      "motion_hint": "Mouvement"
+    },
+    "visibility": {
+      "PUBLIC": "Publique",
+      "UNLISTED": "Non répertoriée (lien seulement)",
+      "PRIVATE": "Membres seulement",
+      "SECRET": "Moi seulement"
+    },
+    "player": {
+      "label": "Lecteur Sans fin. Espace lance ou met en pause ; les flèches changent de scène.",
+      "firstOnWay": "Le premier clip arrive. Il sera lu ici dès qu'il sera prêt.",
+      "noClips": "Pas encore de clips.",
+      "waiting": "La scène suivante est en préparation",
+      "moreComing": "D'autres scènes arrivent",
+      "play": "Lire",
+      "pause": "Pause",
+      "prev": "Scène précédente",
+      "next": "Scène suivante",
+      "scrubber": "Scènes",
+      "view": "Que lire",
+      "film": "Film",
+      "scenes": "Scènes",
+      "captions": "Sous-titres",
+      "mute": "Couper le son",
+      "unmute": "Rétablir le son",
+      "fullscreen": "Plein écran"
+    },
+    "strip": {
+      "title": "Scènes",
+      "label": "Scènes de cette série",
+      "follow": "Suivre la lecture"
+    },
+    "trace": {
+      "title": "Comment cette scène a été faite",
+      "empty": "Les scènes apparaissent ici au fur et à mesure.",
+      "playScene": "Lire cette scène",
+      "noBeat": "Aucun moment choisi pour l'instant.",
+      "look": "Ce que le modèle a vu",
+      "lookedAt": "L'image regardée",
+      "noLook": "Pas encore regardée.",
+      "noLookFirst": "La scène d'ouverture part du texte : il n'y avait rien à regarder.",
+      "quality": "Qualité",
+      "threshold": "Restaurer sous {n}",
+      "dice": "Les dés",
+      "noDice": "Pas encore lancés.",
+      "kind": "Type",
+      "boldness": "Audace",
+      "draw": "Tirage",
+      "pickedOf": "idée {n} sur {total}",
+      "seed": "Graine",
+      "references": "Images reprises de",
+      "cards": "Cartes distribuées",
+      "rawDraw": "Tous les tirages",
+      "options": "Idées sur la table ({n})",
+      "noOptions": "Pas encore d'idées.",
+      "picked": "Choisie par les dés",
+      "frames": "Images",
+      "before": "Avant",
+      "after": "Après",
+      "refreshedNote": "L'image reprise avait perdu en netteté ; elle a été restaurée avant le tournage.",
+      "start": "Première image",
+      "last": "Dernière image",
+      "prompts": "Prompts",
+      "noPrompts": "Pas encore écrits.",
+      "videoPrompt": "Prompt vidéo",
+      "imagePrompt": "Prompt d'image",
+      "copy": "Copier",
+      "copied": "Copié",
+      "steps": "Étapes",
+      "noSteps": "Pas encore d'étapes.",
+      "attempt": "essai {n}",
+      "local": "sur le serveur",
+      "seconds": "{n} s",
+      "openRequest": "Requête",
+      "detail": "Ce qui a été demandé et ce qui est revenu"
+    },
+    "controls": {
+      "pause": "Pause",
+      "resume": "Reprendre",
+      "stop": "Arrêter",
+      "pausedHint": "En pause. L'étape en cours se termine, puis la série vous attend.",
+      "addScenes": "Ajouter des scènes",
+      "add": "Ajouter {n}",
+      "steer": "Orienter",
+      "steerHint": "Une note pour les idées à partir de la scène suivante, comme « rapproche la ville ».",
+      "steerPlaceholder": "Que faut-il plus, ou moins ?",
+      "send": "Envoyer la note",
+      "fromScene": "depuis la scène {n}",
+      "film": "Film",
+      "filmHint": "Assemblez les clips terminés en une seule vidéo, avec une chanson si vous voulez.",
+      "filmReady": "Le film est prêt. Réassemblez-le pour ajouter les nouvelles scènes ou changer de chanson.",
+      "pickSong": "Ajouter une chanson",
+      "noSong": "Sans chanson",
+      "assemble": "Assembler le film",
+      "reassemble": "Réassembler",
+      "assembling": "Assemblage…",
+      "download": "Télécharger le film",
+      "visibility": "Qui peut la voir",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer cette série ?",
+      "deleteBody": "La série et sa trace sont supprimées. Ses images, clips et requêtes restent dans votre bibliothèque.",
+      "deleteConfirm": "Supprimer la série",
+      "cancel": "Annuler",
+      "log": "Ce qui s'est passé ({n})"
+    },
+    "toast": {
+      "paused": "Pause après l'étape en cours",
+      "resumed": "Reprise",
+      "stopped": "Arrêt après l'étape en cours",
+      "extended": "{n} scènes de plus en file",
+      "steered": "Note ajoutée ; elle s'applique dès la scène suivante",
+      "assembling": "Assemblage du film",
+      "saved": "Enregistré"
+    },
+    "errors": {
+      "start": "Impossible de lancer la série.",
+      "action": "Cela n'a pas fonctionné.",
+      "delete": "Impossible de supprimer la série.",
+      "upload": "Impossible d'importer l'image.",
+      "notImage": "Ce n'est pas une image."
+    },
+    "settings": {
+      "models": "Modèles",
+      "model": {
+        "language": "Idées et écriture",
+        "vision": "Regard",
+        "image": "Images",
+        "video": "Vidéo"
+      },
+      "auto": "Automatique (le premier joignable)",
+      "clip": "Clips",
+      "seconds": "Secondes par clip",
+      "size": "Taille",
+      "fps": "Images par seconde",
+      "quality": "Qualité",
+      "qualityFast": "Rapide",
+      "qualityHq": "Haute",
+      "steps": "Étapes",
+      "guidance": "Guidage",
+      "imageStrength": "Force de l'image",
+      "default": "par défaut",
+      "seed": "Graine de la série",
+      "random": "aléatoire",
+      "negative": "À éviter dans chaque clip",
+      "negativeHint": "ex. texte, filigrane, flou",
+      "ideas": "Idées",
+      "ideasHint": "Combien d'idées sont proposées par scène et à quel point elles sont folles. Le rédacteur transforme l'idée retenue en prompt.",
+      "ideaCount": "Idées par scène",
+      "ideaTemperature": "Température des idées",
+      "topP": "Top p",
+      "writingTemperature": "Température d'écriture",
+      "dice": "Dés",
+      "diceHint": "Poids du type de rebondissement de chaque scène, de son audace, et nombre de cartes distribuées.",
+      "cards": "Cartes",
+      "refresh": "Restauration d'image",
+      "refreshHint": "Les images reprises perdent peu à peu des détails. Une restauration les remet en état avant le tournage suivant.",
+      "policy": "Quand",
+      "policies": {
+        "never": "Jamais",
+        "auto": "Quand l'image a une note basse",
+        "every_n": "Toutes les quelques scènes",
+        "always": "À chaque scène"
+      },
+      "threshold": "Sous la note",
+      "every": "Toutes les N scènes",
+      "style": "Style",
+      "styleHint": "Ajouté à chaque prompt d'image et de clip.",
+      "stylePlaceholder": "ex. pellicule 35 mm, grain doux, couleurs sourdes",
+      "reset": "Rétablir les valeurs par défaut"
     }
   },
   "lightbox": {

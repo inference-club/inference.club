@@ -587,6 +587,97 @@ def cmd_workflow(a):
              "steps": steps})
 
 
+# --- Endless: a long video that continues itself (PRD 26) ----------------------
+
+
+def _endless_view(d):
+    """A compact run for an agent: no prompts or replies, one line per scene."""
+    out = {k: d.get(k) for k in ("id", "title", "status", "target_scenes", "scenes_done",
+                                 "seconds", "current", "error", "film_url")}
+    if "scenes" in d:
+        out["scenes"] = [{"index": s.get("index"), "status": s.get("status"),
+                          "kind": s.get("kind"), "beat": s.get("beat"),
+                          "quality": (s.get("look") or {}).get("quality"),
+                          "clip_url": (s.get("clip") or {}).get("url"),
+                          **({"error": s["error"]} if s.get("error") else {})}
+                         for s in d["scenes"]]
+    return out
+
+
+def _endless_settings(a):
+    """--style and --set group.key=value → a settings object."""
+    cfg = {}
+    for k, v in _kv(a.set).items():
+        if "." not in k:
+            fail(f"--set takes group.key=value (e.g. ideas.count=12), got '{k}'.")
+        group, key = k.split(".", 1)
+        cfg.setdefault(group, {})[key] = v
+    if a.style:
+        cfg["style"] = a.style
+    return cfg or None
+
+
+def _endless_image(v):
+    """asset:<id> as is; a local picture is uploaded to the library first."""
+    if not v or v.startswith("asset:"):
+        return v
+    data, ctype = multipart([], [("file", v)])
+    _, d, _ = call("POST", "/v1/files", data=data, ctype=ctype)
+    return f"asset:{d.get('id')}"
+
+
+def cmd_endless(a):
+    act, rid = a.action, a.id
+    if act in ("status", "list") and not rid:
+        _, d, _ = call("GET", "/v1/endless", query={"limit": "20"})
+        out({"ok": True, "runs": [_endless_view(r) for r in d.get("data") or []]})
+    if act == "start":
+        brief = read_text(a.text or rid)
+        if not brief:
+            fail('usage: ic.py endless start "what the video is about" [--scenes N]')
+        body = {"brief": brief, "scenes": a.scenes}
+        for k in ("title", "seed"):
+            if getattr(a, k, None) is not None:
+                body[k] = getattr(a, k)
+        if a.image:
+            body["start_image"] = _endless_image(a.image)
+        settings = _endless_settings(a)
+        if settings:
+            body["settings"] = settings
+        _, d, _ = call("POST", "/v1/endless", body=body)
+        out({"ok": True, **_endless_view(d),
+             "hint": f"Runs on the server for hours. Follow with: ic.py endless status {d.get('id')}"})
+    if not rid:
+        fail(f"usage: ic.py endless {act} <run-id>")
+    if act in ("status", "list"):
+        _, d, _ = call("GET", f"/v1/endless/{rid}")
+        out({"ok": d.get("status") != "error", **_endless_view(d)})
+    body = {}
+    if act == "steer":
+        body["text"] = read_text(a.text or "")
+        if not body["text"]:
+            fail('usage: ic.py endless steer <run-id> "a note"')
+    elif act == "extend":
+        body["scenes"] = int(a.text or a.scenes)
+    elif act == "assemble" and a.music:
+        body["music"] = a.music if a.music.startswith("asset:") else f"asset:{a.music}"
+    _, d, _ = call("POST", f"/v1/endless/{rid}/{act}", body=body)
+    if act == "assemble" and (a.wait or a.output):
+        before = d.get("film_url")
+        deadline = time.time() + a.timeout
+        while time.time() < deadline:
+            time.sleep(10)
+            _, d, _ = call("GET", f"/v1/endless/{rid}")
+            if d.get("assemble_error"):
+                fail(d["assemble_error"])
+            if d.get("film_url") and (d["film_url"] != before or not d.get("assembling")):
+                break
+        if a.output and d.get("film_url"):
+            download([{"url": d["film_url"], "kind": "video", "content_type": "video/mp4"}],
+                     a.output)
+    out({"ok": True, **_endless_view(d)})
+
+
 # --- assistant, tools and the raw API -----------------------------------------
 
 
@@ -835,6 +926,26 @@ def main():
     sp = sub.add_parser("cancel", help="Cancel a job.")
     sp.add_argument("id")
     sp.set_defaults(fn=cmd_cancel)
+
+    sp = sub.add_parser("endless", help="A long video that continues itself: start \"brief\" | "
+                                        "status [ID] | steer ID \"note\" | extend ID N | "
+                                        "pause|resume|stop ID | assemble ID")
+    sp.add_argument("action", choices=["start", "status", "list", "steer", "extend", "pause",
+                                       "resume", "stop", "assemble"])
+    sp.add_argument("id", nargs="?", help="Run id (for start: the brief).")
+    sp.add_argument("text", nargs="?", help="steer: the note; extend: how many scenes.")
+    sp.add_argument("--scenes", type=int, default=12)
+    sp.add_argument("--title")
+    sp.add_argument("--seed", type=int)
+    sp.add_argument("--image", help="start: first frame (local picture or asset:<id>).")
+    sp.add_argument("--style", help="start: appended to every picture and clip prompt.")
+    sp.add_argument("--set", action="append", metavar="GROUP.KEY=VALUE",
+                    help="start: a setting, e.g. ideas.count=12 or refresh.policy=never.")
+    sp.add_argument("--music", help="assemble: a song from the library (asset:<id>).")
+    sp.add_argument("--wait", action="store_true", help="assemble: wait for the film.")
+    sp.add_argument("--output", "-o", help="assemble: save the film here (implies --wait).")
+    sp.add_argument("--timeout", type=int, default=900)
+    sp.set_defaults(fn=cmd_endless)
 
     sp = sub.add_parser("workflow", help="templates | run <key> --input k=v | status <run_id>")
     sp.add_argument("action", choices=["templates", "run", "status"])

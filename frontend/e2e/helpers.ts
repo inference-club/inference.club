@@ -112,6 +112,8 @@ export async function resolveRoutes(
   const extra: Record<string, string | null> = {
     ':artifactId': artifactId,
     ':reimagineId': reimagineId,
+    // The newest Endless run (seed_design_data seeds one).
+    ':endlessId': await firstId('/v1/endless'),
     ':artifactBlock': artifactBlock,
     ':threadId': await firstId('/api/inference/threads/'),
     ':workflowId': await firstId('/v1/workflows'),

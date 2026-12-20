@@ -144,6 +144,7 @@
       "imageTo3d": "Image to 3D",
       "videoGeneration": "Video generation",
       "imageToVideo": "Image → Video",
+      "endless": "Endless",
       "textToSpeech": "Text to speech",
       "voiceCloning": "Voice cloning",
       "audioEnhance": "Audio enhancement",
@@ -910,6 +911,298 @@
       "stray": "Stray sound cut",
       "score": "Average check",
       "lexicon": "Pronunciations used"
+    }
+  },
+  "endless": {
+    "title": "Endless",
+    "subtitle": "Say what it is about and how many scenes, then walk away. Each clip starts from the last frame of the one before; a model pitches what could happen next and dice pick which idea it follows.",
+    "playgroundHint": "A video that keeps going on its own, scene after scene",
+    "untitled": "Untitled run",
+    "back": "All runs",
+    "notFound": "This run does not exist, or it is not yours.",
+    "yours": "Your runs",
+    "refreshing": "Refreshing while runs are working",
+    "rename": "Rename",
+    "seed": "seed {n}",
+    "sceneN": "Scene {n}",
+    "form": {
+      "brief": "What is the video about?",
+      "briefPlaceholder": "A lighthouse keeper's last night before the light goes automatic. Fog, a cat, the sea getting louder…",
+      "title": "Title (optional)",
+      "titlePlaceholder": "Leave empty and one is made up",
+      "scenes": "Scenes",
+      "start": "Start picture (optional):",
+      "upload": "Upload",
+      "library": "From your images",
+      "startPicked": "Starts from this picture",
+      "startClear": "Remove the start picture",
+      "underTheHood": "Under the hood",
+      "go": "Start {n} scenes"
+    },
+    "how": {
+      "look": {
+        "title": "Look",
+        "body": "A vision model reads the last frame: what is there, and how good it still looks."
+      },
+      "dice": {
+        "title": "Roll",
+        "body": "Dice pick the kind of turn and deal prompt cards; a hot model pitches many ideas and the dice choose one."
+      },
+      "film": {
+        "title": "Film",
+        "body": "The idea becomes a prompt, and the video model films it from that frame."
+      },
+      "again": {
+        "title": "Again",
+        "body": "The new clip's last frame starts the next scene, until the run has all its scenes."
+      }
+    },
+    "empty": {
+      "title": "No runs yet",
+      "body": "Start one above and come back later. Runs queue up, so you can start a few before bed. Need an idea? Try one of these:"
+    },
+    "examples": {
+      "lighthouse": "A lighthouse keeper's last night before the light goes automatic, fog rolling in",
+      "market": "A night market in the rain, seen through the eyes of a stray dog",
+      "forest": "A paper boat drifting down a forest stream toward the sea"
+    },
+    "card": {
+      "scenes": "{done} / {total} scenes",
+      "film": "Film"
+    },
+    "status": {
+      "queued": "Queued",
+      "running": "Running",
+      "paused": "Paused",
+      "stopped": "Stopped",
+      "done": "Done",
+      "error": "Error"
+    },
+    "sceneStatus": {
+      "pending": "Waiting",
+      "running": "Working",
+      "done": "Done",
+      "failed": "Failed"
+    },
+    "step": {
+      "look": "Looking",
+      "ideate": "Ideas",
+      "write": "Writing",
+      "frame": "Frame",
+      "refresh": "Refresh",
+      "film": "Filming",
+      "last_frame": "Last frame"
+    },
+    "stepState": {
+      "pending": "waiting",
+      "running": "running",
+      "done": "done",
+      "failed": "failed"
+    },
+    "kind": {
+      "continue": {
+        "label": "Continue",
+        "hint": "The action carries on from the same shot"
+      },
+      "camera": {
+        "label": "Camera",
+        "hint": "Same moment, the camera moves or changes angle"
+      },
+      "cut": {
+        "label": "Cut",
+        "hint": "A new shot from a freshly made picture"
+      },
+      "callback": {
+        "label": "Callback",
+        "hint": "Brings back a place or character from an earlier scene"
+      }
+    },
+    "boldness": {
+      "subtle": "Subtle",
+      "clear": "Clear",
+      "bold": "Bold"
+    },
+    "frameSource": {
+      "generated": "Made picture",
+      "carried": "Carried frame",
+      "refreshed": "Refreshed frame",
+      "cut": "New picture"
+    },
+    "look": {
+      "subject": "Subject",
+      "setting": "Setting",
+      "camera": "Camera",
+      "light": "Light",
+      "mood": "Mood",
+      "motion_hint": "Motion"
+    },
+    "visibility": {
+      "PUBLIC": "Public",
+      "UNLISTED": "Unlisted (link only)",
+      "PRIVATE": "Members only",
+      "SECRET": "Only me"
+    },
+    "player": {
+      "label": "Endless player. Space plays or pauses, arrow keys move between scenes.",
+      "firstOnWay": "The first clip is on its way. It plays here as soon as it lands.",
+      "noClips": "No clips yet.",
+      "waiting": "Next scene is being made",
+      "moreComing": "More scenes are coming",
+      "play": "Play",
+      "pause": "Pause",
+      "prev": "Previous scene",
+      "next": "Next scene",
+      "scrubber": "Scenes",
+      "view": "What to play",
+      "film": "Film",
+      "scenes": "Scenes",
+      "captions": "Captions",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "fullscreen": "Full screen"
+    },
+    "strip": {
+      "title": "Scenes",
+      "label": "Scenes of this run",
+      "follow": "Follow playback"
+    },
+    "trace": {
+      "title": "How this scene was made",
+      "empty": "Scenes appear here as they are made.",
+      "playScene": "Play this scene",
+      "noBeat": "No beat chosen yet.",
+      "look": "What the model saw",
+      "lookedAt": "The frame it looked at",
+      "noLook": "Not looked at yet.",
+      "noLookFirst": "The opening scene starts from the brief, so there was nothing to look at.",
+      "quality": "Quality",
+      "threshold": "Refresh below {n}",
+      "dice": "The dice",
+      "noDice": "Not rolled yet.",
+      "kind": "Kind",
+      "boldness": "Boldness",
+      "draw": "Draw",
+      "pickedOf": "idea {n} of {total}",
+      "seed": "Seed",
+      "references": "Frames reused from",
+      "cards": "Cards dealt",
+      "rawDraw": "Every draw",
+      "options": "Ideas on the table ({n})",
+      "noOptions": "No ideas yet.",
+      "picked": "Picked by the dice",
+      "frames": "Frames",
+      "before": "Before",
+      "after": "After",
+      "refreshedNote": "The carried frame had gone soft, so it was restored before filming.",
+      "start": "First frame",
+      "last": "Last frame",
+      "prompts": "Prompts",
+      "noPrompts": "Not written yet.",
+      "videoPrompt": "Video prompt",
+      "imagePrompt": "Picture prompt",
+      "copy": "Copy",
+      "copied": "Copied",
+      "steps": "Steps",
+      "noSteps": "No steps yet.",
+      "attempt": "try {n}",
+      "local": "on the worker",
+      "seconds": "{n} s",
+      "openRequest": "Request",
+      "detail": "What was asked and what came back"
+    },
+    "controls": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "stop": "Stop",
+      "pausedHint": "Paused. The step in flight finishes, then it waits for you.",
+      "addScenes": "Add scenes",
+      "add": "Add {n}",
+      "steer": "Steer",
+      "steerHint": "A note for the ideas from the next scene on, like \"bring the city closer\".",
+      "steerPlaceholder": "What should happen more, or less?",
+      "send": "Send note",
+      "fromScene": "from scene {n}",
+      "film": "Film",
+      "filmHint": "Join the finished clips into one video, optionally over a song.",
+      "filmReady": "The film is ready. Assemble again to include newer scenes or change the song.",
+      "pickSong": "Add a song",
+      "noSong": "No song",
+      "assemble": "Assemble film",
+      "reassemble": "Assemble again",
+      "assembling": "Assembling…",
+      "download": "Download film",
+      "visibility": "Who can see it",
+      "delete": "Delete",
+      "deleteTitle": "Delete this run?",
+      "deleteBody": "The run and its trace are deleted. Its pictures, clips and requests stay in your library.",
+      "deleteConfirm": "Delete run",
+      "cancel": "Cancel",
+      "log": "What happened ({n})"
+    },
+    "toast": {
+      "paused": "Pausing after the current step",
+      "resumed": "Resumed",
+      "stopped": "Stopping after the current step",
+      "extended": "{n} more scenes queued",
+      "steered": "Note added; it applies from the next scene",
+      "assembling": "Assembling the film",
+      "saved": "Saved"
+    },
+    "errors": {
+      "start": "Could not start the run.",
+      "action": "That did not work.",
+      "delete": "Could not delete the run.",
+      "upload": "Could not upload the picture.",
+      "notImage": "That is not an image."
+    },
+    "settings": {
+      "models": "Models",
+      "model": {
+        "language": "Ideas and writing",
+        "vision": "Looking",
+        "image": "Pictures",
+        "video": "Video"
+      },
+      "auto": "Automatic (first reachable)",
+      "clip": "Clips",
+      "seconds": "Seconds per clip",
+      "size": "Size",
+      "fps": "Frames per second",
+      "quality": "Quality",
+      "qualityFast": "Fast",
+      "qualityHq": "High",
+      "steps": "Steps",
+      "guidance": "Guidance",
+      "imageStrength": "Frame strength",
+      "default": "default",
+      "seed": "Run seed",
+      "random": "random",
+      "negative": "Avoid in every clip",
+      "negativeHint": "e.g. text, watermark, blur",
+      "ideas": "Ideas",
+      "ideasHint": "How many ideas are pitched per scene and how wild they are. The writer turns the chosen one into a prompt.",
+      "ideaCount": "Ideas per scene",
+      "ideaTemperature": "Idea temperature",
+      "topP": "Top p",
+      "writingTemperature": "Writing temperature",
+      "dice": "Dice",
+      "diceHint": "Weights for the kind of turn each scene takes, how bold it is, and how many prompt cards are dealt.",
+      "cards": "Cards",
+      "refresh": "Frame refresh",
+      "refreshHint": "Carried frames slowly lose detail. A refresh restores the frame before it is filmed again.",
+      "policy": "When",
+      "policies": {
+        "never": "Never",
+        "auto": "When the frame scores low",
+        "every_n": "Every few scenes",
+        "always": "Every scene"
+      },
+      "threshold": "Below score",
+      "every": "Every N scenes",
+      "style": "Style",
+      "styleHint": "Added to every picture and clip prompt.",
+      "stylePlaceholder": "e.g. 35mm film, soft grain, muted colours",
+      "reset": "Reset to defaults"
     }
   },
   "lightbox": {

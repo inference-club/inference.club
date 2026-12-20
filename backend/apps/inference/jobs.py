@@ -529,13 +529,19 @@ def _finalize_canceled(job):
 
 
 def _notify_step(job):
-    """If this job is part of a workflow, let the engine react to its outcome."""
+    """If this job is part of a workflow (or an Endless run), let the engine
+    react to its outcome."""
     if job.step_run_id:
         try:
             from . import workflows
             workflows.on_job_finished(job)
         except Exception:  # workflow advance must never strand a finished job
             logger.exception("workflow advance failed for job %s", job.id)
+    try:  # an Endless step (PRD 26) waiting on this job
+        from . import endless
+        endless.on_job_finished(job)
+    except Exception:
+        logger.exception("endless advance failed for job %s", job.id)
 
 
 # --- cancel / retry ----------------------------------------------------------

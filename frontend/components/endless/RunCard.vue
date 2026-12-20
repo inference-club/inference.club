@@ -1,0 +1,56 @@
+<script setup lang="ts">
+// One run in the gallery: its cover, where it stands, how far it has got.
+import { computed } from 'vue'
+import { Film, Infinity as InfinityIcon, Loader2 } from 'lucide-vue-next'
+import type { EndlessRun } from '@/types/endless'
+import { endlessClock, endlessIsActive } from '@/composables/useEndless'
+import { formatRelative } from '@/utils/inference'
+
+const props = defineProps<{ run: EndlessRun }>()
+const { t } = useI18n()
+const fraction = computed(() => (props.run.target_scenes ? Math.min(1, props.run.scenes_done / props.run.target_scenes) : 0))
+const live = computed(() => endlessIsActive(props.run))
+</script>
+
+<template>
+  <NuxtLink
+    :to="`/dashboard/endless/${run.id}`"
+    class="group block min-w-0 overflow-hidden rounded-2xl border bg-card shadow-sm transition-colors hover:border-primary/40"
+    data-testid="endless-card"
+  >
+    <div class="relative aspect-video overflow-hidden bg-muted">
+      <img v-if="run.cover_url" :src="run.cover_url" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
+      <div v-else class="flex h-full items-center justify-center bg-gradient-to-br from-muted via-muted to-primary/10">
+        <Loader2 v-if="live" class="size-6 animate-spin text-muted-foreground" />
+        <InfinityIcon v-else class="size-7 text-muted-foreground" />
+      </div>
+      <div class="absolute left-2 top-2 flex items-center gap-1.5">
+        <EndlessStatusBadge :status="run.status" class="bg-background/85! backdrop-blur" />
+      </div>
+      <span
+        v-if="run.film_url"
+        class="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white backdrop-blur"
+      >
+        <Film class="size-3" /> {{ t('endless.card.film') }}
+      </span>
+      <span class="absolute bottom-2 right-2 rounded bg-black/60 px-1.5 py-0.5 font-mono text-xs tabular-nums text-white">
+        {{ endlessClock(run.seconds) }}
+      </span>
+      <div class="absolute inset-x-0 bottom-0 h-1 bg-black/20">
+        <div class="h-full bg-primary transition-[width] duration-700" :class="live ? 'animate-pulse' : ''" :style="{ width: `${fraction * 100}%` }" />
+      </div>
+    </div>
+    <div class="min-w-0 p-3">
+      <p class="truncate font-medium">{{ run.title || t('endless.untitled') }}</p>
+      <p class="mt-0.5 line-clamp-2 break-words text-sm text-muted-foreground">{{ run.brief }}</p>
+      <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+        <span class="tabular-nums">{{ t('endless.card.scenes', { done: run.scenes_done, total: run.target_scenes }) }}</span>
+        <span v-if="live && run.current?.step" class="inline-flex min-w-0 items-center gap-1 text-primary">
+          · <span class="truncate">{{ t(`endless.step.${run.current.step}`) }}</span>
+        </span>
+        <span v-else-if="run.status === 'error' && run.error" class="min-w-0 truncate text-destructive" :title="run.error">· {{ run.error }}</span>
+        <span class="ml-auto shrink-0">{{ formatRelative(run.created) }}</span>
+      </p>
+    </div>
+  </NuxtLink>
+</template>

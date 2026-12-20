@@ -140,6 +140,7 @@
       "imageTo3d": "图像转 3D",
       "videoGeneration": "视频生成",
       "imageToVideo": "图像 → 视频",
+      "endless": "无尽视频",
       "textToSpeech": "文本转语音",
       "voiceCloning": "语音克隆",
       "audioEnhance": "音频增强",
@@ -816,6 +817,298 @@
       "stray": "剪掉的杂音",
       "score": "平均分",
       "lexicon": "使用的读音"
+    }
+  },
+  "endless": {
+    "title": "无尽视频",
+    "subtitle": "说清楚主题和场景数，然后就可以走开了。每段片段都从上一段的最后一帧开始；模型提出接下来可能发生的许多想法，由骰子决定采用哪一个。",
+    "playgroundHint": "一段会自己一幕接一幕继续下去的视频",
+    "untitled": "未命名",
+    "back": "全部运行",
+    "notFound": "这个运行不存在，或者不属于你。",
+    "yours": "你的运行",
+    "refreshing": "有运行在进行时自动刷新",
+    "rename": "重命名",
+    "seed": "种子 {n}",
+    "sceneN": "场景 {n}",
+    "form": {
+      "brief": "这段视频讲什么？",
+      "briefPlaceholder": "灯塔改为自动化前，守塔人的最后一夜。雾、一只猫、越来越响的海浪声……",
+      "title": "标题（可选）",
+      "titlePlaceholder": "留空会自动起一个",
+      "scenes": "场景数",
+      "start": "起始图片（可选）：",
+      "upload": "上传",
+      "library": "从你的图片中选",
+      "startPicked": "将从这张图片开始",
+      "startClear": "移除起始图片",
+      "underTheHood": "高级设置",
+      "go": "开始 {n} 个场景"
+    },
+    "how": {
+      "look": {
+        "title": "看",
+        "body": "视觉模型读取最后一帧：画面里有什么，画质是否还清晰。"
+      },
+      "dice": {
+        "title": "掷",
+        "body": "骰子决定转折类型并发出提示卡；高温模型提出许多想法，再由骰子选出一个。"
+      },
+      "film": {
+        "title": "拍",
+        "body": "选中的想法被写成提示词，视频模型从那一帧开始拍摄。"
+      },
+      "again": {
+        "title": "再来",
+        "body": "新片段的最后一帧成为下一个场景的开头，直到所有场景完成。"
+      }
+    },
+    "empty": {
+      "title": "还没有运行",
+      "body": "在上面开始一个，稍后再回来看。运行会排队，所以睡前可以多开几个。需要灵感？试试这些："
+    },
+    "examples": {
+      "lighthouse": "灯塔改为自动化前，雾气弥漫中守塔人的最后一夜",
+      "market": "雨中的夜市，从一只流浪狗的视角看",
+      "forest": "一只纸船顺着林间小溪漂向大海"
+    },
+    "card": {
+      "scenes": "{done} / {total} 个场景",
+      "film": "成片"
+    },
+    "status": {
+      "queued": "排队中",
+      "running": "运行中",
+      "paused": "已暂停",
+      "stopped": "已停止",
+      "done": "已完成",
+      "error": "出错"
+    },
+    "sceneStatus": {
+      "pending": "等待中",
+      "running": "制作中",
+      "done": "完成",
+      "failed": "失败"
+    },
+    "step": {
+      "look": "观察",
+      "ideate": "构思",
+      "write": "撰写",
+      "frame": "画面",
+      "refresh": "修复",
+      "film": "拍摄",
+      "last_frame": "最后一帧"
+    },
+    "stepState": {
+      "pending": "等待",
+      "running": "进行中",
+      "done": "完成",
+      "failed": "失败"
+    },
+    "kind": {
+      "continue": {
+        "label": "延续",
+        "hint": "动作在同一个镜头里继续"
+      },
+      "camera": {
+        "label": "运镜",
+        "hint": "同一时刻，镜头移动或换个角度"
+      },
+      "cut": {
+        "label": "切换",
+        "hint": "用一张新生成的图片开始新镜头"
+      },
+      "callback": {
+        "label": "回溯",
+        "hint": "让前面场景里的地点或角色再次出现"
+      }
+    },
+    "boldness": {
+      "subtle": "含蓄",
+      "clear": "明显",
+      "bold": "大胆"
+    },
+    "frameSource": {
+      "generated": "生成的图片",
+      "carried": "沿用的帧",
+      "refreshed": "修复后的帧",
+      "cut": "新图片"
+    },
+    "look": {
+      "subject": "主体",
+      "setting": "场景",
+      "camera": "镜头",
+      "light": "光线",
+      "mood": "氛围",
+      "motion_hint": "动作"
+    },
+    "visibility": {
+      "PUBLIC": "公开",
+      "UNLISTED": "不公开列出（仅链接）",
+      "PRIVATE": "仅会员",
+      "SECRET": "仅自己"
+    },
+    "player": {
+      "label": "无尽视频播放器。空格键播放或暂停，方向键切换场景。",
+      "firstOnWay": "第一个片段正在生成，完成后会在这里播放。",
+      "noClips": "还没有片段。",
+      "waiting": "下一个场景正在制作",
+      "moreComing": "后面还有更多场景",
+      "play": "播放",
+      "pause": "暂停",
+      "prev": "上一个场景",
+      "next": "下一个场景",
+      "scrubber": "场景",
+      "view": "播放内容",
+      "film": "成片",
+      "scenes": "场景",
+      "captions": "字幕",
+      "mute": "静音",
+      "unmute": "取消静音",
+      "fullscreen": "全屏"
+    },
+    "strip": {
+      "title": "场景",
+      "label": "本次运行的场景",
+      "follow": "跟随播放"
+    },
+    "trace": {
+      "title": "这个场景是怎么做出来的",
+      "empty": "场景制作完成后会出现在这里。",
+      "playScene": "播放此场景",
+      "noBeat": "还没有选定情节。",
+      "look": "模型看到了什么",
+      "lookedAt": "模型看的那一帧",
+      "noLook": "还没有观察。",
+      "noLookFirst": "开场场景从文字描述开始，所以没有画面可看。",
+      "quality": "画质",
+      "threshold": "低于 {n} 时修复",
+      "dice": "骰子",
+      "noDice": "还没有掷。",
+      "kind": "类型",
+      "boldness": "大胆程度",
+      "draw": "抽取",
+      "pickedOf": "{total} 个想法中的第 {n} 个",
+      "seed": "种子",
+      "references": "沿用的画面来自",
+      "cards": "发出的卡片",
+      "rawDraw": "全部抽取记录",
+      "options": "候选想法（{n}）",
+      "noOptions": "还没有想法。",
+      "picked": "骰子选中",
+      "frames": "画面",
+      "before": "修复前",
+      "after": "修复后",
+      "refreshedNote": "沿用的帧变得模糊，因此在拍摄前做了修复。",
+      "start": "第一帧",
+      "last": "最后一帧",
+      "prompts": "提示词",
+      "noPrompts": "还没有写。",
+      "videoPrompt": "视频提示词",
+      "imagePrompt": "图片提示词",
+      "copy": "复制",
+      "copied": "已复制",
+      "steps": "步骤",
+      "noSteps": "还没有步骤。",
+      "attempt": "第 {n} 次尝试",
+      "local": "在工作节点上",
+      "seconds": "{n} 秒",
+      "openRequest": "请求",
+      "detail": "请求了什么，返回了什么"
+    },
+    "controls": {
+      "pause": "暂停",
+      "resume": "继续",
+      "stop": "停止",
+      "pausedHint": "已暂停。正在进行的步骤完成后会等你继续。",
+      "addScenes": "添加场景",
+      "add": "添加 {n} 个",
+      "steer": "引导",
+      "steerHint": "从下一个场景起作用于构思的备注，例如“把城市拉近一点”。",
+      "steerPlaceholder": "希望多一些什么，或少一些什么？",
+      "send": "发送备注",
+      "fromScene": "从场景 {n} 起",
+      "film": "成片",
+      "filmHint": "把完成的片段拼成一段视频，也可以配一首歌。",
+      "filmReady": "成片已就绪。重新拼接可以加入新场景或更换歌曲。",
+      "pickSong": "添加歌曲",
+      "noSong": "不配歌",
+      "assemble": "拼接成片",
+      "reassemble": "重新拼接",
+      "assembling": "拼接中……",
+      "download": "下载成片",
+      "visibility": "谁可以看",
+      "delete": "删除",
+      "deleteTitle": "删除这个运行？",
+      "deleteBody": "运行及其记录将被删除。其中的图片、片段和请求会保留在你的媒体库中。",
+      "deleteConfirm": "删除运行",
+      "cancel": "取消",
+      "log": "运行记录（{n}）"
+    },
+    "toast": {
+      "paused": "将在当前步骤后暂停",
+      "resumed": "已继续",
+      "stopped": "将在当前步骤后停止",
+      "extended": "已追加 {n} 个场景",
+      "steered": "备注已添加，从下一个场景起生效",
+      "assembling": "正在拼接成片",
+      "saved": "已保存"
+    },
+    "errors": {
+      "start": "无法开始运行。",
+      "action": "操作没有成功。",
+      "delete": "无法删除运行。",
+      "upload": "无法上传图片。",
+      "notImage": "这不是图片。"
+    },
+    "settings": {
+      "models": "模型",
+      "model": {
+        "language": "构思与撰写",
+        "vision": "观察",
+        "image": "图片",
+        "video": "视频"
+      },
+      "auto": "自动（第一个可用的）",
+      "clip": "片段",
+      "seconds": "每段秒数",
+      "size": "尺寸",
+      "fps": "帧率",
+      "quality": "质量",
+      "qualityFast": "快速",
+      "qualityHq": "高质量",
+      "steps": "步数",
+      "guidance": "引导强度",
+      "imageStrength": "首帧强度",
+      "default": "默认",
+      "seed": "运行种子",
+      "random": "随机",
+      "negative": "每个片段都要避免",
+      "negativeHint": "例如：文字、水印、模糊",
+      "ideas": "构思",
+      "ideasHint": "每个场景提出多少个想法、有多天马行空。选中的想法由撰写模型写成提示词。",
+      "ideaCount": "每场景想法数",
+      "ideaTemperature": "构思温度",
+      "topP": "Top p",
+      "writingTemperature": "撰写温度",
+      "dice": "骰子",
+      "diceHint": "每个场景转折类型和大胆程度的权重，以及发出的卡片数。",
+      "cards": "卡片",
+      "refresh": "画面修复",
+      "refreshHint": "沿用的帧会逐渐丢失细节。修复会在再次拍摄前把画面恢复清晰。",
+      "policy": "何时修复",
+      "policies": {
+        "never": "从不",
+        "auto": "画面评分偏低时",
+        "every_n": "每隔几个场景",
+        "always": "每个场景"
+      },
+      "threshold": "低于此分",
+      "every": "每 N 个场景",
+      "style": "风格",
+      "styleHint": "会追加到每个图片和片段的提示词中。",
+      "stylePlaceholder": "例如：35mm 胶片、柔和颗粒、低饱和色调",
+      "reset": "恢复默认"
     }
   },
   "lightbox": {

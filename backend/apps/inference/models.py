@@ -8,6 +8,8 @@ from django.utils import timezone
 
 from apps.core.models import BaseModel
 
+from .endless_models import EndlessScene, EndlessStep, EndlessVideo  # noqa: F401  (PRD 26)
+
 # How long after the last successful proxy / probe a provider stays "online"
 # without any new evidence. Two minutes leaves room for occasional latency
 # spikes without flapping the UI.

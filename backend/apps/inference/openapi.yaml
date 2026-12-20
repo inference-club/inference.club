@@ -143,6 +143,8 @@ tags:
     description: Upload media, list your library, read asset metadata and bytes.
   - name: Studio
     description: Narration Studio (episodes, segments, takes). Full members only.
+  - name: Endless
+    description: Videos that continue themselves, one clip at a time, with the whole trace kept. Full members only.
 
 paths:
   # ---------------------------------------------------------------- Models
@@ -1066,6 +1068,209 @@ paths:
         "429": { $ref: "#/components/responses/RateLimitedOrAtCapacity" }
         "502": { $ref: "#/components/responses/UpstreamError" }
         "503": { $ref: "#/components/responses/AsyncDisabled" }
+
+  # ----------------------------------------------------------------- Endless
+  /endless:
+    get:
+      tags: [Endless]
+      operationId: listEndless
+      summary: Your Endless runs
+      description: Newest first, in the summary shape. `limit` (default 60, max 200) and `offset` page through them; `next_offset` is null on the last page.
+      parameters:
+        - { name: limit, in: query, schema: { type: integer } }
+        - { name: offset, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: "`{data: [EndlessRunSummary], count, next_offset}`."
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/EndlessRunSummary" } }
+                  count: { type: integer }
+                  next_offset: { type: [integer, "null"] }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+    post:
+      tags: [Endless]
+      operationId: startEndless
+      summary: Start a video that continues itself
+      description: |
+        Make one picture, film a clip from it, look at the clip's last frame,
+        decide what happens next and continue from that frame, scene after
+        scene. Every creative decision is a model call (an ordinary async job
+        you will see in the queue); every *choice* (kind of scene, boldness,
+        stimulus cards, which of the proposed ideas wins, clip seeds) is a
+        seeded dice draw stored on the scene. One run per member is
+        `running` at a time; others wait as `queued` in the order they were
+        made. Full members only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [brief]
+              properties:
+                brief: { type: string, maxLength: 4000, description: "What the video is about." }
+                title: { type: string, maxLength: 200 }
+                scenes: { type: integer, minimum: 1, maximum: 500, default: 12 }
+                start_image: { type: string, description: "Optional first frame: `asset:<public_id>` of one of your images." }
+                seed: { type: [integer, string], description: "0 to 2^63-1. Random when omitted; returned as a string." }
+                settings: { $ref: "#/components/schemas/EndlessSettings" }
+            example: { brief: "a lighthouse keeper's long night", scenes: 40, settings: { style: "35mm film, soft grain" } }
+      responses:
+        "201":
+          description: The run (with its trace so far).
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EndlessRun" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+        "503": { $ref: "#/components/responses/AsyncDisabled" }
+  /endless/defaults:
+    get:
+      tags: [Endless]
+      operationId: getEndlessDefaults
+      summary: Default settings and the models a run would use
+      description: What a run started now would use when `settings` is left out, so a form or an agent can show and change it.
+      responses:
+        "200":
+          description: "`settings` (the defaults), `dice` (the default weights), `deck_size` (stimulus cards), `prompt_version`, `models` (what each role would use for you now: language, vision, image, video) and `limits`."
+        "401": { $ref: "#/components/responses/Unauthorized" }
+  /endless/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string }, description: "The run's `id`." }
+    get:
+      tags: [Endless]
+      operationId: getEndless
+      summary: One run with its whole trace
+      description: Every scene with what was seen, the ideas, the dice draws, the chosen beat, the prompts, the frames and the clip, and every step with its job, timing and raw reply.
+      responses:
+        "200":
+          description: The run, every scene and every step.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EndlessRun" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    patch:
+      tags: [Endless]
+      operationId: updateEndless
+      summary: Rename a run or change who sees its frames and films
+      description: Only `title` and `visibility` can change. The visibility is applied to the frames and films the run has made and will make.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: { type: string, maxLength: 200 }
+                visibility: { $ref: "#/components/schemas/Visibility" }
+      responses:
+        "200":
+          description: The run.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/EndlessRun" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      tags: [Endless]
+      operationId: deleteEndless
+      summary: Stop and delete a run
+      description: Queued jobs it no longer needs are canceled. Its finished requests and media stay in your library.
+      responses:
+        "204": { description: Deleted. }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /endless/{id}/extend:
+    post:
+      tags: [Endless]
+      operationId: extendEndless
+      summary: Add scenes
+      description: Raises the target. A `done` or `stopped` run is queued again and carries on from its last frame.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [scenes], properties: { scenes: { type: integer, minimum: 1, maximum: 500 } } }
+      responses:
+        "200": { description: The run. }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /endless/{id}/steer:
+    post:
+      tags: [Endless]
+      operationId: steerEndless
+      summary: Give the run a director's note
+      description: The note is added to `notes` with `from_scene`, the first scene whose ideas will see it (the next ideas step on).
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [text], properties: { text: { type: string, maxLength: 500 } } }
+      responses:
+        "200": { description: The run. }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /endless/{id}/pause:
+    post:
+      tags: [Endless]
+      operationId: pauseEndless
+      summary: Pause after the step in flight
+      description: The job in flight finishes and its result is kept; nothing new starts until `resume`.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: The run. }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: The run is not running or queued. }
+  /endless/{id}/resume:
+    post:
+      tags: [Endless]
+      operationId: resumeEndless
+      summary: Resume a paused, stopped or failed run
+      description: The run goes back into your queue (and runs at once if nothing else is). Use `extend` for a run that has made all its scenes.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: The run. }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: Nothing to resume. }
+  /endless/{id}/stop:
+    post:
+      tags: [Endless]
+      operationId: stopEndless
+      summary: Stop after the step in flight
+      description: The run becomes `stopped`; it can be extended or resumed later.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "200": { description: The run. }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: The run has already ended. }
+  /endless/{id}/assemble:
+    post:
+      tags: [Endless]
+      operationId: assembleEndless
+      summary: Join the finished clips into one film
+      description: |
+        FFmpeg on the server joins the clips in order (dropping each later
+        clip's first frame, which repeats the previous last frame) and,
+        with `music`, lays a song from your library underneath (looped or
+        trimmed, faded out). The film is stored as a normal video request;
+        `film_url` appears on the run when it is ready (`assembling` is true
+        meanwhile). Repeatable.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { music: { type: string, description: "`asset:<public_id>` of a song." } } }
+      responses:
+        "202": { description: The run, with `assembling` true. }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { description: There are no finished clips yet. }
 
   # ----------------------------------------------------------------- Agent
   /agent:
@@ -3315,6 +3520,103 @@ components:
         variants: { type: array, items: { $ref: "#/components/schemas/Variant" } }
         created_on: { type: string, format: date-time }
         modified_on: { type: string, format: date-time }
+    EndlessSettings:
+      type: object
+      description: |
+        Partial overrides of the defaults (GET /v1/endless/defaults); unknown
+        keys are rejected. Groups: `clip` (seconds 2-10, width, height, fps,
+        quality fast|hq, steps, guidance, image_strength), `ideas` (count 3-40,
+        temperature, top_p), `writing` (temperature), `image` (steps,
+        guidance), `refresh` (policy never|auto|every_n|always, threshold
+        0-100, every), `dice` (weights for continue, camera, cut, callback,
+        subtle, clear, bold; cards 0-8), `models` (language, vision, image,
+        video), and `style` (text added to every picture and clip prompt).
+      additionalProperties: true
+    EndlessAsset:
+      type: [object, "null"]
+      properties:
+        id: { type: string }
+        url: { type: string }
+    EndlessStep:
+      type: object
+      properties:
+        kind: { type: string, enum: [look, ideate, write, frame, refresh, film, last_frame] }
+        attempt: { type: integer }
+        status: { type: string, enum: [running, done, failed] }
+        started_at: { type: [string, "null"], format: date-time }
+        finished_at: { type: [string, "null"], format: date-time }
+        seconds: { type: [number, "null"] }
+        request:
+          type: [object, "null"]
+          description: The async job behind the step (null for local steps).
+          properties:
+            id: { type: string }
+            model: { type: string }
+            inference_type: { type: string }
+            status: { type: string }
+        detail: { type: object, description: "What was asked (prompt, temperature, …), the raw reply and what was parsed." }
+    EndlessScene:
+      type: object
+      properties:
+        index: { type: integer }
+        status: { type: string, enum: [pending, running, done, failed] }
+        kind: { type: string, enum: [continue, camera, cut, callback] }
+        boldness: { type: string, enum: [subtle, clear, bold] }
+        cards: { type: array, items: { type: string } }
+        look: { type: object, description: "What the vision model saw, with `quality` 0-100." }
+        options: { type: array, items: { type: object, properties: { title: { type: string }, beat: { type: string }, why: { type: string } } } }
+        picked: { type: [integer, "null"] }
+        draw: { type: object, description: "Every dice draw (seed key, weights, raw numbers) so the scene can be replayed." }
+        beat: { type: string }
+        video_prompt: { type: string }
+        image_prompt: { type: string }
+        reference_scenes: { type: array, items: { type: integer } }
+        frame_source: { type: string, enum: ["", carried, refreshed, generated, cut] }
+        start_frame: { $ref: "#/components/schemas/EndlessAsset" }
+        refreshed_from: { $ref: "#/components/schemas/EndlessAsset" }
+        clip: { $ref: "#/components/schemas/EndlessAsset" }
+        last_frame: { $ref: "#/components/schemas/EndlessAsset" }
+        seconds: { type: [number, "null"] }
+        error: { type: string }
+        started_at: { type: [string, "null"], format: date-time }
+        finished_at: { type: [string, "null"], format: date-time }
+        steps: { type: array, items: { $ref: "#/components/schemas/EndlessStep" } }
+    EndlessRunSummary:
+      type: object
+      properties:
+        id: { type: string }
+        title: { type: string }
+        brief: { type: string }
+        status: { type: string, enum: [queued, running, paused, stopped, done, error] }
+        target_scenes: { type: integer }
+        scenes_done: { type: integer }
+        seconds: { type: number, description: "Seconds of finished video." }
+        cover_url: { type: [string, "null"] }
+        film_url: { type: [string, "null"] }
+        visibility: { $ref: "#/components/schemas/Visibility" }
+        prompt_version: { type: string }
+        assembling: { type: boolean }
+        created: { type: string, format: date-time }
+        started_at: { type: [string, "null"], format: date-time }
+        finished_at: { type: [string, "null"], format: date-time }
+        error: { type: string }
+        current:
+          type: object
+          properties:
+            scene: { type: [integer, "null"] }
+            step: { type: [string, "null"], description: "The step in flight, or null." }
+    EndlessRun:
+      allOf:
+        - $ref: "#/components/schemas/EndlessRunSummary"
+        - type: object
+          properties:
+            seed: { type: string }
+            settings: { $ref: "#/components/schemas/EndlessSettings" }
+            notes: { type: array, items: { type: object, properties: { text: { type: string }, from_scene: { type: integer }, at: { type: string, format: date-time } } } }
+            events: { type: array, items: { type: object, properties: { at: { type: string, format: date-time }, message: { type: string } } } }
+            assembled: { type: [object, "null"] }
+            assemble_error: { type: string }
+            scenes: { type: array, items: { $ref: "#/components/schemas/EndlessScene" } }
     EpisodeSummary:
       type: object
       properties:

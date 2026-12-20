@@ -61,6 +61,30 @@ def reap_stuck_jobs():
     return jobs.reap_stuck_jobs()
 
 
+# --- Endless (PRD 26) ----------------------------------------------------------
+
+
+@shared_task(name="apps.inference.tasks.advance_endless")
+def advance_endless(run_id):
+    """Do the next small things for one Endless run (never waits on a GPU)."""
+    from . import endless
+    endless.advance(run_id)
+
+
+@shared_task(name="apps.inference.tasks.endless_tick")
+def endless_tick():
+    """Beat safety net: start queued runs whose turn came, re-advance quiet ones."""
+    from . import endless
+    return endless.tick()
+
+
+@shared_task(name="apps.inference.tasks.assemble_endless")
+def assemble_endless(run_id, music_asset_id=None):
+    """Join an Endless run's clips into one film (optionally over a song)."""
+    from . import endless
+    endless.assemble(run_id, music_asset_id)
+
+
 @shared_task(name="apps.inference.tasks.process_segment")
 def process_segment(segment_id):
     """Run the narration pipeline (clean → ASR → trim → grade) on one segment's

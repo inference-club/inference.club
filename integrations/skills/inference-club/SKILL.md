@@ -140,6 +140,29 @@ INFERENCE_CLUB_API_KEY=… $IC instance add homelab --base-url https://club.exam
 $IC -I homelab do "what's in my queue?"
 ```
 
+### Endless: a long video that continues itself
+
+For "make me a video about X, N scenes": the server makes a clip, looks at its last
+frame, deals dice for what kind of thing happens next, has the language model propose
+many ideas, lets the dice pick one, and continues from that frame — for hours, without
+you. You start it, check on it, steer it and, at the end, assemble the film.
+
+```bash
+$IC endless start "a lighthouse keeper's long night" --scenes 40 --style "35mm film, grain"
+$IC endless status                     # your runs
+$IC endless status <id>                # one run: scenes, beats, clip URLs, frame quality
+$IC endless steer <id> "bring the city closer"   # applies from the next scene's ideas
+$IC endless extend <id> 10             # more scenes (a finished run carries on)
+$IC endless pause|resume|stop <id>
+$IC endless assemble <id> --music asset:<song-id> -o film.mp4
+```
+
+One run per account works at a time; more wait as `queued`. A scene takes a few
+minutes. Don't poll more than every minute or two, and don't start the same brief
+twice. `--seed N` makes every dice draw repeatable; `--set group.key=value` changes a
+setting (see `$IC api GET /v1/endless/defaults`). MCP: `endless_start`,
+`endless_status`, `endless_steer`, `endless_extend`, `endless_assemble`.
+
 ## How to work
 
 1. **Pick the model by `service_type`** (`ic.py models --type image`). Omitting `-m`

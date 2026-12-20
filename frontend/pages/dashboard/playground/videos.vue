@@ -2,12 +2,14 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import {
-  AudioLines, ChevronDown, Clapperboard, Dices, Film, Images, Loader2, Sparkles, Square, Upload, Video, X,
+  AudioLines, ChevronDown, Clapperboard, Dices, Film, Images, Infinity as InfinityIcon, Loader2, Sparkles, Square, Upload,
+  Video, X,
 } from 'lucide-vue-next'
 import { useVideoGeneration, type VideoOptions } from '@/composables/useVideoGeneration'
 import type { ModelInfo } from '@/composables/usePlayground'
 
 definePageMeta({ layout: 'app', requireAuth: true, gateTitleKey: 'dashboard.items.videoGeneration' })
+const { t } = useI18n()
 
 const { listVideoModels, generate } = useVideoGeneration()
 const prefill = usePlaygroundPrefill()
@@ -337,16 +339,23 @@ onBeforeUnmount(() => {
           Describe a scene — or drop in a first frame — and generate a short video.
         </p>
       </div>
-      <Select v-model="model" :disabled="loadingModels || !models.length">
-        <SelectTrigger class="w-full sm:w-[18rem] font-mono text-xs">
-          <SelectValue :placeholder="loadingModels ? 'Loading models…' : 'Select a model'" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem v-for="m in models" :key="m.id" :value="m.id" class="font-mono text-xs">
-            {{ m.id }}
-          </SelectItem>
-        </SelectContent>
-      </Select>
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <Button variant="ghost" size="sm" class="gap-1.5" as-child :title="t('endless.playgroundHint')">
+          <NuxtLink to="/dashboard/endless">
+            <InfinityIcon class="size-4" /> {{ t('endless.title') }}
+          </NuxtLink>
+        </Button>
+        <Select v-model="model" :disabled="loadingModels || !models.length">
+          <SelectTrigger class="w-full sm:w-[18rem] font-mono text-xs">
+            <SelectValue :placeholder="loadingModels ? 'Loading models…' : 'Select a model'" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem v-for="m in models" :key="m.id" :value="m.id" class="font-mono text-xs">
+              {{ m.id }}
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
     </div>
 
     <div v-if="modelsError" class="p-3 mb-4 bg-muted text-muted-foreground rounded text-sm">

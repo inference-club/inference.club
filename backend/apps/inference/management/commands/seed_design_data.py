@@ -22,6 +22,7 @@ import struct
 import subprocess
 import tempfile
 import wave
+from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
@@ -208,6 +209,7 @@ class Command(BaseCommand):
         provider, models = self._seed_provider(user)
         requests = self._seed_requests(user, provider, models)
         self._seed_curation(user, requests)
+        self._seed_endless(user, provider, requests)
         self._seed_artifact(user)
         self._seed_reimagining(user)
         self._print_verification(user)
@@ -898,6 +900,170 @@ class Command(BaseCommand):
             },
         )
         self.stdout.write("Seeded Lost in Description rounds design-reimagine(-2)")
+
+    # --- Endless (PRD 26) ---------------------------------------------------------
+
+    def _seed_endless(self, user, provider, requests):
+        """A finished Endless run (four scenes, one refreshed, one cut, an
+        assembled film) and one paused part-way through filming, at fixed
+        public_ids. Clips are the seeded videos; frames are generated PNGs.
+        The paused run's film step waits on a request that is never
+        dispatched (not async), so the beat tick leaves it as it is and the
+        member's queue is never blocked."""
+        from apps.inference import endless as engine
+        from apps.inference import endless_prompts as prompts
+        from apps.inference.models import EndlessScene, EndlessStep, EndlessVideo
+
+        clips = [requests["video"].assets.filter(kind=MediaAsset.OUTPUT_VIDEO).first(),
+                 requests["video_2"].assets.filter(kind=MediaAsset.OUTPUT_VIDEO).first()]
+        old = MediaAsset.objects.filter(user=user, inference_request__isnull=True,
+                                        metadata__endless__startswith="design-endless")
+        for a in old:
+            a.file.delete(save=False)
+        old.delete()
+
+        def frame(run_id, index, role, hue):
+            a = MediaAsset(user=user, kind=MediaAsset.OUTPUT_IMAGE, content_type="image/png",
+                           visibility="PUBLIC",
+                           metadata={"endless": run_id, "scene": index, "role": role})
+            data = make_png(hue, 256)
+            a.size_bytes = len(data)
+            a.file.save(f"endless-{index}-{role}.png", ContentFile(data), save=False)
+            a.save()
+            return a
+
+        stuck = self._upsert_request(
+            user, provider, "design-endless-film",
+            inference_type="VIDEO", model_name=requests["video"].model_name,
+            payload={"model": requests["video"].model_name,
+                     "prompt": "The lamp room turns slowly as the beam sweeps the fog.",
+                     "has_image": True, "duration": 5, "fps": 24, "width": 1024, "height": 576},
+            results={},
+        )
+        stuck.status = "QUEUED"  # never dispatched: is_async stays False
+        stuck.save(update_fields=["status", "modified_on"])
+
+        now = timezone.now()
+        beats = [
+            ("Lamp Lit", "A keeper climbs the spiral stair and the great lamp flares to life.", "cut"),
+            ("Fog Rolls In", "Fog pours over the rocks and swallows the beam's far end.", "continue"),
+            ("Gulls Lift", "Gulls burst from the gallery rail and wheel through the light.", "camera"),
+            ("Harbour Below", "Far below, a small boat's lantern answers the beam.", "cut"),
+        ]
+        kinds_bold = ["clear", "subtle", "bold", "clear"]
+
+        def seed_run(public_id, title, status, target, n_done, live):
+            run, _ = EndlessVideo.objects.update_or_create(
+                public_id=public_id,
+                defaults={
+                    "user": user, "title": title, "status": status,
+                    "brief": "A lighthouse keeper's long night, from dusk to the first boat home.",
+                    "target_scenes": target, "seed": 424242 if not live else 777,
+                    "settings": engine.default_settings(),
+                    "prompt_version": prompts.PROMPT_VERSION, "visibility": "PUBLIC",
+                    "notes": [{"text": "bring the harbour closer", "from_scene": 3,
+                               "at": now.isoformat()}],
+                    "state": {"failures_in_row": 0, "events": [
+                        {"at": now.isoformat(), "message": "Made, 4 scenes asked for."},
+                        {"at": now.isoformat(), "message": "Started."},
+                        *({"at": now.isoformat(), "message": f"Scene {i + 1} done.", "scene": i}
+                          for i in range(n_done)),
+                        *([{"at": now.isoformat(), "message": "Paused."}] if live else
+                          [{"at": now.isoformat(), "message": "Done: 4 scenes."},
+                           {"at": now.isoformat(), "message": "Film assembled from 4 clips."}]),
+                    ]},
+                    "started_at": now - timedelta(minutes=40),
+                    "finished_at": None if live else now,
+                    "film": None if live else clips[0],
+                },
+            )
+            run.scenes.all().delete()
+            cover = None
+            prev_last = None
+            for i in range(n_done + (1 if live else 0)):
+                title_i, beat, kind = beats[i]
+                in_flight = live and i == n_done
+                hand = engine.roll_dice(engine.default_settings(), run.seed, i,
+                                        done_scenes=i, previous_kind=beats[i - 1][2] if i else None)
+                look = {} if i == 0 else {
+                    "subject": "a lighthouse on black rocks", "setting": "a rocky coast at night",
+                    "camera": "wide, low angle", "light": "the lamp's beam, cold moonlight",
+                    "mood": "watchful", "motion_hint": "the beam turning",
+                    "quality": [None, 84, 57, 71][i], "problems": [] if i != 2 else ["soft edges"]}
+                refreshed = i == 2
+                options = [{"title": t, "beat": b, "why": "keeps the night moving"}
+                           for t, b, _ in beats] + [
+                    {"title": "Storm Breaks", "beat": "Rain sheets across the glass.", "why": "weather"},
+                    {"title": "Keeper's Tea", "beat": "Steam curls from a mug by the log book.",
+                     "why": "a quiet beat"}]
+                start = frame(public_id, i, "start", 0.08 * i + 0.55)
+                before = prev_last if refreshed else None
+                last = None if in_flight else frame(public_id, i, "last_frame", 0.08 * i + 0.6)
+                draw = dict(hand["draw"], pick={"seed": f"{run.seed}:{i}:pick", "index": i,
+                                                "count": len(options)})
+                if i == 0:
+                    draw["forced"] = "opening"
+                if i:
+                    draw["refresh"] = {"policy": "auto", "quality": look["quality"],
+                                       "threshold": 62, "every": 4, "fire": refreshed}
+                scene = EndlessScene.objects.create(
+                    video=run, index=i, status="running" if in_flight else "done",
+                    kind=kind, boldness=kinds_bold[i], cards=hand["cards"], look=look,
+                    options=options, picked=i, draw=draw, beat=beat,
+                    video_prompt=f"{beat} The camera holds steady as the light moves; "
+                                 "wind and distant surf.",
+                    image_prompt=(f"{beat} Cinematic, cold blue night, warm lamp light."
+                                  if kind == "cut" else ""),
+                    reference_scenes=[0] if i == 3 else [],
+                    start_frame=start, refreshed_from=before,
+                    clip=None if in_flight else clips[i % 2], last_frame=last,
+                    frame_source=("generated" if i == 0 else "refreshed" if refreshed
+                                  else "cut" if kind == "cut" else "carried"),
+                    seconds=None if in_flight else 5.0,
+                    started_at=now - timedelta(minutes=40 - 9 * i),
+                    finished_at=None if in_flight else now - timedelta(minutes=32 - 9 * i),
+                )
+                cover = cover or start
+                prev_last = last
+                t0 = now - timedelta(minutes=40 - 9 * i)
+
+                def step(kind_, job, secs, **detail):
+                    nonlocal t0
+                    EndlessStep.objects.create(
+                        scene=scene, kind=kind_, attempt=1,
+                        status="running" if secs is None else "done", job=job,
+                        detail={"model": job.model_name if job else "", **detail},
+                        started_at=t0,
+                        finished_at=None if secs is None else t0 + timedelta(seconds=secs))
+                    if secs:
+                        t0 = t0 + timedelta(seconds=secs)
+
+                if i:
+                    step("look", requests["llm"], 6.2, asked={"temperature": 0.2},
+                         reply=json.dumps(look))
+                step("ideate", requests["llm"], 31.5,
+                     asked={"count": len(options), "temperature": 1.15, "top_p": 0.95},
+                     parsed=len(options))
+                step("write", requests["llm"], 9.8, asked={"temperature": 0.6})
+                if kind == "cut":
+                    step("frame", requests["image"], 14.1,
+                         asked={"size": "1024x576",
+                                "references": [{"scene": 0, "asset": cover.public_id}] if i == 3 else []})
+                if refreshed:
+                    step("refresh", requests["image"], 16.4,
+                         asked={"prompt": prompts.REFRESH_PROMPT, "quality": look["quality"]})
+                if in_flight:
+                    step("film", stuck, None, asked={"duration": 5, "fps": 24})
+                else:
+                    step("film", requests["video" if i % 2 == 0 else "video_2"], 212.0,
+                         asked={"duration": 5, "fps": 24, "seed": 1000 + i})
+                    step("last_frame", None, 0.4, local=True, image=last.public_id)
+            run.cover = cover
+            run.save(update_fields=["cover", "modified_on"])
+
+        seed_run("design-endless", "The Lighthouse Keeper", "done", 4, 4, live=False)
+        seed_run("design-endless-live", "The Lighthouse Keeper, take two", "paused", 6, 2, live=True)
+        self.stdout.write("Seeded Endless runs design-endless (done) and design-endless-live (paused)")
 
     def _seed_artifact(self, user):
         """One artifact with every non-media block kind, a long unbroken token
