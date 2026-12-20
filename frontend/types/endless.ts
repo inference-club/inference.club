@@ -43,7 +43,7 @@ export interface EndlessSettings {
     bold: number
     cards: number
   }
-  refresh: { policy: EndlessRefreshPolicy; threshold: number; every: number }
+  refresh: { policy: EndlessRefreshPolicy; threshold: number; every: number; recut_below: number }
   style: string
 }
 

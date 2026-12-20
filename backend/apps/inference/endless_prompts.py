@@ -12,7 +12,7 @@ the dealt hand and do the creative and perceptual work around it.
 import json
 import re
 
-PROMPT_VERSION = "2026-12-19.1"
+PROMPT_VERSION = "2026-12-20.1"
 
 # --- stimulus deck ------------------------------------------------------------
 # Suggestions the ideas model may use or ignore. Concrete and visual, about the
@@ -186,22 +186,25 @@ BOLDNESS_TEXT = {
 
 LOOK_SYSTEM = (
     "You look at one still frame from a video and describe exactly what is visible, "
-    "plainly and concretely. You also judge the picture's technical quality as a "
-    "starting frame for the next clip: sharpness, detail, coherent shapes and "
-    "anatomy, no smearing, melting, warping, heavy noise, washed-out or crushed "
-    "colour, or text garbage. 100 is a crisp, clean, coherent frame; 50 is soft and "
-    "smeary but readable; under 30 is falling apart.\n\n"
+    "plainly and concretely. Then you judge it for one purpose: how good is this as "
+    "the first frame of a new video clip? Score sharpness, exposure, and whether a "
+    "subject and setting are clearly readable, with no smearing, ghosting, melting, "
+    "warping, heavy noise or text garbage. 100 is a crisp, well-exposed, coherent "
+    "frame; 60 is soft but clearly readable. A hazy, blown-out, nearly empty or "
+    "blurred frame scores under 40, even if it looks atmospheric. usable is false "
+    "when a new clip could not sensibly start from this frame.\n\n"
     "Reply with ONE JSON object and nothing else:\n"
     '{"subject": "...", "setting": "...", "camera": "shot size, angle, lens feel", '
     '"light": "...", "mood": "...", "motion_hint": "what looks like it is about to move", '
-    '"quality": 0-100, "problems": ["short phrases, empty if none"]}'
+    '"quality": 0-100, "usable": true or false, "problems": ["short phrases, empty if none"]}'
 )
 
 
 def look_text(brief: str) -> str:
     return (
         f"The video is about: {brief.strip()}\n\n"
-        "This is the last frame of the most recent clip. Describe it and score it."
+        "This is the last frame of the most recent clip; the next clip would start "
+        "from it. Describe it and score it."
     )
 
 
@@ -212,9 +215,16 @@ IDEATE_SYSTEM = (
     "five-second clip at a time. Each clip starts from the last frame of the one "
     "before. You propose what could happen next. Ideas must be visual and "
     "filmable in about five seconds, follow from what is on screen now, and keep "
-    "the video's brief alive. Be inventive and varied: different subjects, "
-    "movements, scales and moods across the options. No text, captions, logos or "
+    "the video's brief alive. Be inventive and varied: different movements, "
+    "framings, scales and moods across the options. No text, captions, logos or "
     "brands in the picture; no named real people.\n\n"
+    "Every option must leave the picture readable at the end of its clip, because "
+    "that last frame starts the next clip. No beat may end by obscuring the frame: "
+    "no fog, smoke, steam, mist or dust swallowing the view, no whiteout, blackout "
+    "or fade, no flare or glare filling the frame, no extreme motion blur, no "
+    "camera pushed into a surface, and not everything leaving frame so it is empty. "
+    "Atmosphere is welcome as long as the subject and setting stay clearly "
+    "visible.\n\n"
     "Reply with ONE JSON object and nothing else:\n"
     '{"options": [{"title": "two to five words", "beat": "one or two sentences of '
     'what happens on screen", "why": "a few words on why it is interesting"}, ...]}'
@@ -226,13 +236,28 @@ def _bullets(items):
 
 
 def ideate_text(*, brief, scene_index, target, recent_beats, look, kind, boldness,
-                cards, notes, avoid, count, opening=False, callbacks=None) -> str:
+                cards, notes, avoid, count, opening=False, callbacks=None,
+                recut=False) -> str:
     """The user message for the ideas model."""
     parts = [f"Brief: {brief.strip()}", f"This is scene {scene_index + 1} of {target}."]
     if opening:
         parts.append(
             "This is the opening scene. There is no picture yet: propose openings "
-            "that set the place, the light and the feeling."
+            "that set the place, the light and the feeling. Every option must show "
+            "the brief's main subject clearly in frame. Options differ in framing, "
+            "moment, distance and light, not in subject."
+        )
+    else:
+        parts.append(
+            "The brief is the spine. Most options should keep its main subject or "
+            "its direct surroundings in play, and the story should make progress "
+            "toward what the brief describes rather than circling."
+        )
+    if recut:
+        parts.append(
+            "The last clip ended on an unusable frame, so this scene starts from a "
+            "freshly painted picture. Pick the story up again with the brief's "
+            "subject clearly in view."
         )
     if recent_beats:
         parts.append("The story so far (oldest first):\n" + _bullets(recent_beats))
@@ -260,13 +285,20 @@ def ideate_text(*, brief, scene_index, target, recent_beats, look, kind, boldnes
 
 # --- write --------------------------------------------------------------------
 
+_WRITE_ENDING = (
+    "Its last sentence describes the final moment of the clip as a clear, sharp, "
+    "well-exposed, stable composition with the subject and setting visible: that "
+    "moment becomes the first frame of the next clip. Keep the look consistent "
+    "throughout: no fades or transitions, no text or captions on screen."
+)
+
 WRITE_SYSTEM = (
     "You write prompts for an image-to-video model (LTX). The clip starts from a "
     "given first frame and lasts about {seconds} seconds. Write ONE flowing "
     "paragraph in present tense, 60 to 120 words: the subject, the action as it "
     "unfolds over the clip, the camera move, the light, and the sound you would "
     "hear. Describe only what is seen and heard; no titles, no lists, no "
-    "camera-settings jargon, no text on screen.\n\n"
+    "camera-settings jargon. " + _WRITE_ENDING + "\n\n"
     "Reply with ONE JSON object and nothing else:\n"
     '{"video_prompt": "..."}'
 )
@@ -279,7 +311,8 @@ WRITE_SYSTEM_CUT = (
     "picture: subject, composition, setting, light, colour, style. No motion, no "
     "text in the picture.\n"
     "video_prompt: one flowing paragraph in present tense, 60 to 120 words: the "
-    "action as it unfolds, the camera move, the light and the sound.\n"
+    "action as it unfolds, the camera move, the light and the sound. "
+    + _WRITE_ENDING + "\n"
     "reference_scenes: the numbers of up to 3 earlier scenes whose frames the "
     "painter should use as references (to bring back a place, a thing or a look). "
     "Only numbers from the list you are given; may be empty.\n\n"
@@ -293,10 +326,16 @@ def write_system(*, needs_image: bool, seconds: float) -> str:
     return template.replace("{seconds}", f"{seconds:g}")
 
 
-def write_text(*, brief, beat, title, look, kind, style, references) -> str:
+def write_text(*, brief, beat, title, look, kind, style, references, recut=False) -> str:
     parts = [f"Brief: {brief.strip()}", f"Kind of scene: {kind}.",
              f"What happens ({title}): {beat}"]
-    if look:
+    if recut:
+        parts.append(
+            "The previous clip ended on an unusable frame. Paint a fresh, clear first "
+            "frame that carries the story on, with the brief's subject in view; use "
+            "earlier scenes as references."
+        )
+    elif look:
         seen = {k: look.get(k) for k in ("subject", "setting", "camera", "light", "mood")
                 if look.get(k)}
         if seen:
@@ -434,6 +473,10 @@ def parse_look(text) -> dict | None:
         probs = [probs] if probs.strip() else []
     out["problems"] = [_clip(p, 160) for p in (probs or []) if str(p).strip()][:8] \
         if isinstance(probs, list) else []
+    usable = data.get("usable", True)
+    if isinstance(usable, str):
+        usable = usable.strip().lower() not in ("false", "no", "0")
+    out["usable"] = True if usable is None else bool(usable)
     if not any(out[k] for k in ("subject", "setting")) and out["quality"] is None:
         return None
     return out

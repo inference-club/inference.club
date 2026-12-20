@@ -3603,7 +3603,8 @@ components:
         quality fast|hq, steps, guidance, image_strength), `ideas` (count 3-40,
         temperature, top_p), `writing` (temperature), `image` (steps,
         guidance), `refresh` (policy never|auto|every_n|always, threshold
-        0-100, every), `dice` (weights for continue, camera, cut, callback,
+        0-100, every, recut_below 0-100: under it a carried frame is
+        repainted as a cut), `dice` (weights for continue, camera, cut, callback,
         subtle, clear, bold; cards 0-8), `models` (language, vision, image,
         video), and `style` (text added to every picture and clip prompt).
       additionalProperties: true
