@@ -28,8 +28,10 @@ jobs:
         # build context is ./backend, so .git isn't available inside it. A
         # missing python3 only loses the metadata; the backend degrades.
         run: |
+          git config --global --add safe.directory "$PWD" || true
           if command -v python3 >/dev/null; then
-            python3 scripts/build_info.py
+            # Never fail the build over metadata: the backend degrades without it.
+            python3 scripts/build_info.py || echo "::warning::build_info.py failed; image built without build_info.json"
           else
             echo "::warning::python3 not found; image built without build_info.json"
           fi

@@ -46,7 +46,7 @@ jobs:
         # is read back by GET /api/meta/ and /api/meta/changelog/. The build
         # context is ./backend, so .git isn't available inside the image.
         if: matrix.image == 'inference-club-backend'
-        run: python3 scripts/build_info.py
+        run: python3 scripts/build_info.py || echo "::warning::build_info.py failed; image built without build_info.json"
 
       - name: Compute short SHA
         id: meta
