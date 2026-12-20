@@ -55,18 +55,19 @@ const gateDescription = computed(() =>
   <SidebarProvider>
     <AppSidebar />
     <SidebarInset class="min-w-0">
-      <header class="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-        <div class="flex flex-1 items-center gap-2 px-4">
+      <!-- 48px on phones (every pixel of a 375×667 screen counts), 64px from md. -->
+      <header class="sticky top-0 z-30 flex h-12 shrink-0 items-center gap-2 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 transition-[width,height] ease-linear md:h-16 group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+        <div class="flex min-w-0 flex-1 items-center gap-1.5 px-2 sm:gap-2 sm:px-4">
           <SidebarTrigger class="-ml-1" />
           <Separator
             orientation="vertical"
-            class="mr-2 data-[orientation=vertical]:h-4"
+            class="mr-1 data-[orientation=vertical]:h-4 sm:mr-2"
           />
           <DashboardBreadcrumbs />
           <!-- Right-aligned controls. The wrapper carries ml-auto because
                LanguagePicker's root is a renderless Reka <Popover> (no DOM
                node), so a class on it would be dropped. -->
-          <div class="ml-auto flex items-center gap-2">
+          <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
             <Button
               v-if="isAuthenticated"
               variant="outline"
@@ -94,29 +95,36 @@ const gateDescription = computed(() =>
           </div>
         </div>
       </header>
-      <div class="flex flex-1 flex-col gap-4 p-4 pt-0">
-        <AnonymousBanner />
-        <LoggedOutBanner v-if="gateMode === 'none'" />
-        <JoinGate
-          v-if="gateMode === 'auth'"
-          :title="gateTitle"
-          :description="gateDescription"
-        />
-        <MemberOnlyGate
-          v-else-if="gateMode === 'member'"
-          :title="gateTitle"
-          :description="t('gate.memberDescription')"
-        />
-        <div v-else-if="gateMode === 'skeleton'" class="space-y-4">
-          <div class="h-8 w-48 animate-pulse rounded bg-muted" />
-          <div class="h-48 animate-pulse rounded-xl bg-muted" />
+      <!-- .dash-main: on phones the page's own px-3 is the gutter and
+           main.css tightens the page rhythm (see "Phone density"). -->
+      <div class="dash-main flex min-w-0 flex-1 flex-col gap-3 pb-2 sm:gap-4 sm:px-4 sm:pb-4">
+        <div class="px-3 empty:hidden sm:px-0"><AnonymousBanner /></div>
+        <div v-if="gateMode === 'none'" class="px-3 empty:hidden sm:px-0"><LoggedOutBanner /></div>
+        <div v-if="gateMode !== 'none'" class="px-3 sm:px-0">
+          <JoinGate
+            v-if="gateMode === 'auth'"
+            :title="gateTitle"
+            :description="gateDescription"
+          />
+          <MemberOnlyGate
+            v-else-if="gateMode === 'member'"
+            :title="gateTitle"
+            :description="t('gate.memberDescription')"
+          />
+          <div v-else class="space-y-4 pt-3">
+            <div class="h-8 w-48 animate-pulse rounded bg-muted" />
+            <div class="h-48 animate-pulse rounded-xl bg-muted" />
+          </div>
         </div>
         <slot v-else />
       </div>
       <DashboardFooter />
-      <!-- Spacer so the fixed player bar never covers page content. -->
+      <!-- Spacers so the fixed player bar and the phone tab bar never cover
+           page content. -->
       <div v-if="player.hasQueue" class="h-20 shrink-0" />
+      <div class="h-(--tabbar-h) shrink-0" />
     </SidebarInset>
+    <MobileTabBar />
     <GlobalPlayerBar />
     <ClientOnly><AssistantPanel v-if="isAuthenticated" /></ClientOnly>
   </SidebarProvider>

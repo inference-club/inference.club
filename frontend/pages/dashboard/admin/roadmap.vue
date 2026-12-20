@@ -164,7 +164,7 @@ const fmtDay = (iso: string) => {
           <ul class="space-y-3">
             <li v-for="(entry, i) in data.progress_log" :key="i" class="flex gap-3 text-sm">
               <span class="text-xs text-muted-foreground tabular-nums shrink-0 w-24">{{ fmtDay(entry.date) }}</span>
-              <span class="text-muted-foreground leading-relaxed">{{ entry.note }}</span>
+              <span class="min-w-0 break-words text-muted-foreground leading-relaxed">{{ entry.note }}</span>
             </li>
           </ul>
         </Card>

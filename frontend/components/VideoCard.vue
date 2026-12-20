@@ -14,6 +14,9 @@ const props = defineProps<{
   request: InferenceRequest
   /** Appended as ?list= so the watch page shows the playlist's up-next panel. */
   listSlug?: string
+  /** Two-up phone grids: hide the star/bookmark buttons below sm (the watch
+   *  page has them) so the title gets the width. */
+  compact?: boolean
 }>()
 
 const { t } = useI18n()
@@ -73,7 +76,7 @@ const to = computed(() => ({
       </div>
     </NuxtLink>
 
-    <div class="mt-2 flex items-start gap-1">
+    <div class="mt-1.5 flex items-start gap-1 sm:mt-2">
       <div class="min-w-0 flex-1">
         <NuxtLink
           :to="to"
@@ -89,7 +92,7 @@ const to = computed(() => ({
           {{ formatRelative(request.created_on) }}
         </p>
       </div>
-      <RequestQuickActions :request="request" />
+      <RequestQuickActions :request="request" :class="compact ? 'max-sm:hidden' : ''" />
     </div>
   </div>
 </template>

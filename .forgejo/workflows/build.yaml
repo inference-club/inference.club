@@ -18,6 +18,21 @@ jobs:
     runs-on: docker
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: scripts/build_info.py bakes the changelog into the image.
+          fetch-depth: 0
+
+      - name: Write build metadata
+        # backend/build_info.json (version, sha, commit/build dates, changelog)
+        # is read back by GET /api/meta/ and /api/meta/changelog/. The image's
+        # build context is ./backend, so .git isn't available inside it. A
+        # missing python3 only loses the metadata; the backend degrades.
+        run: |
+          if command -v python3 >/dev/null; then
+            python3 scripts/build_info.py
+          else
+            echo "::warning::python3 not found; image built without build_info.json"
+          fi
 
       - name: Pick image tag
         # A push builds the pushed commit, tagged with its SHA. The weekly

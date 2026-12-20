@@ -22,6 +22,7 @@ export const ROUTES: RouteSpec[] = [
   { name: 'login', path: '/login' },
   { name: 'models', path: '/models' },
   { name: 'status', path: '/status' },
+  { name: 'changelog', path: '/changelog' },
   { name: 'api-reference', path: '/api-reference' },
   { name: 'blog', path: '/blog' },
   { name: 'docs', path: '/docs' },

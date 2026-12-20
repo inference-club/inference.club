@@ -1,13 +1,13 @@
 <template>
-  <footer class="border-t bg-background py-8 px-4 sm:px-6 lg:px-8 mt-16">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+  <footer class="mt-10 border-t bg-background px-4 py-5 sm:mt-16 sm:px-6 sm:py-8 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-6">
       <!-- Left: Logo/Name -->
       <div class="flex items-center space-x-2">
         <LogoJack3D :size="22" pose="tossed" />
         <NuxtLink :to="localePath('/')" class="font-bold text-lg">inference.club</NuxtLink>
       </div>
       <!-- Center: Navigation Links -->
-      <nav class="flex flex-wrap gap-4 text-muted-foreground text-sm">
+      <nav class="flex flex-wrap justify-center gap-x-4 gap-y-1 text-muted-foreground text-sm">
         <NuxtLink :to="localePath('/about')" class="hover:text-primary transition">{{ t('footer.about') }}</NuxtLink>
         <NuxtLink :to="localePath('/contact')" class="hover:text-primary transition">{{ t('footer.contact') }}</NuxtLink>
         <NuxtLink :to="localePath('/privacy-policy')" class="hover:text-primary transition">{{ t('footer.privacyPolicy') }}</NuxtLink>
@@ -29,7 +29,7 @@
         </a>
       </div>
     </div>
-    <div class="mt-8 flex flex-col items-center gap-1 text-center text-xs text-muted-foreground">
+    <div class="mt-4 flex flex-col items-center gap-1 text-center text-xs text-muted-foreground sm:mt-8">
       <span>{{ t('footer.rights', { year: new Date().getFullYear() }) }}</span>
       <AppVersion />
     </div>

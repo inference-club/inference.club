@@ -241,7 +241,10 @@
     "untitledVideo": "Vidéo sans titre",
     "generationDetails": "Détails de génération",
     "upNext": "À suivre",
-    "autoplayNext": "Lecture automatique du suivant"
+    "autoplayNext": "Lecture automatique du suivant",
+    "endlessShelf": "Films Endless",
+    "allRuns": "Tout voir",
+    "endlessFilmReady": "Film · {n} scènes"
   },
   "sharing": {
     "triggerLabel": "Visibilité et collection des nouvelles générations",
@@ -879,7 +882,8 @@
     },
     "card": {
       "scenes": "{done} / {total} scènes",
-      "film": "Film"
+      "film": "Film",
+      "fullFilm": "Film"
     },
     "status": {
       "queued": "En file",
@@ -970,12 +974,15 @@
       "captions": "Sous-titres",
       "mute": "Couper le son",
       "unmute": "Rétablir le son",
-      "fullscreen": "Plein écran"
+      "fullscreen": "Plein écran",
+      "fullFilm": "Film complet",
+      "sceneByScene": "Clips par scène"
     },
     "strip": {
       "title": "Scènes",
       "label": "Scènes de cette série",
-      "follow": "Suivre la lecture"
+      "follow": "Suivre la lecture",
+      "clipsHint": "chaque scène séparément"
     },
     "trace": {
       "title": "Comment cette scène a été faite",
@@ -1113,7 +1120,20 @@
       "style": "Style",
       "styleHint": "Ajouté à chaque prompt d'image et de clip.",
       "stylePlaceholder": "ex. pellicule 35 mm, grain doux, couleurs sourdes",
-      "reset": "Rétablir les valeurs par défaut"
+      "reset": "Rétablir les valeurs par défaut",
+      "recutBelow": "Recouper sous le score",
+      "recutBelowHint": "Une image notée en dessous n’est pas retouchée : la scène repart d’une image nouvellement créée."
+    },
+    "film": {
+      "title": "Film complet",
+      "ready": "{n} scènes réunies en une vidéo · {time}",
+      "watch": "Regarder",
+      "download": "Télécharger",
+      "makeTitle": "Monter le film complet",
+      "makeBody": "{n} scènes sont prêtes. Réunissez-les en une vidéo à regarder, partager ou télécharger.",
+      "make": "Monter le film",
+      "making": "Montage du film complet…",
+      "makingBody": "Les clips sont assemblés. Le film apparaîtra ici une fois prêt."
     }
   },
   "lightbox": {
@@ -2001,5 +2021,57 @@
       "tagsHint": "facette:valeur, séparés par des virgules. Enregistrés avec le morceau.",
       "badTags": "Pas au format facette:valeur : {tags}"
     }
+  },
+  "version": {
+    "viewChangelog": "Voir le journal des modifications"
+  },
+  "changelog": {
+    "title": "Journal des modifications",
+    "metaDescription": "Quelle version d'inference.club est en ligne, et ce qui a changé récemment.",
+    "subtitle": "Exactement quelle version vous consultez, et ce qui a changé récemment.",
+    "version": "Version",
+    "commit": "Commit",
+    "commitMessage": "Message du commit",
+    "committed": "Commité",
+    "deployed": "Déployé",
+    "started": "Serveur démarré",
+    "environment": "Environnement",
+    "branch": "Branche",
+    "imageTag": "Tag d'image",
+    "copyHash": "Copier le hash du commit",
+    "copied": "Copié",
+    "filterLabel": "Filtrer par type de modification",
+    "filterAll": "Tout",
+    "empty": "Cette version ne contient pas de journal des modifications.",
+    "loadError": "Impossible de charger les informations de version.",
+    "breaking": "rupture",
+    "types": {
+      "feat": "Fonctionnalités",
+      "fix": "Corrections",
+      "perf": "Performance",
+      "refactor": "Refactorisations",
+      "docs": "Docs",
+      "test": "Tests",
+      "ci": "CI",
+      "chore": "Maintenance",
+      "style": "Style",
+      "other": "Autres"
+    }
+  },
+  "mobileNav": {
+    "label": "Principal",
+    "home": "Accueil",
+    "create": "Créer",
+    "videos": "Vidéos",
+    "music": "Musique",
+    "library": "Bibliothèque",
+    "createTitle": "Créer",
+    "createDesc": "Choisissez quoi créer.",
+    "allTools": "Tous les outils"
+  },
+  "playgroundUi": {
+    "options": "Options",
+    "songDetails": "Titre, tags et paroles",
+    "yourVideos": "Vos vidéos"
   }
 }

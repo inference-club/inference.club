@@ -53,6 +53,9 @@ ALLOWED_HOSTS = _env_list("DJANGO_ALLOWED_HOSTS", default=["*"])
 APP_VERSION = os.environ.get("APP_VERSION", "dev")
 GIT_SHA = os.environ.get("GIT_SHA", "")
 DEPLOY_ENV = os.environ.get("DEPLOY_ENV", "local")
+# Build metadata + changelog written by scripts/build_info.py before the image
+# build (see apps/core/build_info.py). Missing locally until you run it.
+BUILD_INFO_PATH = os.environ.get("BUILD_INFO_PATH", str(BASE_DIR / "build_info.json"))
 
 # ---- CORS / CSRF --------------------------------------------------------
 

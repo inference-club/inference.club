@@ -466,7 +466,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       </div>
 
       <!-- Composer -->
-      <div class="sticky bottom-0 z-10 bg-gradient-to-t from-background via-background to-transparent pt-4 pb-2">
+      <div class="sticky bottom-(--tabbar-h) z-10 bg-gradient-to-t from-background via-background to-transparent pt-4 pb-2">
         <div class="rounded-2xl border bg-background shadow-sm focus-within:ring-1 focus-within:ring-ring transition">
           <textarea
             v-model="input"

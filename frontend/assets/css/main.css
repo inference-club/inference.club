@@ -61,6 +61,28 @@
   --animate-accordion-up: accordion-up 0.2s ease-out;
 }
 
+/* Density tokens. Cards (components/ui/card) pad with --card-p and space
+   their rows with --card-gap, so phones can run tighter than desktop from one
+   place instead of every page passing p-4. --tabbar-h is the height of the
+   phone bottom tab bar (MobileTabBar sets html.has-tabbar while mounted); the
+   global player bar sits on top of it. */
+:root {
+  --card-p: 1.5rem;
+  --card-gap: 1.5rem;
+  --tabbar-h: 0px;
+}
+@media (max-width: 639.98px) {
+  :root {
+    --card-p: 1rem;
+    --card-gap: 0.875rem;
+  }
+}
+@media (max-width: 767.98px) {
+  html.has-tabbar {
+    --tabbar-h: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -345,5 +367,52 @@
     width: max(100%, 2.75rem);
     height: max(100%, 2.75rem);
     transform: translate(-50%, -50%);
+  }
+}
+
+/* ── Phone density for dashboard pages ────────────────────────────────────
+   `.dash-main` is the content column of layouts/app.vue. Every dashboard page
+   renders one root `div.mx-auto … px-3 sm:px-6 py-6` wrapper; on phones the
+   layout drops its own gutter (the page's px-3 is the gutter) and this block
+   tightens the page's vertical rhythm and title sizes, so a 375px screen shows
+   content instead of margins. Unlayered on purpose: it must beat the page's
+   utility classes, and only below the sm breakpoint, so tablet and desktop
+   are untouched. */
+@media (max-width: 639.98px) {
+  .dash-main > .mx-auto {
+    padding-top: 0.75rem;
+    padding-bottom: 1.25rem;
+  }
+  .dash-main > .mx-auto:is(.space-y-8, .space-y-6) > :not(:last-child) {
+    margin-block-end: 1rem;
+  }
+  /* Cards that hard-code roomy desktop padding (p-5/p-6/p-8) get the phone
+     card padding instead; p-3/p-4 cards are already compact. */
+  .dash-main [data-slot='card']:is(.p-5, .p-6, .p-8) {
+    padding: 1rem;
+  }
+  .dash-main [data-slot='card'].space-y-6 > :not(:last-child) {
+    margin-block-end: 1rem;
+  }
+  .dash-main h1 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  .dash-main h1 > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .dash-main h1 + p {
+    margin-top: 0.125rem;
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+  .dash-main h2:is(.text-xl, .text-2xl) {
+    font-size: 1.0625rem;
+    line-height: 1.5rem;
+  }
+  .dash-main h2:is(.text-xl, .text-2xl, .text-lg) > svg {
+    width: 1.125rem;
+    height: 1.125rem;
   }
 }

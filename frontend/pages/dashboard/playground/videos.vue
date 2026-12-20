@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import {
-  AudioLines, ChevronDown, Clapperboard, Dices, Film, Images, Infinity as InfinityIcon, Loader2, Sparkles, Square, Upload,
+  AudioLines, ChevronDown, Clapperboard, Dices, Film, Images, Infinity as InfinityIcon, Loader2, MonitorPlay, Sparkles, Square, Upload,
   Video, X,
 } from 'lucide-vue-next'
 import { useVideoGeneration, type VideoOptions } from '@/composables/useVideoGeneration'
@@ -174,6 +174,12 @@ const fps = ref('24')
 const steps = ref(30)
 const guidance = ref(3)
 const enhancePrompt = ref(false)
+// One line for the folded options row on phones: "1280×704 · 5 s · 24 fps".
+const optionsSummary = computed(() =>
+  [resolution.value.replace('x', '×'), autoDuration.value ? null : `${duration.value} s`, `${fps.value} fps`]
+    .filter(Boolean)
+    .join(' · '),
+)
 const randomizeSeed = ref(true)
 const seed = ref(0)
 const showAdvanced = ref(false)
@@ -340,6 +346,11 @@ onBeforeUnmount(() => {
         </p>
       </div>
       <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <Button variant="outline" size="sm" class="gap-1.5" as-child data-testid="videos-your-videos">
+          <NuxtLink to="/dashboard/watch">
+            <MonitorPlay class="size-4" /> {{ t('playgroundUi.yourVideos') }}
+          </NuxtLink>
+        </Button>
         <Button variant="ghost" size="sm" class="gap-1.5" as-child :title="t('endless.playgroundHint')">
           <NuxtLink to="/dashboard/endless">
             <InfinityIcon class="size-4" /> {{ t('endless.title') }}
@@ -362,10 +373,12 @@ onBeforeUnmount(() => {
       {{ modelsError }}
     </div>
 
-    <div v-if="models.length" class="grid lg:grid-cols-[1fr_18rem] gap-4 items-start">
+    <!-- Below lg the composer column dissolves (display: contents) so the
+         options fold in right under the composer, above recent videos. -->
+    <div v-if="models.length" class="grid lg:grid-cols-[1fr_18rem] gap-3 lg:gap-4 items-start">
       <!-- Composer -->
-      <div class="min-w-0 space-y-3">
-        <Card class="p-4 space-y-3">
+      <div class="contents lg:block lg:min-w-0 lg:space-y-3">
+        <Card class="p-3 sm:p-4 gap-3 sm:gap-4">
           <div>
             <Label class="text-xs text-muted-foreground">Prompt</Label>
             <Textarea
@@ -544,12 +557,13 @@ onBeforeUnmount(() => {
         </Card>
 
         <!-- Recent videos for this model (the just-finished one flashes in) -->
-        <RecentGenerations :model="model" type="VIDEO" :refresh-key="refreshKey" title="Recent videos" />
+        <div class="order-2 min-w-0 lg:order-none">
+          <RecentGenerations :model="model" type="VIDEO" :refresh-key="refreshKey" title="Recent videos" />
+        </div>
       </div>
 
       <!-- Options -->
-      <Card class="p-4 space-y-4">
-        <Label class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Options</Label>
+      <PlaygroundOptions class="order-1 lg:order-none" :summary="optionsSummary">
 
         <div>
           <Label class="text-xs text-muted-foreground">Resolution</Label>
@@ -652,7 +666,7 @@ onBeforeUnmount(() => {
         <p class="text-[11px] text-muted-foreground border-t pt-3">
           Videos are generated on a provider's GPU and stored on inference.club.
         </p>
-      </Card>
+      </PlaygroundOptions>
     </div>
 
     <ImageSourcePicker v-model:open="pickerOpen" @select="onPickImage" />

@@ -196,7 +196,14 @@ const field = 'h-9 w-full min-w-0 rounded-md border bg-background px-2 text-sm d
           <span class="text-xs font-medium text-muted-foreground">{{ t('endless.settings.every') }}</span>
           <input v-model.number="settings.refresh.every" type="number" min="1" max="100" :class="field">
         </label>
+        <!-- Applies whatever the policy: a frame this bad is not touched up,
+             the scene is re-cut from a freshly made picture. -->
+        <label class="min-w-0 space-y-1" :title="t('endless.settings.recutBelowHint')">
+          <span class="text-xs font-medium text-muted-foreground">{{ t('endless.settings.recutBelow') }}</span>
+          <input v-model.number="settings.refresh.recut_below" type="number" min="0" max="100" :class="field" data-testid="endless-recut-below">
+        </label>
       </div>
+      <p class="mt-2 text-xs text-muted-foreground">{{ t('endless.settings.recutBelowHint') }}</p>
     </fieldset>
 
     <!-- Style -->

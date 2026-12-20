@@ -134,9 +134,9 @@ onMounted(() => load())
 </script>
 
 <template>
-  <div class="container mx-auto px-4 py-6">
-    <div class="mb-4 flex items-end justify-between gap-3">
-      <div>
+  <div class="container mx-auto px-3 py-6 sm:px-4">
+    <div class="mb-3 flex items-end justify-between gap-3 sm:mb-4">
+      <div class="min-w-0">
         <h1 class="text-2xl font-semibold">Media library</h1>
         <p class="text-sm text-muted-foreground">
           Everything you've uploaded or generated — private to you unless you publish it.
@@ -145,8 +145,9 @@ onMounted(() => load())
       <span class="shrink-0 text-sm text-muted-foreground">{{ total }} item{{ total === 1 ? '' : 's' }}</span>
     </div>
 
-    <!-- Filters -->
-    <div class="mb-4 flex flex-wrap items-center gap-2">
+    <!-- Filters: one sideways-scrolling row on phones instead of three
+         wrapped rows of buttons. -->
+    <div class="-mx-3 mb-3 flex items-center gap-1.5 overflow-x-auto px-3 pb-1 sm:mx-0 sm:mb-4 sm:flex-wrap sm:gap-2 sm:overflow-visible sm:px-0 sm:pb-0 [&>*]:shrink-0">
       <Button
         v-for="f in kindFilters"
         :key="f.value"
@@ -175,7 +176,7 @@ onMounted(() => load())
     </div>
 
     <!-- Grid -->
-    <div v-else class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+    <div v-else class="grid grid-cols-3 gap-1.5 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
       <button
         v-for="item in items"
         :key="item.public_id"

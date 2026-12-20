@@ -17,7 +17,7 @@ const props = withDefaults(
   defineProps<{ scenes: EndlessScene[]; filmUrl?: string | null; live?: boolean; poster?: string | null }>(),
   { filmUrl: null, live: false, poster: null },
 )
-const emit = defineEmits<{ (e: 'scene', index: number | null): void }>()
+const emit = defineEmits<{ (e: 'scene', index: number | null): void; (e: 'mode', mode: 'scenes' | 'film'): void }>()
 const { t: tr } = useI18n()
 
 interface Clip { index: number; url: string; seconds: number; beat: string; kind: string | null }
@@ -267,6 +267,20 @@ const setMode = async (m: 'scenes' | 'film') => {
     await go(p, into, wasPlaying)
   }
 }
+watch(mode, (m) => emit('mode', m), { immediate: true })
+
+/** Switch to the assembled film and play it from the start. */
+const playFilm = async () => {
+  if (!props.filmUrl) return
+  if (mode.value !== 'film') await setMode('film')
+  await nextTick()
+  const v = film.value
+  if (!v) return
+  time.value = 0
+  whenReady(v, () => (v.currentTime = 0))
+  await startPlayback(v)
+}
+
 // A film that arrives while nothing is playing becomes the default view.
 watch(
   () => props.filmUrl,
@@ -315,7 +329,7 @@ const playScene = (index: number) => {
   }
   return true
 }
-defineExpose({ playScene, pause })
+defineExpose({ playScene, pause, playFilm })
 </script>
 
 <template>
@@ -381,6 +395,15 @@ defineExpose({ playScene, pause })
         <span v-if="current.kind" class="rounded-full bg-black/60 px-2 py-0.5 text-xs text-white/90 backdrop-blur">
           {{ tr(`endless.kind.${current.kind}.label`) }}
         </span>
+      </div>
+
+      <!-- Film mode: say plainly that this is the whole film, not one clip -->
+      <div
+        v-if="mode === 'film' && filmUrl"
+        class="pointer-events-none absolute right-2 top-2 z-[3] inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground shadow sm:right-3 sm:top-3"
+        data-testid="endless-film-chip"
+      >
+        <Film class="size-3" /> {{ tr('endless.player.fullFilm') }}
       </div>
 
       <!-- Waiting for the next clip of a live run -->
@@ -471,7 +494,7 @@ defineExpose({ playScene, pause })
             data-testid="endless-mode-film"
             @click="setMode('film')"
           >
-            <Film class="size-3.5" /> {{ tr('endless.player.film') }}
+            <Film class="size-3.5" /> {{ tr('endless.player.fullFilm') }}
           </button>
           <button
             type="button"
@@ -482,7 +505,7 @@ defineExpose({ playScene, pause })
             data-testid="endless-mode-scenes"
             @click="setMode('scenes')"
           >
-            <Clapperboard class="size-3.5" /> {{ tr('endless.player.scenes') }}
+            <Clapperboard class="size-3.5" /> {{ tr('endless.player.sceneByScene') }}
           </button>
         </div>
         <Button

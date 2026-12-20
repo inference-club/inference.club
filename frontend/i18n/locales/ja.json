@@ -241,7 +241,10 @@
     "untitledVideo": "無題の動画",
     "generationDetails": "生成の詳細",
     "upNext": "次の動画",
-    "autoplayNext": "次を自動再生"
+    "autoplayNext": "次を自動再生",
+    "endlessShelf": "Endless の映像",
+    "allRuns": "すべて",
+    "endlessFilmReady": "完成版 · {n} シーン"
   },
   "sharing": {
     "triggerLabel": "新しい生成の公開範囲とコレクション",
@@ -879,7 +882,8 @@
     },
     "card": {
       "scenes": "{done} / {total} シーン",
-      "film": "映画"
+      "film": "映画",
+      "fullFilm": "完成版"
     },
     "status": {
       "queued": "待機中",
@@ -970,12 +974,15 @@
       "captions": "字幕",
       "mute": "ミュート",
       "unmute": "ミュート解除",
-      "fullscreen": "全画面"
+      "fullscreen": "全画面",
+      "fullFilm": "完成版の映像",
+      "sceneByScene": "シーンごとのクリップ"
     },
     "strip": {
       "title": "シーン",
       "label": "この実行のシーン",
-      "follow": "再生に合わせる"
+      "follow": "再生に合わせる",
+      "clipsHint": "各シーンを個別に"
     },
     "trace": {
       "title": "このシーンの作り方",
@@ -1113,7 +1120,20 @@
       "style": "スタイル",
       "styleHint": "すべての画像・クリップのプロンプトに追加されます。",
       "stylePlaceholder": "例：35mm フィルム、やわらかな粒子、落ち着いた色",
-      "reset": "既定に戻す"
+      "reset": "既定に戻す",
+      "recutBelow": "再カットするスコア",
+      "recutBelowHint": "この値を下回るフレームは補正せず、新しく作った画像からシーンをやり直します。"
+    },
+    "film": {
+      "title": "完成版の映像",
+      "ready": "{n} シーンを1本の動画に結合 · {time}",
+      "watch": "見る",
+      "download": "ダウンロード",
+      "makeTitle": "完成版の映像を作る",
+      "makeBody": "{n} シーンが完成しました。1本の動画にまとめて、見たり共有したりダウンロードしたりできます。",
+      "make": "映像を作る",
+      "making": "完成版の映像を作成中…",
+      "makingBody": "クリップを結合しています。完成するとここに表示されます。"
     }
   },
   "lightbox": {
@@ -2001,5 +2021,57 @@
       "tagsHint": "facet:value をカンマ区切りで。曲と一緒に保存されます。",
       "badTags": "facet:value ではありません：{tags}"
     }
+  },
+  "version": {
+    "viewChangelog": "変更履歴を見る"
+  },
+  "changelog": {
+    "title": "変更履歴",
+    "metaDescription": "稼働中の inference.club のビルドと最近の変更。",
+    "subtitle": "今見ているビルドと、最近の変更点。",
+    "version": "バージョン",
+    "commit": "コミット",
+    "commitMessage": "コミットメッセージ",
+    "committed": "コミット日時",
+    "deployed": "デプロイ日時",
+    "started": "サーバー起動日時",
+    "environment": "環境",
+    "branch": "ブランチ",
+    "imageTag": "イメージタグ",
+    "copyHash": "コミットハッシュをコピー",
+    "copied": "コピーしました",
+    "filterLabel": "変更の種類で絞り込む",
+    "filterAll": "すべて",
+    "empty": "このビルドには変更履歴がありません。",
+    "loadError": "ビルド情報を読み込めませんでした。",
+    "breaking": "破壊的変更",
+    "types": {
+      "feat": "機能",
+      "fix": "修正",
+      "perf": "パフォーマンス",
+      "refactor": "リファクタリング",
+      "docs": "ドキュメント",
+      "test": "テスト",
+      "ci": "CI",
+      "chore": "雑務",
+      "style": "スタイル",
+      "other": "その他"
+    }
+  },
+  "mobileNav": {
+    "label": "メイン",
+    "home": "ホーム",
+    "create": "作成",
+    "videos": "動画",
+    "music": "音楽",
+    "library": "ライブラリ",
+    "createTitle": "作成",
+    "createDesc": "作りたいものを選んでください。",
+    "allTools": "すべてのツール"
+  },
+  "playgroundUi": {
+    "options": "オプション",
+    "songDetails": "タイトル・タグ・歌詞",
+    "yourVideos": "あなたの動画"
   }
 }

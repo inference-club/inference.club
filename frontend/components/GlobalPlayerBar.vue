@@ -108,7 +108,7 @@ const toggleMute = () => {
   <Teleport to="body">
     <div
       v-if="player.hasQueue"
-      class="fixed inset-x-0 bottom-0 z-50 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
+      class="fixed inset-x-0 bottom-(--tabbar-h) z-50 border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80"
       data-testid="global-player-bar"
     >
       <div class="mx-auto flex h-20 max-w-7xl flex-col justify-center gap-1.5 px-3 sm:flex-row sm:items-center sm:gap-4 sm:px-6">

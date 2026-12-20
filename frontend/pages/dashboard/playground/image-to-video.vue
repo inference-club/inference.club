@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import {
-  Check, Clapperboard, Film, ImageIcon, ImagePlus, Infinity as InfinityIcon, Loader2, Pencil, RefreshCw,
+  Check, Clapperboard, Film, ImageIcon, ImagePlus, Infinity as InfinityIcon, Loader2, MonitorPlay, Pencil, RefreshCw,
   Sparkles, Square, Upload, Wand2, X,
 } from 'lucide-vue-next'
 import { useImageToVideo } from '@/composables/useImageToVideo'
@@ -284,11 +284,18 @@ onBeforeUnmount(() => {
           Make a first frame, let the AI pitch funny continuations, then render a short video — all in one guided flow.
         </p>
       </div>
-      <Button variant="ghost" size="sm" class="gap-1.5" as-child :title="t('endless.playgroundHint')">
-        <NuxtLink to="/dashboard/endless">
-          <InfinityIcon class="size-4" /> {{ t('endless.title') }}
-        </NuxtLink>
-      </Button>
+      <div class="flex flex-wrap items-center gap-2">
+        <Button variant="outline" size="sm" class="gap-1.5" as-child>
+          <NuxtLink to="/dashboard/watch">
+            <MonitorPlay class="size-4" /> {{ t('playgroundUi.yourVideos') }}
+          </NuxtLink>
+        </Button>
+        <Button variant="ghost" size="sm" class="gap-1.5" as-child :title="t('endless.playgroundHint')">
+          <NuxtLink to="/dashboard/endless">
+            <InfinityIcon class="size-4" /> {{ t('endless.title') }}
+          </NuxtLink>
+        </Button>
+      </div>
     </div>
 
     <div v-if="modelsError" class="p-3 bg-muted text-muted-foreground rounded text-sm">
@@ -298,7 +305,7 @@ onBeforeUnmount(() => {
     <!-- ============================================================= -->
     <!-- STAGE 1 — Image -->
     <!-- ============================================================= -->
-    <Card class="p-4 space-y-4">
+    <Card class="p-3 sm:p-4 gap-3 sm:gap-4">
       <div class="flex items-center gap-2">
         <span class="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">1</span>
         <h2 class="text-sm font-semibold uppercase tracking-wide">First frame</h2>
@@ -404,7 +411,7 @@ onBeforeUnmount(() => {
     <!-- ============================================================= -->
     <!-- STAGE 2 — Video prompt -->
     <!-- ============================================================= -->
-    <Card class="p-4 space-y-4" :class="frame ? '' : 'opacity-60 pointer-events-none'">
+    <Card class="p-3 sm:p-4 gap-3 sm:gap-4" :class="frame ? '' : 'opacity-60 pointer-events-none'">
       <div class="flex items-center gap-2">
         <span class="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">2</span>
         <h2 class="text-sm font-semibold uppercase tracking-wide">What happens in the video?</h2>
@@ -521,7 +528,7 @@ onBeforeUnmount(() => {
     <!-- ============================================================= -->
     <!-- STAGE 3 — Render -->
     <!-- ============================================================= -->
-    <Card class="p-4 space-y-4" :class="frame && effectivePrompt ? '' : 'opacity-60 pointer-events-none'">
+    <Card class="p-3 sm:p-4 gap-3 sm:gap-4" :class="frame && effectivePrompt ? '' : 'opacity-60 pointer-events-none'">
       <div class="flex items-center gap-2">
         <span class="flex size-6 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">3</span>
         <h2 class="text-sm font-semibold uppercase tracking-wide">Render</h2>

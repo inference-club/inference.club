@@ -85,6 +85,9 @@ const keyScale = ref('')
 // Library metadata: a name and facet:value tags, kept on the song.
 const songTitle = ref('')
 const tagsText = ref('')
+// Phones fold title/tags/lyrics behind one row; the badge counts what is filled.
+const showDetails = ref(false)
+const detailsFilled = computed(() => [songTitle.value, tagsText.value, lyrics.value].filter((v) => v.trim()).length)
 const parsedTags = computed(() => {
   const out: string[] = []
   for (const raw of tagsText.value.split(/[,\n]/)) {
@@ -258,11 +261,13 @@ onBeforeUnmount(() => {
       {{ modelsError }}
     </div>
 
-    <div v-if="models.length" class="grid lg:grid-cols-[1fr_18rem] gap-4 items-start">
+    <!-- Below lg the composer column dissolves (display: contents) so the
+         options fold in right under the composer, above recent songs. -->
+    <div v-if="models.length" class="grid lg:grid-cols-[1fr_18rem] gap-3 lg:gap-4 items-start">
       <!-- Composer -->
-      <div class="min-w-0 space-y-3">
+      <div class="contents lg:block lg:min-w-0 lg:space-y-3">
         <!-- Write with AI: have an LLM compose a prompt + lyrics -->
-        <Card v-if="chatModels.length" class="p-4 border-primary/30 bg-primary/[0.03]" :class="showAssist ? 'space-y-3' : ''">
+        <Card v-if="chatModels.length" class="p-3 sm:p-4 border-primary/30 bg-primary/[0.03]" :class="showAssist ? 'space-y-3' : ''">
           <button
             type="button"
             class="flex w-full items-center gap-2 text-left"
@@ -374,7 +379,7 @@ onBeforeUnmount(() => {
           </template>
         </Card>
 
-        <Card class="p-4 space-y-3">
+        <Card class="p-3 sm:p-4 gap-3 sm:gap-4">
           <div>
             <Label class="text-xs text-muted-foreground">Prompt</Label>
             <Textarea
@@ -384,7 +389,20 @@ onBeforeUnmount(() => {
               class="mt-1 resize-none text-sm"
             />
           </div>
-          <div class="grid gap-3 sm:grid-cols-2">
+          <!-- Phones: title, tags and lyrics fold behind one row so Generate
+               stays on the first screen. -->
+          <button
+            type="button"
+            class="flex min-h-10 w-full items-center gap-2 rounded-lg border bg-muted/30 px-3 text-left text-xs font-medium text-muted-foreground sm:hidden"
+            :aria-expanded="showDetails"
+            data-testid="song-details-toggle"
+            @click="showDetails = !showDetails"
+          >
+            <span class="min-w-0 flex-1 truncate">{{ t('playgroundUi.songDetails') }}</span>
+            <span v-if="detailsFilled" class="shrink-0 rounded-full bg-primary/15 px-1.5 text-[11px] text-primary">{{ detailsFilled }}</span>
+            <ChevronDown class="size-4 shrink-0 transition-transform" :class="showDetails ? 'rotate-180' : ''" />
+          </button>
+          <div class="grid gap-3 sm:grid-cols-2" :class="showDetails ? '' : 'max-sm:hidden'">
             <div class="min-w-0">
               <Label for="song-title" class="text-xs text-muted-foreground">{{ t('music.playground.title') }}</Label>
               <Input
@@ -411,10 +429,10 @@ onBeforeUnmount(() => {
               </p>
             </div>
           </div>
-          <div v-if="parsedTags.length" class="flex flex-wrap gap-1.5">
+          <div v-if="parsedTags.length" class="flex flex-wrap gap-1.5" :class="showDetails ? '' : 'max-sm:hidden'">
             <MusicTagChip v-for="tag in parsedTags" :key="tag" :tag="tag" :to="false" size="sm" show-facet />
           </div>
-          <div>
+          <div :class="showDetails ? '' : 'max-sm:hidden'">
             <Label class="text-xs text-muted-foreground">Lyrics (optional)</Label>
             <Textarea
               v-model="lyrics"
@@ -452,14 +470,13 @@ onBeforeUnmount(() => {
         </Card>
 
         <!-- Recent songs for this model (the just-finished one flashes in) -->
-        <RecentGenerations :model="model" type="MUSIC" :refresh-key="refreshKey" title="Recent songs" />
+        <div class="order-2 min-w-0 lg:order-none">
+          <RecentGenerations :model="model" type="MUSIC" :refresh-key="refreshKey" title="Recent songs" />
+        </div>
       </div>
 
       <!-- Options -->
-      <Card class="p-4 space-y-4">
-        <div>
-          <Label class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Options</Label>
-        </div>
+      <PlaygroundOptions class="order-1 lg:order-none" :summary="`${fmtDuration(duration)} · ${format.toUpperCase()}`">
 
         <div>
           <Label class="text-xs text-muted-foreground">Duration: {{ fmtDuration(duration) }}</Label>
@@ -516,7 +533,7 @@ onBeforeUnmount(() => {
         <p class="text-[11px] text-muted-foreground border-t pt-3">
           Songs are generated on a provider's GPU and stored on inference.club.
         </p>
-      </Card>
+      </PlaygroundOptions>
     </div>
   </div>
 </template>

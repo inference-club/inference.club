@@ -340,7 +340,10 @@
     "untitledVideo": "Untitled video",
     "generationDetails": "Generation details",
     "upNext": "Up next",
-    "autoplayNext": "Autoplay next"
+    "autoplayNext": "Autoplay next",
+    "endlessShelf": "Endless films",
+    "allRuns": "All runs",
+    "endlessFilmReady": "Full film · {n} scenes"
   },
   "sharing": {
     "triggerLabel": "Visibility and collection for new generations",
@@ -968,7 +971,8 @@
     },
     "card": {
       "scenes": "{done} / {total} scenes",
-      "film": "Film"
+      "film": "Film",
+      "fullFilm": "Full film"
     },
     "status": {
       "queued": "Queued",
@@ -1059,12 +1063,15 @@
       "captions": "Captions",
       "mute": "Mute",
       "unmute": "Unmute",
-      "fullscreen": "Full screen"
+      "fullscreen": "Full screen",
+      "fullFilm": "Full film",
+      "sceneByScene": "Scene clips"
     },
     "strip": {
       "title": "Scenes",
       "label": "Scenes of this run",
-      "follow": "Follow playback"
+      "follow": "Follow playback",
+      "clipsHint": "each scene on its own"
     },
     "trace": {
       "title": "How this scene was made",
@@ -1202,7 +1209,20 @@
       "style": "Style",
       "styleHint": "Added to every picture and clip prompt.",
       "stylePlaceholder": "e.g. 35mm film, soft grain, muted colours",
-      "reset": "Reset to defaults"
+      "reset": "Reset to defaults",
+      "recutBelow": "Re-cut below score",
+      "recutBelowHint": "A frame scoring under this is not touched up: the scene starts again from a freshly made picture."
+    },
+    "film": {
+      "title": "Full film",
+      "ready": "{n} scenes joined into one video · {time}",
+      "watch": "Watch",
+      "download": "Download",
+      "makeTitle": "Make the full film",
+      "makeBody": "{n} scenes are done. Join them into one video to watch, share or download.",
+      "make": "Make the film",
+      "making": "Making the full film…",
+      "makingBody": "Joining the clips. It shows up here when it is ready."
     }
   },
   "lightbox": {
@@ -2090,5 +2110,57 @@
       "tagsHint": "facet:value, separated by commas. Saved with the song.",
       "badTags": "Not facet:value: {tags}"
     }
+  },
+  "version": {
+    "viewChangelog": "View the changelog"
+  },
+  "changelog": {
+    "title": "Changelog",
+    "metaDescription": "Which build of inference.club is running, and what changed recently.",
+    "subtitle": "Exactly which build you're looking at, and what changed recently.",
+    "version": "Version",
+    "commit": "Commit",
+    "commitMessage": "Commit message",
+    "committed": "Committed",
+    "deployed": "Deployed",
+    "started": "Server started",
+    "environment": "Environment",
+    "branch": "Branch",
+    "imageTag": "Image tag",
+    "copyHash": "Copy commit hash",
+    "copied": "Copied",
+    "filterLabel": "Filter by change type",
+    "filterAll": "All",
+    "empty": "This build has no changelog.",
+    "loadError": "Couldn't load the build information.",
+    "breaking": "breaking",
+    "types": {
+      "feat": "Features",
+      "fix": "Fixes",
+      "perf": "Performance",
+      "refactor": "Refactors",
+      "docs": "Docs",
+      "test": "Tests",
+      "ci": "CI",
+      "chore": "Chores",
+      "style": "Style",
+      "other": "Other"
+    }
+  },
+  "mobileNav": {
+    "label": "Main",
+    "home": "Home",
+    "create": "Create",
+    "videos": "Videos",
+    "music": "Music",
+    "library": "Library",
+    "createTitle": "Create",
+    "createDesc": "Pick what to make.",
+    "allTools": "All tools"
+  },
+  "playgroundUi": {
+    "options": "Options",
+    "songDetails": "Title, tags and lyrics",
+    "yourVideos": "Your videos"
   }
 }

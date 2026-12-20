@@ -241,7 +241,10 @@
     "untitledVideo": "无标题视频",
     "generationDetails": "生成详情",
     "upNext": "即将播放",
-    "autoplayNext": "自动播放下一个"
+    "autoplayNext": "自动播放下一个",
+    "endlessShelf": "Endless 影片",
+    "allRuns": "全部",
+    "endlessFilmReady": "完整影片 · {n} 个场景"
   },
   "sharing": {
     "triggerLabel": "新生成内容的可见性与收藏集",
@@ -879,7 +882,8 @@
     },
     "card": {
       "scenes": "{done} / {total} 个场景",
-      "film": "成片"
+      "film": "成片",
+      "fullFilm": "完整影片"
     },
     "status": {
       "queued": "排队中",
@@ -970,12 +974,15 @@
       "captions": "字幕",
       "mute": "静音",
       "unmute": "取消静音",
-      "fullscreen": "全屏"
+      "fullscreen": "全屏",
+      "fullFilm": "完整影片",
+      "sceneByScene": "分场景片段"
     },
     "strip": {
       "title": "场景",
       "label": "本次运行的场景",
-      "follow": "跟随播放"
+      "follow": "跟随播放",
+      "clipsHint": "每个场景单独播放"
     },
     "trace": {
       "title": "这个场景是怎么做出来的",
@@ -1113,7 +1120,20 @@
       "style": "风格",
       "styleHint": "会追加到每个图片和片段的提示词中。",
       "stylePlaceholder": "例如：35mm 胶片、柔和颗粒、低饱和色调",
-      "reset": "恢复默认"
+      "reset": "恢复默认",
+      "recutBelow": "低于此分数重拍",
+      "recutBelowHint": "得分低于此值的画面不做修补，而是用新生成的图片重新开始该场景。"
+    },
+    "film": {
+      "title": "完整影片",
+      "ready": "{n} 个场景合成为一个视频 · {time}",
+      "watch": "观看",
+      "download": "下载",
+      "makeTitle": "生成完整影片",
+      "makeBody": "已完成 {n} 个场景。将它们合成为一个视频，便于观看、分享或下载。",
+      "make": "生成影片",
+      "making": "正在生成完整影片…",
+      "makingBody": "正在拼接片段，完成后会显示在这里。"
     }
   },
   "lightbox": {
@@ -2001,5 +2021,57 @@
       "tagsHint": "facet:value，用逗号分隔。随歌曲一起保存。",
       "badTags": "不是 facet:value 格式：{tags}"
     }
+  },
+  "version": {
+    "viewChangelog": "查看更新日志"
+  },
+  "changelog": {
+    "title": "更新日志",
+    "metaDescription": "正在运行的 inference.club 版本，以及最近的更改。",
+    "subtitle": "你正在查看的具体版本，以及最近的更改。",
+    "version": "版本",
+    "commit": "提交",
+    "commitMessage": "提交信息",
+    "committed": "提交时间",
+    "deployed": "部署时间",
+    "started": "服务器启动时间",
+    "environment": "环境",
+    "branch": "分支",
+    "imageTag": "镜像标签",
+    "copyHash": "复制提交哈希",
+    "copied": "已复制",
+    "filterLabel": "按更改类型筛选",
+    "filterAll": "全部",
+    "empty": "此版本没有更新日志。",
+    "loadError": "无法加载版本信息。",
+    "breaking": "不兼容",
+    "types": {
+      "feat": "功能",
+      "fix": "修复",
+      "perf": "性能",
+      "refactor": "重构",
+      "docs": "文档",
+      "test": "测试",
+      "ci": "CI",
+      "chore": "杂项",
+      "style": "样式",
+      "other": "其他"
+    }
+  },
+  "mobileNav": {
+    "label": "主导航",
+    "home": "首页",
+    "create": "创作",
+    "videos": "视频",
+    "music": "音乐",
+    "library": "媒体库",
+    "createTitle": "创作",
+    "createDesc": "选择要创作的内容。",
+    "allTools": "全部工具"
+  },
+  "playgroundUi": {
+    "options": "选项",
+    "songDetails": "标题、标签和歌词",
+    "yourVideos": "你的视频"
   }
 }

@@ -575,7 +575,7 @@ const onTtsModelChange = async () => {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-3xl px-3 sm:px-6 py-6 flex flex-col min-h-[calc(100vh-8rem)]">
+  <div class="mx-auto w-full max-w-3xl px-3 sm:px-6 py-6 flex flex-col min-h-[calc(100vh-8rem-var(--tabbar-h))]">
     <!-- Header -->
     <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
       <div>
@@ -754,7 +754,7 @@ const onTtsModelChange = async () => {
     </div>
 
     <!-- Mic control -->
-    <div class="sticky bottom-0 pt-6 pb-4 flex flex-col items-center gap-3 bg-gradient-to-t from-background via-background to-transparent">
+    <div class="sticky bottom-(--tabbar-h) pt-6 pb-4 flex flex-col items-center gap-3 bg-gradient-to-t from-background via-background to-transparent">
       <button
         type="button"
         class="relative grid place-items-center rounded-full size-24 sm:size-28 transition select-none touch-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"

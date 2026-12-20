@@ -241,7 +241,10 @@
     "untitledVideo": "Vídeo sin título",
     "generationDetails": "Detalles de generación",
     "upNext": "A continuación",
-    "autoplayNext": "Reproducir siguiente automáticamente"
+    "autoplayNext": "Reproducir siguiente automáticamente",
+    "endlessShelf": "Películas Endless",
+    "allRuns": "Todas",
+    "endlessFilmReady": "Película · {n} escenas"
   },
   "sharing": {
     "triggerLabel": "Visibilidad y colección para nuevas generaciones",
@@ -879,7 +882,8 @@
     },
     "card": {
       "scenes": "{done} / {total} escenas",
-      "film": "Película"
+      "film": "Película",
+      "fullFilm": "Película"
     },
     "status": {
       "queued": "En cola",
@@ -970,12 +974,15 @@
       "captions": "Subtítulos",
       "mute": "Silenciar",
       "unmute": "Activar sonido",
-      "fullscreen": "Pantalla completa"
+      "fullscreen": "Pantalla completa",
+      "fullFilm": "Película completa",
+      "sceneByScene": "Clips por escena"
     },
     "strip": {
       "title": "Escenas",
       "label": "Escenas de esta ejecución",
-      "follow": "Seguir la reproducción"
+      "follow": "Seguir la reproducción",
+      "clipsHint": "cada escena por separado"
     },
     "trace": {
       "title": "Cómo se hizo esta escena",
@@ -1113,7 +1120,20 @@
       "style": "Estilo",
       "styleHint": "Se añade a cada prompt de imagen y de clip.",
       "stylePlaceholder": "p. ej. película de 35 mm, grano suave, colores apagados",
-      "reset": "Volver a los valores por defecto"
+      "reset": "Volver a los valores por defecto",
+      "recutBelow": "Recortar por debajo de",
+      "recutBelowHint": "Un fotograma con una puntuación inferior no se retoca: la escena empieza de nuevo con una imagen recién creada."
+    },
+    "film": {
+      "title": "Película completa",
+      "ready": "{n} escenas unidas en un vídeo · {time}",
+      "watch": "Ver",
+      "download": "Descargar",
+      "makeTitle": "Crear la película completa",
+      "makeBody": "{n} escenas terminadas. Únelas en un vídeo para verlo, compartirlo o descargarlo.",
+      "make": "Crear la película",
+      "making": "Creando la película completa…",
+      "makingBody": "Uniendo los clips. Aparecerá aquí cuando esté lista."
     }
   },
   "lightbox": {
@@ -2001,5 +2021,57 @@
       "tagsHint": "faceta:valor, separadas por comas. Se guardan con la canción.",
       "badTags": "No es faceta:valor: {tags}"
     }
+  },
+  "version": {
+    "viewChangelog": "Ver el registro de cambios"
+  },
+  "changelog": {
+    "title": "Registro de cambios",
+    "metaDescription": "Qué versión de inference.club está en marcha y qué ha cambiado recientemente.",
+    "subtitle": "Exactamente qué versión estás viendo y qué ha cambiado recientemente.",
+    "version": "Versión",
+    "commit": "Commit",
+    "commitMessage": "Mensaje del commit",
+    "committed": "Confirmado",
+    "deployed": "Desplegado",
+    "started": "Servidor iniciado",
+    "environment": "Entorno",
+    "branch": "Rama",
+    "imageTag": "Etiqueta de imagen",
+    "copyHash": "Copiar hash del commit",
+    "copied": "Copiado",
+    "filterLabel": "Filtrar por tipo de cambio",
+    "filterAll": "Todos",
+    "empty": "Esta versión no incluye registro de cambios.",
+    "loadError": "No se pudo cargar la información de la versión.",
+    "breaking": "incompatible",
+    "types": {
+      "feat": "Funciones",
+      "fix": "Correcciones",
+      "perf": "Rendimiento",
+      "refactor": "Refactorizaciones",
+      "docs": "Documentación",
+      "test": "Pruebas",
+      "ci": "CI",
+      "chore": "Mantenimiento",
+      "style": "Estilo",
+      "other": "Otros"
+    }
+  },
+  "mobileNav": {
+    "label": "Principal",
+    "home": "Inicio",
+    "create": "Crear",
+    "videos": "Vídeos",
+    "music": "Música",
+    "library": "Biblioteca",
+    "createTitle": "Crear",
+    "createDesc": "Elige qué quieres hacer.",
+    "allTools": "Todas las herramientas"
+  },
+  "playgroundUi": {
+    "options": "Opciones",
+    "songDetails": "Título, etiquetas y letra",
+    "yourVideos": "Tus vídeos"
   }
 }

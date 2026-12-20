@@ -2,15 +2,9 @@
 import { onMounted, computed } from 'vue'
 import {
   RefreshCw, Cpu, Server, Sparkles, Wrench, Activity, Layers,
-  Images, Music, Clapperboard, Trophy, Boxes, Github, AudioLines, MessageSquare,
+  Images, Music, Clapperboard, Trophy, Boxes, Github, AudioLines, MessageSquare, Video, Infinity as InfinityIcon,
+  FolderOpen,
 } from 'lucide-vue-next'
-
-const { t } = useI18n()
-const quickLinks = [
-  { to: '/dashboard/playground', key: 'dashboard.items.chat', icon: MessageSquare },
-  { to: '/dashboard/playground/images', key: 'dashboard.items.images', icon: Images },
-  { to: '/dashboard/playground/music', key: 'dashboard.items.musicGeneration', icon: Music },
-]
 import { useProviders, type Provider } from '@/composables/useProviders'
 import { useAuth } from '@/composables/useAuth'
 import {
@@ -20,6 +14,18 @@ import {
   type ManifestService,
 } from '@/composables/useManifest'
 import { fmtCtx } from '@/utils/modelCapabilities'
+
+const { t } = useI18n()
+
+// Make something, then find it: two rows of two on a phone, one row on desktop.
+const quickLinks = [
+  { to: '/dashboard/playground/images', key: 'dashboard.items.images', icon: Images },
+  { to: '/dashboard/playground/videos', key: 'dashboard.items.videoGeneration', icon: Video },
+  { to: '/dashboard/playground/music', key: 'dashboard.items.musicGeneration', icon: Music },
+  { to: '/dashboard/endless', key: 'dashboard.items.endless', icon: InfinityIcon },
+  { to: '/dashboard/playground', key: 'dashboard.items.chat', icon: MessageSquare },
+  { to: '/dashboard/media', key: 'dashboard.items.library', icon: FolderOpen },
+]
 
 definePageMeta({
   layout: 'app',
@@ -187,25 +193,25 @@ const STATUS_DOT: Record<SvcState, string> = {
     <OnboardingChecklist />
 
     <!-- The quickest things to try, with the newest first. -->
-    <section class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-testid="quick-start">
+    <section class="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4" data-testid="quick-start">
       <NuxtLink
         to="/dashboard/narrate"
-        class="group rounded-2xl border border-primary/40 bg-primary/5 p-4 transition-colors hover:border-primary sm:col-span-2"
+        class="group col-span-2 rounded-xl border border-primary/40 bg-primary/5 p-3 transition-colors hover:border-primary sm:rounded-2xl sm:p-4"
       >
-        <span class="mb-2 inline-flex items-center gap-2 font-semibold">
+        <span class="mb-1 inline-flex items-center gap-2 font-semibold sm:mb-2">
           <AudioLines class="size-5 text-primary" /> {{ t('dashboard.items.narrate') }}
           <span class="rounded-full bg-primary px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-primary-foreground">{{ t('common.new') }}</span>
         </span>
-        <p class="text-sm text-muted-foreground">{{ t('narrate.subtitle') }}</p>
+        <p class="text-sm text-muted-foreground max-sm:line-clamp-2 max-sm:text-xs">{{ t('narrate.subtitle') }}</p>
       </NuxtLink>
       <NuxtLink
         v-for="q in quickLinks"
         :key="q.to"
         :to="q.to"
-        class="group flex items-center gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-primary/40"
+        class="group flex min-h-11 min-w-0 items-center gap-2 rounded-xl border bg-card px-3 py-2.5 transition-colors hover:border-primary/40 sm:gap-3 sm:rounded-2xl sm:p-4"
       >
         <component :is="q.icon" class="size-5 shrink-0 text-muted-foreground group-hover:text-primary" />
-        <span class="min-w-0 truncate font-medium">{{ t(q.key) }}</span>
+        <span class="min-w-0 truncate text-sm font-medium sm:text-base">{{ t(q.key) }}</span>
       </NuxtLink>
     </section>
 
@@ -230,41 +236,41 @@ const STATUS_DOT: Record<SvcState, string> = {
         </button>
       </div>
 
-      <div class="grid gap-3 grid-cols-2 lg:grid-cols-4">
-        <Card class="p-4">
+      <div class="grid gap-2 grid-cols-2 sm:gap-3 lg:grid-cols-4">
+        <Card class="p-3 sm:p-4">
           <div class="flex items-center justify-between gap-2">
             <p class="text-2xs uppercase tracking-wider text-muted-foreground">Nodes</p>
             <Server class="size-4 text-muted-foreground/50" />
           </div>
-          <p class="text-2xl font-semibold mt-1 tabular-nums">
+          <p class="text-xl font-semibold tabular-nums sm:mt-1 sm:text-2xl">
             {{ providers.length }}
           </p>
         </Card>
-        <Card class="p-4">
+        <Card class="p-3 sm:p-4">
           <div class="flex items-center justify-between gap-2">
             <p class="text-2xs uppercase tracking-wider text-muted-foreground">Online</p>
             <Activity class="size-4 text-muted-foreground/50" />
           </div>
-          <p class="text-2xl font-semibold mt-1 tabular-nums"
+          <p class="text-xl font-semibold tabular-nums sm:mt-1 sm:text-2xl"
             :class="onlineCount > 0 ? 'text-green-600 dark:text-green-400' : ''">
             {{ onlineCount }}
           </p>
         </Card>
-        <Card class="p-4">
+        <Card class="p-3 sm:p-4">
           <div class="flex items-center justify-between gap-2">
             <p class="text-2xs uppercase tracking-wider text-muted-foreground">Services</p>
             <Layers class="size-4 text-muted-foreground/50" />
           </div>
-          <p class="text-2xl font-semibold mt-1 tabular-nums">
+          <p class="text-xl font-semibold tabular-nums sm:mt-1 sm:text-2xl">
             {{ totalServices }}
           </p>
         </Card>
-        <Card class="p-4">
+        <Card class="p-3 sm:p-4">
           <div class="flex items-center justify-between gap-2">
             <p class="text-2xs uppercase tracking-wider text-muted-foreground">Models served</p>
             <Cpu class="size-4 text-muted-foreground/50" />
           </div>
-          <p class="text-2xl font-semibold mt-1 tabular-nums">
+          <p class="text-xl font-semibold tabular-nums sm:mt-1 sm:text-2xl">
             {{ totalModels }}
           </p>
         </Card>

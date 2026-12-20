@@ -241,7 +241,10 @@
     "untitledVideo": "제목 없는 동영상",
     "generationDetails": "생성 정보",
     "upNext": "다음 동영상",
-    "autoplayNext": "다음 동영상 자동 재생"
+    "autoplayNext": "다음 동영상 자동 재생",
+    "endlessShelf": "Endless 영상",
+    "allRuns": "전체 보기",
+    "endlessFilmReady": "전체 영상 · {n}개 장면"
   },
   "sharing": {
     "triggerLabel": "새 생성의 공개 범위 및 컬렉션",
@@ -879,7 +882,8 @@
     },
     "card": {
       "scenes": "{done} / {total} 장면",
-      "film": "영화"
+      "film": "영화",
+      "fullFilm": "전체 영상"
     },
     "status": {
       "queued": "대기 중",
@@ -970,12 +974,15 @@
       "captions": "자막",
       "mute": "음소거",
       "unmute": "음소거 해제",
-      "fullscreen": "전체 화면"
+      "fullscreen": "전체 화면",
+      "fullFilm": "전체 영상",
+      "sceneByScene": "장면별 클립"
     },
     "strip": {
       "title": "장면",
       "label": "이 실행의 장면",
-      "follow": "재생 따라가기"
+      "follow": "재생 따라가기",
+      "clipsHint": "장면마다 따로"
     },
     "trace": {
       "title": "이 장면을 만든 과정",
@@ -1113,7 +1120,20 @@
       "style": "스타일",
       "styleHint": "모든 이미지와 클립 프롬프트에 덧붙입니다.",
       "stylePlaceholder": "예: 35mm 필름, 부드러운 그레인, 차분한 색감",
-      "reset": "기본값으로 되돌리기"
+      "reset": "기본값으로 되돌리기",
+      "recutBelow": "재촬영 기준 점수",
+      "recutBelowHint": "이 점수보다 낮은 프레임은 보정하지 않고, 새로 만든 그림으로 장면을 다시 시작합니다."
+    },
+    "film": {
+      "title": "전체 영상",
+      "ready": "{n}개 장면을 하나의 영상으로 합침 · {time}",
+      "watch": "보기",
+      "download": "다운로드",
+      "makeTitle": "전체 영상 만들기",
+      "makeBody": "{n}개 장면이 완성되었습니다. 하나의 영상으로 합쳐 보고, 공유하고, 다운로드하세요.",
+      "make": "영상 만들기",
+      "making": "전체 영상을 만드는 중…",
+      "makingBody": "클립을 합치는 중입니다. 준비되면 여기에 표시됩니다."
     }
   },
   "lightbox": {
@@ -2001,5 +2021,57 @@
       "tagsHint": "facet:value를 쉼표로 구분. 곡과 함께 저장됩니다.",
       "badTags": "facet:value 형식이 아님: {tags}"
     }
+  },
+  "version": {
+    "viewChangelog": "변경 기록 보기"
+  },
+  "changelog": {
+    "title": "변경 기록",
+    "metaDescription": "실행 중인 inference.club 빌드와 최근 변경 사항.",
+    "subtitle": "지금 보고 있는 빌드와 최근 변경 사항.",
+    "version": "버전",
+    "commit": "커밋",
+    "commitMessage": "커밋 메시지",
+    "committed": "커밋 시각",
+    "deployed": "배포 시각",
+    "started": "서버 시작 시각",
+    "environment": "환경",
+    "branch": "브랜치",
+    "imageTag": "이미지 태그",
+    "copyHash": "커밋 해시 복사",
+    "copied": "복사됨",
+    "filterLabel": "변경 유형으로 필터",
+    "filterAll": "전체",
+    "empty": "이 빌드에는 변경 기록이 없습니다.",
+    "loadError": "빌드 정보를 불러오지 못했습니다.",
+    "breaking": "호환성 깨짐",
+    "types": {
+      "feat": "기능",
+      "fix": "수정",
+      "perf": "성능",
+      "refactor": "리팩터링",
+      "docs": "문서",
+      "test": "테스트",
+      "ci": "CI",
+      "chore": "잡무",
+      "style": "스타일",
+      "other": "기타"
+    }
+  },
+  "mobileNav": {
+    "label": "메인",
+    "home": "홈",
+    "create": "만들기",
+    "videos": "동영상",
+    "music": "음악",
+    "library": "보관함",
+    "createTitle": "만들기",
+    "createDesc": "만들 것을 고르세요.",
+    "allTools": "모든 도구"
+  },
+  "playgroundUi": {
+    "options": "옵션",
+    "songDetails": "제목, 태그, 가사",
+    "yourVideos": "내 동영상"
   }
 }

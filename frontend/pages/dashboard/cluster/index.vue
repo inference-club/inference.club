@@ -78,7 +78,7 @@ useHead({ title: 'Cluster — inference.club' })
 </script>
 
 <template>
-  <div class="flex h-[calc(100vh-7rem)] min-h-[480px] flex-col px-3 sm:px-6 py-4">
+  <div class="flex h-[calc(100vh-7rem-var(--tabbar-h))] min-h-[480px] flex-col px-3 sm:px-6 py-4">
     <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 class="flex items-center gap-2 text-2xl font-bold">

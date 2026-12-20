@@ -15,35 +15,39 @@ const live = computed(() => endlessIsActive(props.run))
 <template>
   <NuxtLink
     :to="`/dashboard/endless/${run.id}`"
-    class="group block min-w-0 overflow-hidden rounded-2xl border bg-card shadow-sm transition-colors hover:border-primary/40"
+    class="group flex min-w-0 overflow-hidden rounded-xl border bg-card shadow-sm transition-colors hover:border-primary/40 sm:block sm:rounded-2xl"
     data-testid="endless-card"
+    :data-film="run.film_url ? 'yes' : 'no'"
   >
-    <div class="relative aspect-video overflow-hidden bg-muted">
+    <!-- Phones: a compact row (thumbnail left), so a screen holds several runs. -->
+    <div class="relative aspect-video w-36 shrink-0 overflow-hidden bg-muted sm:w-auto">
       <img v-if="run.cover_url" :src="run.cover_url" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
       <div v-else class="flex h-full items-center justify-center bg-gradient-to-br from-muted via-muted to-primary/10">
         <Loader2 v-if="live" class="size-6 animate-spin text-muted-foreground" />
         <InfinityIcon v-else class="size-7 text-muted-foreground" />
       </div>
-      <div class="absolute left-2 top-2 flex items-center gap-1.5">
+      <div class="absolute left-1.5 top-1.5 hidden items-center gap-1.5 sm:left-2 sm:top-2 sm:flex">
         <EndlessStatusBadge :status="run.status" class="bg-background/85! backdrop-blur" />
       </div>
       <span
         v-if="run.film_url"
-        class="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white backdrop-blur"
+        class="absolute right-1.5 top-1.5 inline-flex items-center gap-1 rounded-full bg-primary px-1.5 py-0.5 text-2xs font-medium text-primary-foreground shadow sm:right-2 sm:top-2 sm:px-2 sm:text-xs"
+        data-testid="endless-card-film"
       >
-        <Film class="size-3" /> {{ t('endless.card.film') }}
+        <Film class="size-3" /> {{ t('endless.card.fullFilm') }}
       </span>
-      <span class="absolute bottom-2 right-2 rounded bg-black/60 px-1.5 py-0.5 font-mono text-xs tabular-nums text-white">
+      <span class="absolute bottom-1.5 right-1.5 rounded bg-black/60 px-1.5 py-0.5 font-mono text-2xs tabular-nums text-white sm:bottom-2 sm:right-2 sm:text-xs">
         {{ endlessClock(run.seconds) }}
       </span>
       <div class="absolute inset-x-0 bottom-0 h-1 bg-black/20">
         <div class="h-full bg-primary transition-[width] duration-700" :class="live ? 'animate-pulse' : ''" :style="{ width: `${fraction * 100}%` }" />
       </div>
     </div>
-    <div class="min-w-0 p-3">
-      <p class="truncate font-medium">{{ run.title || t('endless.untitled') }}</p>
-      <p class="mt-0.5 line-clamp-2 break-words text-sm text-muted-foreground">{{ run.brief }}</p>
-      <p class="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
+    <div class="min-w-0 flex-1 px-2.5 py-2 sm:p-3">
+      <p class="truncate text-sm font-medium sm:text-base">{{ run.title || t('endless.untitled') }}</p>
+      <p class="mt-0.5 line-clamp-1 break-words text-xs text-muted-foreground sm:line-clamp-2 sm:text-sm">{{ run.brief }}</p>
+      <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground sm:mt-2">
+        <EndlessStatusBadge :status="run.status" class="sm:hidden" />
         <span class="tabular-nums">{{ t('endless.card.scenes', { done: run.scenes_done, total: run.target_scenes }) }}</span>
         <span v-if="live && run.current?.step" class="inline-flex min-w-0 items-center gap-1 text-primary">
           · <span class="truncate">{{ t(`endless.step.${run.current.step}`) }}</span>

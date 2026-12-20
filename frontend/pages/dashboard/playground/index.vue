@@ -786,7 +786,7 @@ onBeforeUnmount(() => {
         </div>
 
         <!-- Composer (sticky to the bottom of this section, yields to the footer) -->
-        <div class="sticky bottom-0 z-10 bg-gradient-to-t from-background via-background to-transparent pt-4 pb-2">
+        <div class="sticky bottom-(--tabbar-h) z-10 bg-gradient-to-t from-background via-background to-transparent pt-4 pb-2">
           <div class="rounded-2xl border bg-background shadow-sm focus-within:ring-1 focus-within:ring-ring transition">
             <!-- Pending attachments -->
             <div v-if="attachments.length" class="flex flex-wrap gap-2 p-3 pb-0">

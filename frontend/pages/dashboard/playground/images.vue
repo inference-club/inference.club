@@ -122,6 +122,10 @@ const currentPreset = computed<AspectPreset>(() => {
   }
   return presets.value.find((p) => `${p.w}x${p.h}` === size.value) ?? ASPECT_PRESETS[0]
 })
+// One line for the folded options row on phones: "16:9 · 1344×768 · ×2".
+const optionsSummary = computed(() =>
+  [currentPreset.value.ratio, `${currentPreset.value.w}×${currentPreset.value.h}`, `×${n.value}`].filter(Boolean).join(' · '),
+)
 
 // Optional source images → switches to the edit endpoint. One source is a
 // classic single-image edit; several are reference images the model fuses
@@ -302,10 +306,12 @@ onBeforeUnmount(() => {
       {{ modelsError }}
     </div>
 
-    <div v-if="models.length" class="grid lg:grid-cols-[1fr_16rem] gap-4 items-start">
+    <!-- Below lg the composer column dissolves (display: contents) so the
+         options fold in right under the composer, above recent images. -->
+    <div v-if="models.length" class="grid lg:grid-cols-[1fr_16rem] gap-3 lg:gap-4 items-start">
       <!-- Composer -->
-      <div class="space-y-3">
-        <Card class="p-4 space-y-3">
+      <div class="contents lg:block lg:min-w-0 lg:space-y-3">
+        <Card class="p-3 sm:p-4 gap-3 sm:gap-4">
           <Textarea
             v-model="prompt"
             rows="3"
@@ -467,14 +473,13 @@ onBeforeUnmount(() => {
         </Card>
 
         <!-- Recent images for this model (the just-finished one flashes in) -->
-        <RecentGenerations :model="model" type="IMAGE" :refresh-key="refreshKey" title="Recent images" />
+        <div class="order-2 min-w-0 lg:order-none">
+          <RecentGenerations :model="model" type="IMAGE" :refresh-key="refreshKey" title="Recent images" />
+        </div>
       </div>
 
       <!-- Options -->
-      <Card class="p-4 space-y-4">
-        <div>
-          <Label class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Options</Label>
-        </div>
+      <PlaygroundOptions class="order-1 lg:order-none" :summary="optionsSummary">
         <div>
           <div class="flex items-center justify-between">
             <Label class="text-xs text-muted-foreground">{{ customSize && hasCustomSize ? 'Size' : 'Aspect ratio' }}</Label>
@@ -592,7 +597,7 @@ onBeforeUnmount(() => {
         <p class="text-[11px] text-muted-foreground">
           Images are generated on a provider's GPU and stored on inference.club.
         </p>
-      </Card>
+      </PlaygroundOptions>
     </div>
 
     <ImageSourcePicker v-model:open="pickerOpen" @select="onPickImage" />

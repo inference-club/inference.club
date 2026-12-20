@@ -130,11 +130,11 @@ onMounted(() => {
 
 <template>
   <div class="mx-auto w-full max-w-5xl px-3 py-6 sm:px-6 sm:py-10">
-    <header class="mb-6">
+    <header class="mb-3 sm:mb-6">
       <h1 class="flex items-center gap-2 text-2xl font-bold tracking-tight sm:text-3xl">
         <InfinityIcon class="size-7 shrink-0 text-primary" /> {{ t('endless.title') }}
       </h1>
-      <p class="mt-2 max-w-2xl text-muted-foreground">{{ t('endless.subtitle') }}</p>
+      <p class="mt-2 max-w-2xl text-muted-foreground max-sm:line-clamp-3">{{ t('endless.subtitle') }}</p>
     </header>
 
     <!-- Make one -->
@@ -248,22 +248,15 @@ onMounted(() => {
     </form>
     <p v-if="error" class="mt-3 break-words text-sm text-destructive" role="alert">{{ error }}</p>
 
-    <!-- How it works, in four words -->
-    <ol class="mt-6 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
-      <li v-for="(s, i) in ['look', 'dice', 'film', 'again']" :key="s" class="min-w-0 rounded-xl border bg-muted/30 p-3">
-        <span class="font-mono text-xs text-muted-foreground">{{ i + 1 }}</span>
-        <p class="font-medium">{{ t(`endless.how.${s}.title`) }}</p>
-        <p class="mt-0.5 text-xs text-muted-foreground">{{ t(`endless.how.${s}.body`) }}</p>
-      </li>
-    </ol>
-
     <!-- Your runs -->
-    <section class="mt-10">
+    <!-- Your runs come straight after the form: they are what people come
+         back for, and "how it works" is for the first visit. -->
+    <section class="mt-5 sm:mt-10" data-testid="endless-runs">
       <h2 class="mb-3 flex items-center gap-2 text-lg font-semibold">
         {{ t('endless.yours') }}
         <Loader2 v-if="list.anyActive.value" class="size-4 animate-spin text-muted-foreground" :aria-label="t('endless.refreshing')" />
       </h2>
-      <div v-if="list.loading.value" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-if="list.loading.value" class="grid gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         <div v-for="n in 3" :key="n" class="aspect-[4/3] animate-pulse rounded-2xl bg-muted" />
       </div>
       <div v-else-if="!list.runs.value.length" class="rounded-2xl border border-dashed px-4 py-10 text-center" data-testid="endless-empty">
@@ -284,10 +277,19 @@ onMounted(() => {
           </button>
         </div>
       </div>
-      <div v-else class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-else class="grid gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         <EndlessRunCard v-for="r in list.runs.value" :key="r.id" :run="r" />
       </div>
     </section>
+
+    <!-- How it works, in four words -->
+    <ol class="mt-6 grid grid-cols-2 sm:mt-8 gap-2 text-sm sm:grid-cols-4">
+      <li v-for="(s, i) in ['look', 'dice', 'film', 'again']" :key="s" class="min-w-0 rounded-xl border bg-muted/30 p-3">
+        <span class="font-mono text-xs text-muted-foreground">{{ i + 1 }}</span>
+        <p class="font-medium">{{ t(`endless.how.${s}.title`) }}</p>
+        <p class="mt-0.5 text-xs text-muted-foreground">{{ t(`endless.how.${s}.body`) }}</p>
+      </li>
+    </ol>
 
     <MediaAssetPicker :open="picker" kind="image" @update:open="picker = $event" @select="pickFromLibrary" />
   </div>
