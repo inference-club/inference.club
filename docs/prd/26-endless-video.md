@@ -78,7 +78,7 @@ picture. Every later scene runs the whole list.
    - `cut`/`callback`: FLUX Klein makes a new picture from the image prompt,
      with the chosen earlier frames as reference images (that is how a
      character or place comes back).
-   - Pictures are never larger than 1344x768 (a1 falls over above that).
+   - Pictures are never larger than 1344x768 (the image server falls over above that).
 7. **film** — LTX-2.5 image-to-video from that frame (`image: asset:<id>`),
    default 5 s, 1024x576, 24 fps. Seed, steps, guidance and quality come from
    settings; the seed is random per scene and recorded.
@@ -224,7 +224,7 @@ be compared the next morning.
 
 - Hermes cutting the film with HyperFrames (phase 2; the trace endpoint is the
   edit list it needs).
-- Narration and generated music inside the loop (the Spark cannot run the
+- Narration and generated music inside the loop (one machine cannot run the
   song model and the language model at once; assemble uses an existing song).
 - Audio-driven clips (LTX-2.5 `a2v`) for real music videos.
 - Public sharing page for a run (the film itself is a normal shareable video).
