@@ -8,8 +8,9 @@ import {
   Music, Play, Pause, SkipBack, SkipForward, Shuffle, Repeat, Repeat1,
   ListMusic, Volume2, VolumeX, X, Loader2,
 } from 'lucide-vue-next'
+import { useMediaQuery } from '@vueuse/core'
 import { usePlayerStore } from '@/stores/player'
-import { formatTrackTime } from '@/utils/player'
+import { formatTrackTime, trackPath } from '@/utils/player'
 import { getSharedAnalyser } from '@/utils/audio'
 
 const { t } = useI18n()
@@ -20,6 +21,12 @@ const { rate: playbackRate } = usePlaybackRate()
 watch([playbackRate, () => player.current?.id], () => player.setRate(playbackRate.value), { immediate: true })
 
 const current = computed(() => player.current)
+// Now playing + up next. On phones the track identity opens it too (there is
+// no room for anything else); on wider screens the identity links to the
+// track's page.
+const nowPlayingOpen = ref(false)
+const wide = useMediaQuery('(min-width: 640px)')
+const NuxtLinkC = resolveComponent('NuxtLink')
 
 // --- seek slider (local while dragging so timeupdate doesn't fight the thumb)
 const dragging = ref(false)
@@ -127,10 +134,14 @@ const toggleMute = () => {
              children lay out exactly as before; on mobile it's one tidy row. -->
         <div class="flex min-w-0 items-center gap-3 sm:contents">
         <!-- Track identity -->
-        <NuxtLink
+        <component
+          :is="wide ? NuxtLinkC : 'button'"
           v-if="current"
-          :to="`/dashboard/inference/requests/${current.requestId}`"
-          class="flex min-w-0 flex-1 items-center gap-3 sm:flex-initial sm:basis-1/4"
+          :to="wide ? trackPath(current.requestId) : undefined"
+          :type="wide ? undefined : 'button'"
+          class="flex min-w-0 flex-1 items-center gap-3 text-left sm:flex-initial sm:basis-1/4"
+          data-testid="player-identity"
+          @click="!wide && (nowPlayingOpen = true)"
         >
           <img
             v-if="current.coverUrl"
@@ -153,11 +164,14 @@ const toggleMute = () => {
             <p v-if="player.error" class="truncate text-xs text-destructive" data-testid="player-error">
               {{ t('player.loadFailed') }}
             </p>
+            <p v-else-if="player.context" class="truncate text-xs text-muted-foreground">
+              {{ player.context.label }}
+            </p>
             <p v-else-if="current.owner" class="truncate text-xs text-muted-foreground">
               {{ current.owner }}
             </p>
           </div>
-        </NuxtLink>
+        </component>
 
         <!-- Transport + seek. On mobile this hugs its buttons (shrink-0) and sits
              to the right of the track title; on sm+ it's the centered flex-1
@@ -246,52 +260,17 @@ const toggleMute = () => {
             />
           </div>
 
-          <Popover>
-            <PopoverTrigger as-child>
-              <Button
-                variant="ghost"
-                size="icon"
-                class="hidden size-8 text-muted-foreground sm:inline-flex"
-                :title="t('player.queue')"
-                data-testid="player-queue"
-              >
-                <ListMusic class="size-4" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent align="end" class="w-80 p-2">
-              <p class="px-2 py-1.5 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                {{ t('player.queue') }} · {{ player.queue.length }}
-              </p>
-              <div class="max-h-72 space-y-0.5 overflow-y-auto">
-                <div
-                  v-for="(track, i) in player.queue"
-                  :key="`${player.queueVersion}-${track.id}`"
-                  class="group flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent"
-                  :class="i === player.index ? 'bg-accent/60 text-primary' : ''"
-                >
-                  <button
-                    class="flex min-w-0 flex-1 items-center gap-2 text-left"
-                    @click="player.jumpTo(i)"
-                  >
-                    <span class="w-5 shrink-0 text-xs tabular-nums text-muted-foreground">{{ i + 1 }}</span>
-                    <span class="min-w-0 truncate">{{ track.title }}</span>
-                  </button>
-                  <span class="text-2xs tabular-nums text-muted-foreground">
-                    {{ formatTrackTime(track.duration) }}
-                  </span>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    class="size-6 opacity-0 group-hover:opacity-100"
-                    :title="t('player.removeFromQueue')"
-                    @click="player.removeFromQueue(i)"
-                  >
-                    <X class="size-3.5" />
-                  </Button>
-                </div>
-              </div>
-            </PopoverContent>
-          </Popover>
+          <Button
+            variant="ghost"
+            size="icon"
+            class="size-8 text-muted-foreground"
+            :title="t('player.queue')"
+            :aria-label="t('player.queue')"
+            data-testid="player-queue"
+            @click="nowPlayingOpen = true"
+          >
+            <ListMusic class="size-4" />
+          </Button>
 
           <div class="hidden items-center gap-2 md:flex">
             <PlaybackSpeed compact />
@@ -328,5 +307,6 @@ const toggleMute = () => {
         </div>
       </div>
     </div>
+    <MusicNowPlayingSheet v-if="player.hasQueue" v-model:open="nowPlayingOpen" />
   </Teleport>
 </template>

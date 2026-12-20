@@ -4,7 +4,7 @@
 // navigation and the bottom bar is the single source of truth.
 
 import { defineStore } from 'pinia'
-import type { PlayerTrack } from '@/utils/player'
+import type { PlayContext, PlayerTrack } from '@/utils/player'
 import { rememberPlayed, forgetPlayed } from '@/utils/player'
 import { resumeSharedAudioContext } from '@/utils/audio'
 
@@ -31,6 +31,8 @@ interface PlayerState {
   failedIds: string[]
   /** The current track failed and nothing else is playing. */
   error: boolean
+  /** What the queue was started from (a tag, an album), if known. */
+  context: PlayContext | null
 }
 
 type CorsMode = 'anonymous' | 'use-credentials'
@@ -77,6 +79,7 @@ export const usePlayerStore = defineStore('player', {
     buffering: false,
     failedIds: [],
     error: false,
+    context: null,
   }),
 
   getters: {
@@ -98,6 +101,14 @@ export const usePlayerStore = defineStore('player', {
     },
     hasPrev(): boolean {
       return this.orderPos > 0 || this.currentTime > 3
+    },
+    /** Queue indices still to play, in play order (shuffle respected). With
+     * repeat-all the list wraps once around. */
+    upNext(): number[] {
+      const pos = this.orderPos
+      const after = pos >= 0 ? this.order.slice(pos + 1) : this.order.slice()
+      if (this.repeat === 'all' && pos > 0) return [...after, ...this.order.slice(0, pos)]
+      return after
     },
   },
 
@@ -210,10 +221,15 @@ export const usePlayerStore = defineStore('player', {
 
     /** Replace the queue and start playing at `startIndex`.
      * Pass -1 to let the player pick (random when shuffling, else first). */
-    playQueue(tracks: PlayerTrack[], startIndex = 0, opts: { shuffle?: boolean } = {}) {
+    playQueue(
+      tracks: PlayerTrack[],
+      startIndex = 0,
+      opts: { shuffle?: boolean; context?: PlayContext | null } = {},
+    ) {
       if (!tracks.length) return
       this.queue = tracks.slice()
       this.queueVersion++
+      this.context = opts.context ?? null
       this.shuffle = opts.shuffle ?? this.shuffle
       let start = startIndex
       if (start < 0) {
@@ -238,6 +254,24 @@ export const usePlayerStore = defineStore('player', {
       this.queue.push(...fresh)
       this.order.push(...fresh.map((_, i) => base + i))
       if (this.index === -1) this._load(this.order[0])
+    },
+
+    /** Play `track` right after the current one (moving it if queued). */
+    playNext(track: PlayerTrack) {
+      if (this.index === -1) {
+        this.playQueue([track], 0)
+        return
+      }
+      let qi = this.queue.findIndex((q) => q.id === track.id)
+      if (qi === this.index) return
+      if (qi < 0) {
+        this.queue.push(track)
+        qi = this.queue.length - 1
+      } else {
+        this.order = this.order.filter((i) => i !== qi)
+      }
+      const pos = this.order.indexOf(this.index)
+      this.order.splice(pos + 1, 0, qi)
     },
 
     removeFromQueue(queueIndex: number) {
@@ -362,6 +396,7 @@ export const usePlayerStore = defineStore('player', {
       this.error = false
       this.currentTime = 0
       this.duration = 0
+      this.context = null
       this.queueVersion++
     },
 
@@ -372,7 +407,7 @@ export const usePlayerStore = defineStore('player', {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: track.title,
         artist: track.owner || 'inference.club',
-        album: 'inference.club',
+        album: this.context?.label || 'inference.club',
         artwork: track.coverUrl
           ? [{ src: track.coverUrl, sizes: '1024x1024', type: 'image/png' }]
           : [],

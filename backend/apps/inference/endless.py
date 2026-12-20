@@ -1024,7 +1024,9 @@ def _fallback_reference(run, scene):
 
 def _image_common(cfg, run, scene, purpose):
     w, h = image_size(cfg)
-    payload = {"n": 1, "size": f"{w}x{h}", "response_format": "url",
+    # The prompt was already written by the language model; the image server's
+    # own prompt upsampler only adds drift (and a long wait when it is offline).
+    payload = {"n": 1, "size": f"{w}x{h}", "response_format": "url", "upsample": False,
                "seed": clip_seed(run.seed, scene.index, purpose)}
     if cfg["image"]["steps"] is not None:
         payload["steps"] = cfg["image"]["steps"]

@@ -18,6 +18,10 @@ export interface MusicOptions {
   audio_format?: string
   bpm?: number
   key_scale?: string
+  /** The song's name (the style name, for atlas-style libraries). */
+  title?: string
+  /** Library labels, `facet:value` (see utils/musicTags). */
+  tags?: string[]
 }
 
 export interface GeneratedSong {
@@ -81,6 +85,8 @@ export function useMusicGeneration() {
         ...(opts.audio_format ? { audio_format: opts.audio_format } : {}),
         ...(opts.bpm ? { bpm: opts.bpm } : {}),
         ...(opts.key_scale ? { key_scale: opts.key_scale } : {}),
+        ...(opts.title ? { title: opts.title } : {}),
+        ...(opts.tags?.length ? { tags: opts.tags } : {}),
       }),
       signal,
     })

@@ -2508,6 +2508,17 @@ class MusicGenerationsView(_RateLimitHeadersMixin, APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         lyrics = body.get("lyrics") if isinstance(body.get("lyrics"), str) else ""
+        # Library metadata (music_tags.py): never forwarded upstream.
+        from .music_tags import TagError, normalize_tags
+
+        try:
+            tags = normalize_tags(body.get("tags"))
+        except TagError as e:
+            return Response(
+                {"error": {"message": str(e), "type": "invalid_tags"}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        title = " ".join(str(body.get("title") or "").split())[:160]
         if len(prompt) + len(lyrics) > settings.TTS_MAX_INPUT_CHARS:
             return Response(
                 {"error": {"message": "Prompt/lyrics too long.", "type": "request_too_large"}},
@@ -2591,7 +2602,8 @@ class MusicGenerationsView(_RateLimitHeadersMixin, APIView):
             "lyrics": lyrics,
             # Kept with the payload so the queued path carries it too; it is
             # never forwarded upstream. Blank means "name it for me".
-            "title": " ".join(str(body.get("title") or "").split())[:160],
+            "title": title,
+            "tags": tags,
             "audio_duration": duration,
             "inference_steps": steps,
             "guidance_scale": guidance,
@@ -2616,6 +2628,8 @@ class MusicGenerationsView(_RateLimitHeadersMixin, APIView):
             model_name=canonical or model_name or "",
             inference_type="MUSIC",
             payload=stored_payload,
+            title=title,
+            tags=tags,
             status="PROCESSING",
             visibility=visibility or "",
         )

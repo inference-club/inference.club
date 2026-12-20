@@ -938,6 +938,15 @@ class InferenceRequestSerializer(serializers.ModelSerializer):
         return InferenceRequest.objects.create(**validated_data)
 
 
+def _music_bpm(obj):
+    """A song's tempo as requested (``payload.bpm``); null when unset or not
+    a song."""
+    if obj.inference_type != "MUSIC" or not isinstance(obj.payload, dict):
+        return None
+    bpm = obj.payload.get("bpm")
+    return int(bpm) if isinstance(bpm, (int, float)) and bpm > 0 else None
+
+
 class InferenceRequestListSerializer(
     SharingFieldsMixin, OwnerAttributionMixin, serializers.ModelSerializer
 ):
@@ -966,6 +975,7 @@ class InferenceRequestListSerializer(
     gpu_label = serializers.SerializerMethodField()
     host = serializers.SerializerMethodField()
     effect = serializers.SerializerMethodField()
+    bpm = serializers.SerializerMethodField()
 
     class Meta:
         model = InferenceRequest
@@ -999,6 +1009,8 @@ class InferenceRequestListSerializer(
             "video",
             "cover_image_url",
             "title",
+            "tags",
+            "bpm",
             "prompt_preview",
             "response_preview",
             "message_count",
@@ -1076,6 +1088,9 @@ class InferenceRequestListSerializer(
     def get_effect(self, obj):
         return _effect_summary(obj)
 
+    def get_bpm(self, obj):
+        return _music_bpm(obj)
+
     def get_has_reasoning(self, obj) -> bool:
         return bool(_extract_reasoning(obj.results))
 
@@ -1119,6 +1134,7 @@ class InferenceRequestDetailSerializer(
     video_url = serializers.SerializerMethodField()
     video = serializers.SerializerMethodField()
     cover_image_url = serializers.SerializerMethodField()
+    bpm = serializers.SerializerMethodField()
 
     class Meta:
         model = InferenceRequest
@@ -1154,6 +1170,8 @@ class InferenceRequestDetailSerializer(
             "video",
             "cover_image_url",
             "title",
+            "tags",
+            "bpm",
             "messages",
             "response_text",
             "reasoning",
@@ -1211,6 +1229,9 @@ class InferenceRequestDetailSerializer(
 
     def get_host(self, obj):
         return request_host_info(obj)
+
+    def get_bpm(self, obj):
+        return _music_bpm(obj)
 
     def get_messages(self, obj) -> list[dict]:
         return _extract_messages(obj.payload, self.context.get("request"))
@@ -1295,8 +1316,19 @@ class InferenceRequestVisibilitySerializer(serializers.ModelSerializer):
 
     class Meta:
         model = InferenceRequest
-        fields = ["id", "visibility", "title"]
+        fields = ["id", "visibility", "title", "tags"]
         read_only_fields = ["id"]
+
+    def validate_tags(self, value):
+        from .music_tags import TagError, normalize_tags
+
+        try:
+            return normalize_tags(value)
+        except TagError as e:
+            raise serializers.ValidationError(str(e))
+
+    def validate_title(self, value):
+        return " ".join((value or "").split())[:160]
 
     def validate_visibility(self, value):
         if value not in VISIBILITY_VALUES:
@@ -1334,6 +1366,7 @@ class CollectionSerializer(serializers.ModelSerializer):
             "name",
             "slug",
             "description",
+            "kind",
             "visibility",
             "item_count",
             "audio_count",
@@ -1445,7 +1478,7 @@ class CollectionWriteSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Collection
-        fields = ["name", "description", "visibility"]
+        fields = ["name", "description", "visibility", "kind"]
 
     def validate_visibility(self, value):
         if value not in VISIBILITY_VALUES:

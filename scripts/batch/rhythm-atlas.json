@@ -1,0 +1,3867 @@
+{
+ "name": "rhythm-atlas",
+ "visibility": "PRIVATE",
+ "description": "Drums, percussion and rhythms of the world, one family per album, for learning the vocabulary of rhythm.",
+ "image_model": "flux-3-image-klein-fp8",
+ "image_upsample": false,
+ "music_model": "acestep-v15-turbo",
+ "albums": [
+  {
+   "name": "Jazz & Swing Kit",
+   "slug": "jazz-swing",
+   "description": "From brushed ballads to bebop fire, the ride cymbal keeps the clock and everything else talks back.",
+   "cover": "Mid-century jazz record sleeve screenprint, abstract ride cymbal, hi-hat and wire brushes rendered as overlapping ochre, teal and black discs and strokes, slightly misregistered inks, visible paper grain, generous empty space, no text",
+   "songs": [
+    {
+     "id": "dixieland-drums",
+     "title": "Dixieland Drums",
+     "prompt": "early jazz drumming, two-beat feel, press rolls on a calfskin snare, woodblock and cowbell accents, parade bass drum on one and three, crash choke on the last beat, lively 1920s dance hall, slightly boxy vintage recording, 200 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 200,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:dixieland-drums",
+      "region:usa",
+      "region:new-orleans",
+      "instrument:snare-drum",
+      "instrument:bass-drum",
+      "instrument:woodblock",
+      "instrument:cowbell",
+      "mood:joyful",
+      "meter:2-4"
+     ],
+     "cover": "Hand-tinted 1920s photograph of a vintage trap kit on a dance hall stage, painted landscape on the bass drum head, woodblocks and a cowbell clamped to the hoop, paper bunting overhead, soft rose and sepia tints, silver grain, no text",
+     "sample": false
+    },
+    {
+     "id": "big-band-swing",
+     "title": "Big Band Swing",
+     "prompt": "big band swing drumming, feathered four on the floor bass drum, driving ride cymbal, hi-hat on two and four, rimshot kicks and fills setting up the shout chorus, tom-tom breaks, ballroom reverb, swinging hard, 170 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 170,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:big-band-swing",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:ride-cymbal",
+      "instrument:bass-drum",
+      "mood:exuberant",
+      "meter:4-4"
+     ],
+     "cover": "Art deco poster illustration of a glittering bandstand drum riser under three converging spotlights, chrome hardware and a pearl white kit, stepped geometric rays in gold and midnight blue, flat lithographic color with fine stipple, no text",
+     "sample": false
+    },
+    {
+     "id": "medium-swing",
+     "title": "Medium Swing",
+     "prompt": "jazz drum kit, medium swing, spang-a-lang ride cymbal pattern, hi-hat chick on two and four, feathered bass drum, conversational snare comping, small club room, warm and loose, close miked ride, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:medium-swing",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:ride-cymbal",
+      "instrument:hi-hat",
+      "instrument:snare-drum",
+      "mood:relaxed",
+      "mood:warm",
+      "meter:4-4"
+     ],
+     "cover": "Black and white documentary photograph of a jazz drummer's ride cymbal catching a single stage light in a small smoky club, stick blurred mid-stroke, glass on the table behind, deep shadows, coarse Tri-X film grain, intimate and warm, no text",
+     "sample": true
+    },
+    {
+     "id": "brush-ballad",
+     "title": "Brush Ballad",
+     "prompt": "jazz brushes on snare drum, slow ballad, circular sweeping brush strokes, soft taps on two and four, whisper of hi-hat, feathered bass drum, intimate late night room, very quiet and close, 60 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 60,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:brush-ballad",
+      "region:usa",
+      "instrument:snare-drum",
+      "instrument:brushes",
+      "instrument:hi-hat",
+      "mood:intimate",
+      "mood:tender",
+      "meter:4-4"
+     ],
+     "cover": "Gouache painting of wire brushes resting crossed on a worn calfskin snare head beneath a single green-shaded lamp, swirl marks in the coating, deep blues and amber, matte chalky paint with visible brush texture, no text",
+     "sample": false
+    },
+    {
+     "id": "jazz-waltz",
+     "title": "Jazz Waltz",
+     "prompt": "jazz waltz drumming, swinging three-four ride cymbal, hi-hat on two and three, light bass drum on one, snare comping across the bar line, airy and turning, warm room, 150 bpm, 3/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 150,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:jazz-waltz",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:ride-cymbal",
+      "instrument:brushes",
+      "mood:lilting",
+      "meter:3-4"
+     ],
+     "cover": "Risograph print of three overlapping circles turning like dancers around a ride cymbal silhouette, coral and teal inks overprinting to a soft violet, slight registration drift, speckled ink coverage on off-white paper, no text",
+     "sample": false
+    },
+    {
+     "id": "bebop",
+     "title": "Bebop Up-Tempo",
+     "prompt": "bebop drum kit, very fast up-tempo swing, driving ride cymbal, bass drum bombs and snare comping in conversation, crisp hi-hat on two and four, melodic tom fills, nervous bright energy, 1950s small group recording, 260 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 260,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:bebop",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:ride-cymbal",
+      "instrument:snare-drum",
+      "instrument:bass-drum",
+      "mood:fiery",
+      "mood:restless",
+      "meter:4-4"
+     ],
+     "cover": "Cut paper collage in the style of a 1950s jazz sleeve, angular red and mustard shards around a halftone photo fragment of a snare and sticks, torn edges, black ink splashes, layered paper shadows, no text",
+     "sample": false
+    },
+    {
+     "id": "jazz-in-five",
+     "title": "Jazz in Five",
+     "prompt": "jazz drum kit in five-four, ride cymbal grouped three plus two, rim clicks, tom-tom melodic solo phrases over the cycle, cool late 1950s studio, smooth and steady, 172 bpm, 5/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 172,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:jazz-in-five",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:ride-cymbal",
+      "instrument:tom-toms",
+      "mood:cool",
+      "meter:5-4"
+     ],
+     "cover": "Abstract expressionist oil painting of five bold black brushstrokes marching across a cream ground, the last two set slightly apart, flashes of orange underpainting, thick impasto ridges catching raking light, no text",
+     "sample": false
+    },
+    {
+     "id": "tap-dance",
+     "title": "Tap Dance",
+     "prompt": "rhythm tap dance, metal taps on a wooden floor, heel drops, toe stands, shuffles, flaps and paradiddles, swinging syncopation, trading phrases, stage floor resonance, no other instruments, 160 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 160,
+     "tags": [
+      "kind:rhythm",
+      "family:jazz-swing",
+      "style:tap-dance",
+      "region:usa",
+      "instrument:tap-shoes",
+      "instrument:wood-floor",
+      "mood:playful",
+      "mood:virtuosic",
+      "meter:4-4"
+     ],
+     "cover": "Hand-colored lithograph of two polished tap shoes mid-shuffle on a honey-colored wooden stage, metal taps flashing, dust motes in a warm spotlight, motion lines drawn in crayon, soft cream paper with faint foxing, no text",
+     "sample": true
+    }
+   ]
+  },
+  {
+   "name": "Rock & Pop Kit",
+   "slug": "rock-pop",
+   "description": "Backbeats, shuffles and the loud stuff: the drum kit grooves that rock and pop are built on.",
+   "cover": "Two-color gig poster screenprint of an exploding drum kit, cymbals flying outward like shrapnel, bold red and black on cream stock, chunky halftone dots, ink build-up at the edges, worn creased paper, no text",
+   "songs": [
+    {
+     "id": "blues-shuffle",
+     "title": "Blues Shuffle",
+     "prompt": "blues shuffle drum kit, triplet shuffle on hi-hat and snare, heavy backbeat on two and four, bass drum on one and three, smoky bar room, rough and swaggering, 118 bpm, 12/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 118,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:blues-shuffle",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:hi-hat",
+      "mood:gritty",
+      "meter:12-8"
+     ],
+     "cover": "Linocut print of a juke joint corner with a small drum kit under a neon beer sign glow, carved gouge marks radiating from the light, indigo and brick red inks on rough handmade paper, no text",
+     "sample": false
+    },
+    {
+     "id": "train-beat",
+     "title": "Train Beat",
+     "prompt": "country train beat, brushes playing steady sixteenth notes on snare with accented backbeat, bass drum on one and three, chugging like a locomotive, honky-tonk room, 165 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 165,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:train-beat",
+      "region:usa",
+      "instrument:snare-drum",
+      "instrument:brushes",
+      "instrument:bass-drum",
+      "mood:driving",
+      "meter:2-4"
+     ],
+     "cover": "Gouache illustration of a steam locomotive crossing a wide prairie at dusk, its plume of smoke curling into the shape of sweeping snare brushes, burnt orange sky and violet hills, flat matte color with soft dry-brush edges, no text",
+     "sample": false
+    },
+    {
+     "id": "bo-diddley",
+     "title": "Bo Diddley Beat",
+     "prompt": "Bo Diddley beat, 3-2 clave-shaped pattern on floor toms, shaking maracas, rumbling tribal tom feel, 1950s rock and roll, slapback room, raw, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:bo-diddley",
+      "region:usa",
+      "instrument:floor-tom",
+      "instrument:maracas",
+      "instrument:drum-kit",
+      "mood:hypnotic",
+      "meter:4-4"
+     ],
+     "cover": "Retro rock and roll flyer collage with a rectangular guitar silhouette, a floor tom and two maracas, cherry red and cream halftone blocks, stars cut from foil paper, scuffed tape and staple marks, no text",
+     "sample": false
+    },
+    {
+     "id": "rock-backbeat",
+     "title": "Rock Backbeat",
+     "prompt": "classic rock drum kit, straight eighth notes on hi-hat, big snare backbeat on two and four, bass drum on one and three with pickups, crash on the downbeat, roomy 1970s studio, punchy toms in fills, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:rock-backbeat",
+      "region:usa",
+      "region:uk",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:hi-hat",
+      "instrument:bass-drum",
+      "mood:confident",
+      "meter:4-4"
+     ],
+     "cover": "Grainy 35mm color film photograph of a sunburst rock drum kit on a sweaty club stage, amber and magenta spotlights cutting through haze, cymbals flaring, cables taped to the floor, slight light leak at the edge, no text",
+     "sample": true
+    },
+    {
+     "id": "gated-reverb",
+     "title": "Gated Reverb Drums",
+     "prompt": "1980s gated reverb drums, huge snare with abrupt reverb cut-off, thunderous tom fills, steady kick, power ballad pulse, glossy stadium sound, 96 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 96,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:gated-reverb",
+      "region:uk",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:tom-toms",
+      "mood:dramatic",
+      "meter:4-4"
+     ],
+     "cover": "1980s airbrush illustration of a white drum kit floating above a glowing laser grid floor in a dark void, magenta and cyan rim light, chrome reflections, soft overspray gradients and crisp masked edges, no text",
+     "sample": false
+    },
+    {
+     "id": "motorik",
+     "title": "Motorik",
+     "prompt": "motorik krautrock beat, relentless straight eighths, steady bass drum, snare on two and four, minimal fills, unchanging hypnotic pulse like a car on the autobahn, dry 1970s German studio, 132 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 132,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:motorik",
+      "region:germany",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:hi-hat",
+      "mood:hypnotic",
+      "mood:forward",
+      "meter:4-4"
+     ],
+     "cover": "Bauhaus-style poster of an endless motorway vanishing to a point, repeating black lane bars marching toward the horizon, primary red circle sun, flat yellow and blue blocks, crisp geometric construction on cream stock, no text",
+     "sample": true
+    },
+    {
+     "id": "punk-beat",
+     "title": "Punk Beat",
+     "prompt": "fast punk rock drumming, eighth note hi-hat bashed open, snare on every backbeat, driving kick, crash on every bar, sloppy energy, basement club, 180 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 180,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:punk-beat",
+      "region:uk",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:crash-cymbal",
+      "mood:aggressive",
+      "meter:4-4"
+     ],
+     "cover": "Photocopied punk zine collage of torn drum kit photographs, safety pins and scribbled stars, harsh black toner with streaks, one fluorescent pink overprint, rough scissor cuts and glue stains, no text",
+     "sample": false
+    },
+    {
+     "id": "blast-beat",
+     "title": "Blast Beat",
+     "prompt": "extreme metal blast beat, alternating snare and kick at full speed, double bass drum runs, ride cymbal hammered, tight triggered kick, cold and furious, 220 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 220,
+     "tags": [
+      "kind:rhythm",
+      "family:rock-pop",
+      "style:blast-beat",
+      "region:uk",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:double-bass-drum",
+      "instrument:snare-drum",
+      "mood:ferocious",
+      "meter:4-4"
+     ],
+     "cover": "Black ink woodcut of a storm-lashed pine forest split by forked lightning, stark white sky carved out of solid black, splintered wood grain visible in the print, raw and violent texture, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Funk, Soul & R&B",
+   "slug": "funk-soul",
+   "description": "Everything on the one: tambourine backbeats, tight funk pockets and the grooves that made people dance.",
+   "cover": "Vintage soul 45 label illustration in orange and brown concentric rings, a tambourine and drum kit silhouette at the center, worn vinyl gloss, fine scuffs and a faint ring of shelf wear, no text",
+   "songs": [
+    {
+     "id": "motown-backbeat",
+     "title": "Motown Backbeat",
+     "prompt": "Motown soul drumming, snare on all four beats, tambourine doubling the backbeat, steady bass drum, hand claps, 1960s Detroit studio sound, bright and danceable, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:motown-backbeat",
+      "region:usa",
+      "region:detroit",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:tambourine",
+      "mood:joyful",
+      "meter:4-4"
+     ],
+     "cover": "Pop art print of a tambourine mid-shake with jingles flying, bold black outlines, sunshine yellow and cherry red fields, enlarged Ben-Day dots, crisp offset printing on glossy paper, no text",
+     "sample": false
+    },
+    {
+     "id": "funk-on-the-one",
+     "title": "Funk on the One",
+     "prompt": "James Brown style funk drumming, heavy emphasis on the one, syncopated ghost notes on snare, sixteenth note hi-hat with open accents, tight dry kick, 1960s funk pocket, 108 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 108,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:funk-on-the-one",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:hi-hat",
+      "mood:tight",
+      "mood:funky",
+      "meter:4-4"
+     ],
+     "cover": "Psychedelic funk poster of a drummer silhouette at the center of radiating concentric rings, orange, purple and gold bands pulsing outward, split-fountain ink gradient, dense blacklight-era color, no text",
+     "sample": true
+    },
+    {
+     "id": "new-orleans-funk",
+     "title": "New Orleans Funk",
+     "prompt": "New Orleans funk drumming, second line influenced syncopation, ghost notes, broken bass drum pattern, cowbell, laid back between straight and swing, humid and greasy, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:new-orleans-funk",
+      "region:usa",
+      "region:new-orleans",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:cowbell",
+      "mood:loose",
+      "mood:groovy",
+      "meter:4-4"
+     ],
+     "cover": "Loose watercolor of a French Quarter wrought-iron balcony at night, ferns hanging, a drum kit glimpsed through half-open green shutters, warm lamplight bleeding into wet indigo washes, granulating pigment, no text",
+     "sample": false
+    },
+    {
+     "id": "purdie-shuffle",
+     "title": "Purdie Shuffle",
+     "prompt": "half-time shuffle, triplet hi-hat with ghosted snare notes between the strokes, heavy backbeat on three, rolling bass drum, warm 1970s studio, 92 bpm, 12/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 92,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:purdie-shuffle",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:hi-hat",
+      "mood:rolling",
+      "meter:12-8"
+     ],
+     "cover": "Macro photograph of a well-played snare drum head, a cratered dimple of thousands of hits and faint ghostly stick marks around it, raking warm side light, shallow depth of field, coated texture like snow, no text",
+     "sample": false
+    },
+    {
+     "id": "disco",
+     "title": "Disco Beat",
+     "prompt": "disco drumming, four on the floor bass drum, open hi-hat on the off-beat, snare on two and four, congas and shaker, percussion break, glittering 1970s dancefloor, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:disco",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:hi-hat",
+      "instrument:bass-drum",
+      "instrument:congas",
+      "mood:euphoric",
+      "meter:4-4"
+     ],
+     "cover": "Glossy color photograph of a mirror ball scattering hundreds of light flecks over an empty dark dancefloor, deep violet haze and gold highlights, slight star filter flare, rich 1970s film saturation, no text",
+     "sample": false
+    },
+    {
+     "id": "go-go",
+     "title": "Go-Go",
+     "prompt": "Washington DC go-go, swinging drum kit pocket, congas and roto toms, cowbell, timbales, the beat never stops, crowd energy, live hall recording, 96 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 96,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:go-go",
+      "region:usa",
+      "region:washington-dc",
+      "instrument:drum-kit",
+      "instrument:congas",
+      "instrument:cowbell",
+      "instrument:timbales",
+      "mood:party",
+      "meter:4-4"
+     ],
+     "cover": "Hand-painted block party flyer style illustration of conga drums, roto toms and cowbells stacked on a Washington DC street corner, fluorescent orange and black, brush lettering shapes without words, rough poster paint, no text",
+     "sample": true
+    },
+    {
+     "id": "gospel-chops",
+     "title": "Gospel Chops",
+     "prompt": "gospel chops drumming, fast linear fills between hi-hat, snare and toms, big crashes, church groove with shouting accents, energetic and joyful, 112 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 112,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:gospel-chops",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:tom-toms",
+      "mood:uplifting",
+      "meter:4-4"
+     ],
+     "cover": "Stained glass window depicting a drum kit radiating light, cymbals as golden halos, deep cobalt and ruby panes, thick black leading lines, sunlight streaming through uneven hand-blown glass, no text",
+     "sample": false
+    },
+    {
+     "id": "new-jack-swing",
+     "title": "New Jack Swing",
+     "prompt": "new jack swing, swung sixteenth drum machine groove, hard snare with gated reverb, hand claps, 1980s and 1990s R&B, crisp and bouncy, 105 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 105,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:new-jack-swing",
+      "region:usa",
+      "instrument:drum-machine",
+      "instrument:snare-drum",
+      "instrument:hand-claps",
+      "mood:swaggering",
+      "meter:4-4"
+     ],
+     "cover": "Early 1990s magazine collage of a drum machine surrounded by geometric triangles, squiggles and a pair of high-top sneakers, teal, magenta and black, glossy paper cutouts with photocopied texture and bold drop shadows, no text",
+     "sample": false
+    },
+    {
+     "id": "neo-soul",
+     "title": "Neo-Soul Pocket",
+     "prompt": "neo-soul drumming, behind the beat pocket, dusty snare, slightly drunk hi-hat timing, soft kick, warm tape saturation, unhurried and soulful, 84 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 84,
+     "tags": [
+      "kind:rhythm",
+      "family:funk-soul",
+      "style:neo-soul",
+      "region:usa",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "instrument:hi-hat",
+      "mood:laid-back",
+      "meter:4-4"
+     ],
+     "cover": "Colored pencil drawing of a living room studio with a vintage drum kit on a worn rug, potted monstera and stacked records, late afternoon light through linen curtains, muted earth tones and soft layered strokes, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Hip-Hop",
+   "slug": "hip-hop",
+   "description": "Breaks, boom bap and 808s: how a sampled drum loop became the backbone of modern music.",
+   "cover": "Spray-painted graffiti mural of a turntable and a drum sampler on a sunlit brick wall, bold black outlines, drips and overspray, cream, red and electric blue, chipped bricks showing through the paint, no text",
+   "songs": [
+    {
+     "id": "b-boy-breakbeat",
+     "title": "B-Boy Breakbeat",
+     "prompt": "classic b-boy breakbeat, looped funk drum break, crisp snare, syncopated kick, open hi-hat, bongos and cowbell, block party sound system, 112 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 112,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:b-boy-breakbeat",
+      "region:usa",
+      "region:new-york",
+      "instrument:drum-kit",
+      "instrument:breakbeat",
+      "mood:energetic",
+      "meter:4-4"
+     ],
+     "cover": "1980s documentary color photograph of a flattened cardboard dance floor on a city sidewalk, a boombox and spinning sneakers, faded warm Kodachrome color, onlookers' legs cropped at the frame edge, no text",
+     "sample": false
+    },
+    {
+     "id": "boom-bap",
+     "title": "Boom Bap",
+     "prompt": "boom bap hip-hop drums, punchy sampled kick, cracking snare on two and four, swung sixteenth hi-hats, vinyl crackle, dusty SP-1200 grit, 1990s New York, 90 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:boom-bap",
+      "region:usa",
+      "region:new-york",
+      "instrument:drum-machine",
+      "instrument:sampler",
+      "instrument:snare-drum",
+      "mood:head-nodding",
+      "meter:4-4"
+     ],
+     "cover": "Two-color risograph print of a drum sampler's rubber pad grid beside a stack of worn vinyl records, red and blue inks overlapping into purple, grainy uneven coverage, slight misregistration, no text",
+     "sample": true
+    },
+    {
+     "id": "lo-fi-hip-hop",
+     "title": "Lo-Fi Hip-Hop",
+     "prompt": "lo-fi hip-hop drums, soft dusty kick, rim shot snare, lazy swung hats, tape hiss and vinyl crackle, muffled and warm, study beat, 75 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 75,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:lo-fi-hip-hop",
+      "region:worldwide",
+      "instrument:drum-machine",
+      "instrument:sampler",
+      "mood:calm",
+      "mood:cozy",
+      "meter:4-4"
+     ],
+     "cover": "Cozy gouache illustration of a rain-streaked window at night, a desk lamp glowing over a small drum machine and headphones, steaming mug, muted pastel blues and peach, soft matte brushwork, no text",
+     "sample": false
+    },
+    {
+     "id": "g-funk",
+     "title": "G-Funk",
+     "prompt": "G-funk drum programming, slow rolling kick, layered hand claps on the backbeat, shaker, relaxed West Coast bounce, sunny and smooth, 92 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 92,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:g-funk",
+      "region:usa",
+      "region:los-angeles",
+      "instrument:drum-machine",
+      "instrument:hand-claps",
+      "mood:sunny",
+      "mood:laid-back",
+      "meter:4-4"
+     ],
+     "cover": "Airbrush illustration of a candy-flake orange lowrider under swaying palm trees at sunset, chrome wire wheels gleaming, gradient peach and purple sky, smooth overspray and crisp masked highlights, no text",
+     "sample": false
+    },
+    {
+     "id": "phonk",
+     "title": "Memphis Phonk",
+     "prompt": "Memphis phonk drums, Roland 808 kick and cowbell pattern, rattling hi-hats, lo-fi tape distortion, dark and hypnotic, cassette grit, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:phonk",
+      "region:usa",
+      "region:memphis",
+      "instrument:drum-machine",
+      "instrument:cowbell",
+      "mood:dark",
+      "meter:4-4"
+     ],
+     "cover": "Scratchboard illustration of a smoky parking lot at night under sodium streetlights, a low car with its trunk open and a cowbell glinting on the dashboard, fine white scratched lines on black, a purple tint wash, no text",
+     "sample": false
+    },
+    {
+     "id": "trap",
+     "title": "Trap",
+     "prompt": "trap drums, half-time snare on three, rapid rolling hi-hat triplets and thirty-second rolls, booming 808 kick, sparse claps, hard and modern, drums only, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:trap",
+      "region:usa",
+      "region:atlanta",
+      "instrument:drum-machine",
+      "instrument:hi-hat",
+      "instrument:808-kick",
+      "mood:hard",
+      "meter:4-4"
+     ],
+     "cover": "Soft pastel drawing on black paper of an Atlanta overpass at night, red brake light streaks and white headlight trails smeared across the frame, purple haze around streetlights, dusty powdery texture, no text",
+     "sample": true
+    },
+    {
+     "id": "uk-drill",
+     "title": "UK Drill",
+     "prompt": "UK drill drums, sliding off-grid snares, skippy triplet hi-hats, syncopated kicks, half-time feel, dark and cold, drums only, 142 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 142,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:uk-drill",
+      "region:uk",
+      "region:london",
+      "instrument:drum-machine",
+      "instrument:hi-hat",
+      "instrument:snare-drum",
+      "mood:menacing",
+      "meter:4-4"
+     ],
+     "cover": "High-contrast black and white photograph of a London tower block stairwell, harsh fluorescent tube light, concrete stairs spiraling down, deep crushed shadows and grainy texture, no text",
+     "sample": false
+    },
+    {
+     "id": "grime",
+     "title": "Grime",
+     "prompt": "grime drums, stark snare on the half-time three, choppy syncopated kicks, cold digital clicks, pirate radio rawness, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:hip-hop",
+      "style:grime",
+      "region:uk",
+      "region:london",
+      "instrument:drum-machine",
+      "instrument:snare-drum",
+      "mood:raw",
+      "meter:4-4"
+     ],
+     "cover": "Cut-and-paste collage of a pirate radio antenna on an East London rooftop against a grey sky, fluorescent green paper strips, photocopied textures and masking tape, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Drum Machines & Dance",
+   "slug": "electronic",
+   "description": "From the Roland 808 to the Amen break: the club rhythms of Chicago, Detroit, London and beyond.",
+   "cover": "Overhead studio photograph of a vintage drum machine with colored step buttons glowing in a dark room, patch cables snaking off frame, shallow depth of field, cool blue light with amber LED dots, no text",
+   "songs": [
+    {
+     "id": "uk-garage",
+     "title": "UK Garage (2-Step)",
+     "prompt": "UK garage two-step drums, skippy swung kick that skips the downbeats, crisp snare, shuffled hi-hats and shakers, rimshots, late 1990s London club, 132 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 132,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:uk-garage",
+      "region:uk",
+      "region:london",
+      "instrument:drum-machine",
+      "instrument:shaker",
+      "mood:bouncy",
+      "meter:4-4"
+     ],
+     "cover": "Y2K-era chrome graphic of a London club night, liquid metal blobs and bubble shapes floating over a dark dancefloor, lilac, silver and baby blue, glossy 3D render look with lens flares and soft reflections, no text",
+     "sample": false
+    },
+    {
+     "id": "dubstep",
+     "title": "Dubstep",
+     "prompt": "early dubstep, half-time shuffled drums, deep wobbling sub-bass, sparse dub sirens and echo stabs, spacious reverb, South London night, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:dubstep",
+      "region:uk",
+      "instrument:drum-machine",
+      "instrument:snare-drum",
+      "mood:heavy",
+      "meter:4-4"
+     ],
+     "cover": "Charcoal drawing of stacked sound system speaker boxes in a bare concrete warehouse, one pale beam of light cutting through haze, speaker cones drawn as dark rings, heavy smudged blacks and eraser highlights, no text",
+     "sample": false
+    },
+    {
+     "id": "jungle",
+     "title": "Jungle",
+     "prompt": "jungle drums, chopped and rearranged Amen break, rapid snare edits, ragga sound system energy, time-stretched breaks, early 1990s rave, drums only, 165 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 165,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:jungle",
+      "region:uk",
+      "instrument:breakbeat",
+      "instrument:amen-break",
+      "mood:frantic",
+      "meter:4-4"
+     ],
+     "cover": "Airbrushed 1990s rave flyer image of a dense rainforest canopy, a breakbeat waveform hidden among the vines, saturated emerald and acid yellow, glossy cheap print stock with chunky halftone and slight color misregistration, no text",
+     "sample": false
+    },
+    {
+     "id": "drum-and-bass",
+     "title": "Drum and Bass",
+     "prompt": "drum and bass drums, fast two-step breakbeat, hard snare on two and four, rolling ghost notes, crisp hi-hats, tight and propulsive, drums only, 174 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 174,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:drum-and-bass",
+      "region:uk",
+      "instrument:breakbeat",
+      "instrument:snare-drum",
+      "mood:driving",
+      "meter:4-4"
+     ],
+     "cover": "Abstract motion-blur photograph of city lights from a speeding night train, electric blue and white streaks stretched across the frame, faint reflection of an empty carriage seat in the glass, sharp grain and cool shadows, no text",
+     "sample": true
+    },
+    {
+     "id": "footwork",
+     "title": "Footwork",
+     "prompt": "Chicago footwork drums, Roland 808 kick patterns in stuttering triplets, rapid hand claps, skittering hi-hats, polyrhythmic and frantic, dance battle energy, 160 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 160,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:footwork",
+      "region:usa",
+      "region:chicago",
+      "instrument:drum-machine",
+      "instrument:808-kick",
+      "mood:frenetic",
+      "meter:4-4"
+     ],
+     "cover": "Futurist style painting of a dancer's sneakers repeated in overlapping positions to show frantic footwork, fractured planes of red, blue and green, dynamic diagonal lines, oil on canvas with visible brush texture, no text",
+     "sample": false
+    },
+    {
+     "id": "jersey-club",
+     "title": "Jersey Club",
+     "prompt": "Jersey club drums, signature kick triplet pattern, chopped percussion, bed squeak sample as rhythm, bouncy and choppy, party energy, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:jersey-club",
+      "region:usa",
+      "region:new-jersey",
+      "instrument:drum-machine",
+      "instrument:kick-drum",
+      "mood:playful",
+      "meter:4-4"
+     ],
+     "cover": "Sticker-bomb collage covering a wall of sneakers, boomboxes, stars, hearts and bouncing ball shapes, candy pink, lime and sky blue, glossy vinyl sticker edges peeling and overlapping, playful and crowded, no text",
+     "sample": false
+    },
+    {
+     "id": "electro",
+     "title": "Electro",
+     "prompt": "1980s electro drums, Roland 808 kick and snare, robotic hand claps, cowbell, syncopated mechanical groove, breakdance era, crisp and clean, 125 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 125,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:electro",
+      "region:usa",
+      "instrument:drum-machine",
+      "instrument:hand-claps",
+      "mood:robotic",
+      "meter:4-4"
+     ],
+     "cover": "Retro-futurist vector illustration of a chrome robot body-popping on a neon pink grid floor, gradient sunset sky in orange and violet, crisp outlines, airbrushed metallic reflections, early 1980s computer-art feel, no text",
+     "sample": false
+    },
+    {
+     "id": "chicago-house",
+     "title": "Chicago House",
+     "prompt": "Chicago house drums, Roland 909 four on the floor kick, open hi-hat on the offbeats, hand claps on two and four, shaker, raw warehouse jack, drums only, 124 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 124,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:chicago-house",
+      "region:usa",
+      "region:chicago",
+      "instrument:drum-machine",
+      "instrument:hi-hat",
+      "instrument:hand-claps",
+      "mood:uplifting",
+      "meter:4-4"
+     ],
+     "cover": "Photocopied 1980s warehouse party flyer collage of dancing crowd silhouettes under a single bare bulb, black and white toner with one hot pink spot color, smudges, staple holes and photocopy streaks, no text",
+     "sample": true
+    },
+    {
+     "id": "detroit-techno",
+     "title": "Detroit Techno",
+     "prompt": "Detroit techno drums, Roland 909 kick, crisp sixteenth hi-hats, rim shots, hand claps, mechanical and soulful, machine funk, drums only, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:detroit-techno",
+      "region:usa",
+      "region:detroit",
+      "instrument:drum-machine",
+      "instrument:hi-hat",
+      "mood:futuristic",
+      "meter:4-4"
+     ],
+     "cover": "Mezzotint print of an abandoned Detroit car factory at night, rows of broken windows lit by one cold beam, velvety rich blacks and soft graded tones, a faint blue-black ink on heavy cotton paper, no text",
+     "sample": false
+    },
+    {
+     "id": "gabber",
+     "title": "Gabber",
+     "prompt": "Rotterdam gabber, distorted pounding kick drum on every beat, hammering hats, hard and relentless, 1990s hardcore rave, 180 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 180,
+     "tags": [
+      "kind:rhythm",
+      "family:electronic",
+      "style:gabber",
+      "region:netherlands",
+      "instrument:kick-drum",
+      "instrument:drum-machine",
+      "mood:intense",
+      "meter:4-4"
+     ],
+     "cover": "Bold Dutch hardcore rave poster graphic of a giant steel hammer striking a lightning bolt, black, white and safety yellow, aggressive diagonal composition, heavy screenprint ink and rough registration, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Caribbean",
+   "slug": "caribbean",
+   "description": "Island rhythms from dancehall to steel band: offbeat skanks, soca fire and the clave's cousins.",
+   "cover": "Naive painting of a Caribbean harbor town with drummers, steel pans and fishing boats, Haitian art style palette, vivid turquoise, orange and leaf green, flat perspective and dense joyful detail, no text",
+   "songs": [
+    {
+     "id": "dancehall",
+     "title": "Dancehall",
+     "prompt": "dancehall riddim drums, digital drum machine, syncopated kick and snare, rim shots, sound clash energy, bright and punchy, drums only, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:dancehall",
+      "region:jamaica",
+      "instrument:drum-machine",
+      "instrument:snare-drum",
+      "mood:bouncy",
+      "meter:4-4"
+     ],
+     "cover": "Hand-painted Jamaican sound system speaker box with bright signwriting ornaments, stars and lightning bolts but no letters, glossy enamel over plywood, scuffed corners, a yard party glowing in the background, no text",
+     "sample": false
+    },
+    {
+     "id": "reggaeton-dembow",
+     "title": "Reggaeton (Dembow)",
+     "prompt": "reggaeton dembow rhythm, boom-ch-boom-chick pattern, kick on every beat with syncopated snare, timbale fills, perreo club bounce, 95 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 95,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:reggaeton-dembow",
+      "region:puerto-rico",
+      "region:dominican-republic",
+      "region:jamaica",
+      "instrument:drum-machine",
+      "instrument:snare-drum",
+      "mood:hot",
+      "meter:4-4"
+     ],
+     "cover": "Glossy 3D render of a tropical nightclub interior, monstera leaf shadows thrown across a reflective dancefloor, magenta and turquoise lights in thick volumetric haze, chrome bar surfaces, smooth clay-like forms, no text",
+     "sample": true
+    },
+    {
+     "id": "reggae-one-drop",
+     "title": "Reggae One Drop",
+     "prompt": "reggae one drop drumming, kick and rim shot together on beat three, empty downbeat, swung hi-hat, cross-stick, deep and spacious, roots studio, 76 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 76,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:reggae-one-drop",
+      "region:jamaica",
+      "instrument:drum-kit",
+      "instrument:rim-shot",
+      "instrument:hi-hat",
+      "mood:relaxed",
+      "meter:4-4"
+     ],
+     "cover": "Woodcut print of a Kingston street, a drummer on a zinc-roofed porch under a breadfruit tree, red, gold and green inks pressed unevenly into rough fibrous paper, bold carved grain, no text",
+     "sample": true
+    },
+    {
+     "id": "ska",
+     "title": "Ska",
+     "prompt": "early Jamaican ska drumming, offbeat emphasis, shuffling snare, kick on every beat, rim shots, early 1960s Kingston studio, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:ska",
+      "region:jamaica",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "mood:jumpy",
+      "meter:4-4"
+     ],
+     "cover": "1960s Jamaican record label design style artwork of a dancing couple in mid-skank inside a black and white checkerboard ring, two-tone colors with one red accent, worn paper label with spindle wear, no text",
+     "sample": false
+    },
+    {
+     "id": "nyabinghi",
+     "title": "Nyabinghi Drumming",
+     "prompt": "Rastafari nyabinghi drumming, big bass drum heartbeat on one and three, funde drum steady, repeater drum improvising high patterns, outdoor grounation, spiritual, 70 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 70,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:nyabinghi",
+      "region:jamaica",
+      "instrument:bass-drum",
+      "instrument:funde",
+      "instrument:repeater-drum",
+      "mood:meditative",
+      "meter:4-4"
+     ],
+     "cover": "Oil pastel drawing of three hand drums of different sizes under a mango tree at dusk, firelight glowing on the skins, deep greens and molten gold, waxy layered strokes and scratched highlights, no text",
+     "sample": false
+    },
+    {
+     "id": "kompa",
+     "title": "Kompa",
+     "prompt": "Haitian kompa drumming, steady kick, distinctive cowbell pattern on the kit, congas, hi-hat swing, smooth dance groove, percussion only, 115 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:kompa",
+      "region:haiti",
+      "instrument:drum-kit",
+      "instrument:cowbell",
+      "instrument:congas",
+      "mood:smooth",
+      "meter:4-4"
+     ],
+     "cover": "Painted side panel of a Haitian tap-tap bus showing couples dancing kompa around a drum kit with a cowbell, vivid pinks, greens and yellows, glossy enamel brushwork, chipped paint and rivets, no text",
+     "sample": false
+    },
+    {
+     "id": "gwo-ka",
+     "title": "Gwo Ka",
+     "prompt": "Guadeloupe gwo ka, boula drums holding the central rhythm, maké lead drum improvising for the dancer, chacha calabash rattle, ti bwa sticks clicking on the side of a drum, outdoor lewoz night, organic and deep, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:gwo-ka",
+      "region:guadeloupe",
+      "instrument:ka-drum",
+      "instrument:boula",
+      "instrument:make",
+      "instrument:chacha",
+      "instrument:ti-bwa",
+      "mood:earthy",
+      "meter:4-4"
+     ],
+     "cover": "Textile appliqué of Guadeloupe madras cloth in yellow, red and green plaid stitched onto indigo cotton in the shape of a boula drum and dancers, visible hand stitches and frayed edges, no text",
+     "sample": false
+    },
+    {
+     "id": "calypso",
+     "title": "Calypso",
+     "prompt": "calypso percussion, light two-feel drum kit, congas, shak-shak shaker, claves, lilting and sunny, 1950s Trinidad dance hall, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:calypso",
+      "region:trinidad-and-tobago",
+      "instrument:drum-kit",
+      "instrument:congas",
+      "instrument:shak-shak",
+      "instrument:claves",
+      "mood:sunny",
+      "meter:4-4"
+     ],
+     "cover": "Sun-faded 1950s travel poster lithograph of a Trinidad beach, a guitar and maracas resting on a bench under palm fronds, coral sea and pink sky, soft flat colors and grainy print texture, no text",
+     "sample": false
+    },
+    {
+     "id": "soca",
+     "title": "Soca",
+     "prompt": "soca rhythm section, pounding four on the floor kick, iron on the offbeats, congas and scratcher, carnival road march energy, fast and joyful, 158 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 158,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:soca",
+      "region:trinidad-and-tobago",
+      "instrument:drum-kit",
+      "instrument:iron",
+      "instrument:congas",
+      "mood:euphoric",
+      "meter:4-4"
+     ],
+     "cover": "Close-up photograph of a soca carnival costume in motion, feathers, sequins and rhinestones in explosive orange, fuchsia and gold, sweat and glitter on skin, bright midday sun with motion blur, no text",
+     "sample": false
+    },
+    {
+     "id": "steelpan-engine-room",
+     "title": "Steelband Engine Room",
+     "prompt": "steelband engine room, irons (brake drums) beaten with metal rods, scratcher, drum kit, congas, cowbell, panyard rehearsal, percussion section only without the pans, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:steelpan-engine-room",
+      "region:trinidad-and-tobago",
+      "instrument:iron",
+      "instrument:scratcher",
+      "instrument:drum-kit",
+      "instrument:congas",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Gritty documentary photograph of rusted car brake drums and steel beaters hanging on a rack in a Port of Spain panyard at night, bare bulb overhead, scratchers and congas behind, rich warm shadows, no text",
+     "sample": false
+    },
+    {
+     "id": "merengue",
+     "title": "Merengue",
+     "prompt": "Dominican merengue percussion, tambora drum played with stick and palm, metal güira scraping, fast two-beat drive, festive, 140 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:merengue",
+      "region:dominican-republic",
+      "instrument:tambora",
+      "instrument:guira",
+      "mood:fast",
+      "mood:joyful",
+      "meter:2-4"
+     ],
+     "cover": "Embroidered textile panel of dancers in mid-spin beside a tambora drum and a metal güira, satin stitch in bright Dominican red, blue and yellow on unbleached cotton, visible thread texture, no text",
+     "sample": false
+    },
+    {
+     "id": "bomba",
+     "title": "Bomba",
+     "prompt": "Puerto Rican bomba, buleador barrel drums keeping the rhythm, primo (subidor) drum answering the dancer, cuá sticks on wood, single maraca, call-and-response energy, 115 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:caribbean",
+      "style:bomba",
+      "region:puerto-rico",
+      "instrument:barril",
+      "instrument:cua",
+      "instrument:maraca",
+      "mood:fiery",
+      "meter:4-4"
+     ],
+     "cover": "Layered cut paper collage of a bomba dancer's swirling white skirt facing a row of barrel drums, Puerto Rican coastal blues and reds, torn edges and soft shadows between the paper layers, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Afro-Cuban",
+   "slug": "afro-cuban",
+   "description": "The clave is law: sacred batá, street rumba and the dance-hall rhythms that conquered the world.",
+   "cover": "Documentary color photograph of a weathered Havana street wall with peeling layers of turquoise, pink and ochre paint, three conga drums leaning against it in afternoon sun, long shadows and crumbling plaster texture, no text",
+   "songs": [
+    {
+     "id": "bata",
+     "title": "Batá Toque",
+     "prompt": "Cuban batá drumming, three double-headed batá drums, iyá leading with conversations, itótele answering, okónkolo steady, interlocking toque, sacred ceremony, 115 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:bata",
+      "region:cuba",
+      "instrument:bata",
+      "instrument:iya",
+      "instrument:itotele",
+      "instrument:okonkolo",
+      "mood:sacred",
+      "meter:6-8"
+     ],
+     "cover": "Woodblock print of three hourglass-shaped batá drums of descending size lying side by side, laced tension straps and small bells, carved wood grain showing through ochre and indigo inks on soft mulberry paper, no text",
+     "sample": false
+    },
+    {
+     "id": "rumba-columbia",
+     "title": "Rumba Columbia",
+     "prompt": "Cuban rumba columbia, fast six-eight, quinto drum improvising, tumbadora and segundo holding, guagua and palitos on wood, rumba clave in six-eight, intense and acrobatic, 120 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:rumba-columbia",
+      "region:cuba",
+      "instrument:congas",
+      "instrument:guagua",
+      "instrument:palitos",
+      "mood:intense",
+      "meter:6-8"
+     ],
+     "cover": "Ink brush painting of a single rumba columbia dancer leaping in a Matanzas courtyard, loose energetic black strokes, a quinto drum suggested in a few marks, splashes of red wash on white paper, no text",
+     "sample": false
+    },
+    {
+     "id": "rumba-guaguanco",
+     "title": "Rumba Guaguancó",
+     "prompt": "Cuban rumba guaguancó, three congas, quinto improvising over tumbadora and segundo, claves playing 3-2 rumba clave, palitos on a wooden block, Havana solar courtyard session, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:rumba-guaguanco",
+      "region:cuba",
+      "instrument:congas",
+      "instrument:claves",
+      "instrument:palitos",
+      "mood:flirtatious",
+      "meter:4-4"
+     ],
+     "cover": "Gouache painting of a Havana solar courtyard at dusk, three conga drums and claves on a stool, a couple dancing guaguancó in the middle, laundry lines overhead, warm terracotta, teal and rose, matte brushwork, no text",
+     "sample": true
+    },
+    {
+     "id": "rumba-yambu",
+     "title": "Rumba Yambú",
+     "prompt": "Cuban rumba yambú, slow and stately, cajones and congas, claves on rumba clave, spoons and palitos, older courtyard style, graceful, 90 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:rumba-yambu",
+      "region:cuba",
+      "instrument:cajon",
+      "instrument:congas",
+      "instrument:claves",
+      "mood:slow",
+      "mood:elegant",
+      "meter:4-4"
+     ],
+     "cover": "Linocut print of wooden crate drums, two spoons and a pair of claves on a patterned tile floor, slow elderly dancers' feet at the edge of the frame, sepia and faded blue inks, carved grain marks, no text",
+     "sample": false
+    },
+    {
+     "id": "conga-santiaguera",
+     "title": "Conga de Comparsa",
+     "prompt": "Santiago de Cuba carnival conga, bocú drums, brake drum bells (campanas), tumbadoras, street parade comparsa, raw and loud, outdoor procession, 125 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 125,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:conga-santiaguera",
+      "region:cuba",
+      "instrument:bocu",
+      "instrument:campana",
+      "instrument:tumbadora",
+      "mood:carnival",
+      "meter:4-4"
+     ],
+     "cover": "Color night photograph of a Santiago de Cuba carnival comparsa marching through a narrow street, paper lanterns on poles, hand drums and brake-drum bells, motion blur, sodium light and deep shadow, no text",
+     "sample": false
+    },
+    {
+     "id": "son-montuno",
+     "title": "Son Montuno",
+     "prompt": "Cuban son percussion, bongó playing martillo with bell during the montuno, maracas, claves on 2-3 son clave, percussion only, 95 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 95,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:son-montuno",
+      "region:cuba",
+      "instrument:bongo",
+      "instrument:maracas",
+      "instrument:claves",
+      "mood:swaying",
+      "meter:4-4"
+     ],
+     "cover": "Vintage cigar box label artwork of bongos, maracas and claves framed by embossed floral ornament and palm medallions, gold foil, burgundy and cream, fine engraved line shading and lithographic texture, no text",
+     "sample": true
+    },
+    {
+     "id": "songo",
+     "title": "Songo",
+     "prompt": "Cuban songo, drum kit and congas in interlocking pattern, rim clicks, cowbell, funk-influenced Cuban groove, 1970s Havana, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:songo",
+      "region:cuba",
+      "instrument:drum-kit",
+      "instrument:congas",
+      "instrument:cowbell",
+      "mood:funky",
+      "meter:4-4"
+     ],
+     "cover": "1970s Cuban film poster style screenprint, abstract congas and cymbals built from interlocking circles and bars, orange and teal with black overprint, bold flat shapes, slightly misregistered layers, no text",
+     "sample": false
+    },
+    {
+     "id": "salsa",
+     "title": "Salsa Rhythm Section",
+     "prompt": "salsa percussion section, timbales playing cáscara on the shell, congas tumbao, bongó bell on the montuno, clave, New York dance hall heat, 180 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 180,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:salsa",
+      "region:usa",
+      "region:cuba",
+      "region:puerto-rico",
+      "instrument:timbales",
+      "instrument:congas",
+      "instrument:bongo",
+      "instrument:cowbell",
+      "mood:hot",
+      "meter:4-4"
+     ],
+     "cover": "1970s New York salsa album cover style illustration of timbales and congas played on a Bronx fire escape at night, city lights below, saturated red and electric yellow, airbrushed sky and bold ink outlines, no text",
+     "sample": false
+    },
+    {
+     "id": "mambo",
+     "title": "Mambo",
+     "prompt": "mambo percussion, timbales with mambo cowbell, congas, bongó bell, hits and breaks, big band dance hall energy, 190 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 190,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:mambo",
+      "region:cuba",
+      "instrument:timbales",
+      "instrument:cowbell",
+      "instrument:congas",
+      "mood:explosive",
+      "meter:4-4"
+     ],
+     "cover": "1950s mambo nightclub poster style illustration of dancing silhouettes and a gleaming timbale set, cocktail glass shapes and starbursts, black and vermilion with cream, flat letterpress-like color and rough ink edges, no text",
+     "sample": false
+    },
+    {
+     "id": "cha-cha-cha",
+     "title": "Cha-Cha-Chá",
+     "prompt": "cha-cha-chá, charanga flute melody with violins playing in unison, piano tumbao, güiro scraping the cha-cha-chá pattern, timbales and conga, elegant relaxed dance, 1950s Havana, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:cha-cha-cha",
+      "region:cuba",
+      "instrument:guiro",
+      "instrument:cowbell",
+      "instrument:timbales",
+      "mood:elegant",
+      "meter:4-4"
+     ],
+     "cover": "Mid-century illustration of two pairs of dancing shoes stepping the cha-cha-chá triple step, dotted motion lines and a güiro tucked into the corner, turquoise and coral on cream, flat graphic shapes with a pencil texture, no text",
+     "sample": false
+    },
+    {
+     "id": "danzon",
+     "title": "Danzón",
+     "prompt": "Cuban danzón percussion, pailas (timbales) and güiro, cinquillo rhythm, stately ballroom feel, gentle and graceful, 100 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:afro-cuban",
+      "style:danzon",
+      "region:cuba",
+      "region:mexico",
+      "instrument:pailas",
+      "instrument:guiro",
+      "mood:graceful",
+      "meter:2-4"
+     ],
+     "cover": "Painted silk folding fan showing an elegant ballroom with chandeliers and couples dancing danzón, a small orchestra with timbales on a balcony, gold and pale pink, fine brushwork and visible fan pleats, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Latin America: Mexico to the Río de la Plata",
+   "slug": "latin-america",
+   "description": "Tarimas, tamboras and candombe: the drums and dancing feet from Mexico City to Montevideo.",
+   "cover": "Layered papel picado cut tissue banners in magenta, lime and orange strung across a sunny plaza, drum, dancer and bird shapes cut into the paper, light glowing through the delicate perforations, no text",
+   "songs": [
+    {
+     "id": "danza-mexica",
+     "title": "Danza Mexica",
+     "prompt": "danza mexica, huehuetl drum, ayoyotes seed-shell rattles on dancers' ankles, teponaztli slit drum, ceremonial procession in a plaza, powerful and steady, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:danza-mexica",
+      "region:mexico",
+      "instrument:huehuetl",
+      "instrument:ayoyotes",
+      "instrument:teponaztli",
+      "mood:ceremonial",
+      "meter:4-4"
+     ],
+     "cover": "Amate bark paper painting of a carved wooden huehuetl drum surrounded by stylized feathers, suns and seed-shell rattles, bright red, turquoise and yellow outlined in black on rough brown bark fibers, no text",
+     "sample": false
+    },
+    {
+     "id": "son-jarocho-tarima",
+     "title": "Son Jarocho Zapateado",
+     "prompt": "son jarocho percussion, zapateado footwork on a wooden tarima platform, quijada (donkey jawbone) rattle, pandero jarocho, fandango night, percussion only, 145 bpm, 6/8 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 145,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:son-jarocho-tarima",
+      "region:mexico",
+      "region:veracruz",
+      "instrument:tarima",
+      "instrument:quijada",
+      "instrument:pandero",
+      "mood:festive",
+      "meter:6-8"
+     ],
+     "cover": "Folk woodblock print of a wooden tarima platform viewed close, dancers' heeled shoes striking it in zapateado, a donkey jawbone rattle hanging on a post, Veracruz palms behind, black and warm red inks, no text",
+     "sample": false
+    },
+    {
+     "id": "banda-tambora",
+     "title": "Banda Tambora & Tarola",
+     "prompt": "Sinaloan banda percussion, tambora bass drum with mounted cymbal, tarola snare, driving two-beat, percussion section only, 120 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:banda-tambora",
+      "region:mexico",
+      "region:sinaloa",
+      "instrument:tambora",
+      "instrument:tarola",
+      "instrument:cymbal",
+      "mood:brassy",
+      "meter:2-4"
+     ],
+     "cover": "Retro Mexican lotería card style illustration of a tambora bass drum crowned with a brass cymbal and a snare beside it, bold black outlines, flat sun yellow, pink and green, aged card stock with rounded corners, no text",
+     "sample": true
+    },
+    {
+     "id": "norteno-polka",
+     "title": "Norteño Polka Beat",
+     "prompt": "norteño drumming, polka two-step on the kit, snare on the offbeat, kick on one, brisk and cheerful, cantina hall, 120 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:norteno-polka",
+      "region:mexico",
+      "instrument:drum-kit",
+      "instrument:snare-drum",
+      "mood:upbeat",
+      "meter:2-4"
+     ],
+     "cover": "Vintage photo-booth strip of four frames showing cowboy boots dancing a polka on a wooden cantina floor, black and white with a faint sepia cast, slight blur between frames, scratched emulsion, no text",
+     "sample": false
+    },
+    {
+     "id": "cumbia-sonidera",
+     "title": "Cumbia Sonidera",
+     "prompt": "Mexican cumbia sonidera percussion, steady güiro, congas, timbale accents, slowed-down sway, outdoor sound system dance, 95 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 95,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:cumbia-sonidera",
+      "region:mexico",
+      "instrument:guiro",
+      "instrument:congas",
+      "instrument:timbales",
+      "mood:swaying",
+      "meter:4-4"
+     ],
+     "cover": "Color night photograph of a Mexico City street dance, a lit sound system cart covered in painted flowers and LED strips, string lights overhead, couples swaying, warm sodium glow and saturated reds, no text",
+     "sample": false
+    },
+    {
+     "id": "garifuna-punta",
+     "title": "Garifuna Punta",
+     "prompt": "Garifuna punta, segunda drum holding the pulse, primero drum improvising, sisira shakers, beach gathering, lively hip-shaking groove, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:garifuna-punta",
+      "region:honduras",
+      "region:belize",
+      "instrument:primero",
+      "instrument:segunda",
+      "instrument:sisira",
+      "mood:lively",
+      "meter:4-4"
+     ],
+     "cover": "Bright acrylic painting of painted wooden Garifuna drums on a Caribbean beach at sunset, sea grape leaves and fishing nets, yellow, black and white patterns on the drums, thick textured brushstrokes, no text",
+     "sample": false
+    },
+    {
+     "id": "colombian-cumbia",
+     "title": "Colombian Cumbia",
+     "prompt": "traditional Colombian cumbia percussion, tambor alegre improvising, llamador on the offbeat, tambora bass, guache shaker, Caribbean coast night, percussion only, no flute, 100 bpm, 2/4 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:colombian-cumbia",
+      "region:colombia",
+      "instrument:tambor-alegre",
+      "instrument:llamador",
+      "instrument:tambora",
+      "instrument:guache",
+      "mood:earthy",
+      "meter:2-4"
+     ],
+     "cover": "Gouache illustration of a candlelit cumbia circle on the Colombian Caribbean coast, white skirts swirling, a tambor alegre and llamador drums in the center, deep night blue with warm candle orange, chalky matte finish, no text",
+     "sample": false
+    },
+    {
+     "id": "currulao",
+     "title": "Currulao Drums",
+     "prompt": "Colombian Pacific currulao percussion, cununo hand drums, bombo arrullador, guasá tube shakers, rolling six-eight, river town night, percussion only without marimba, 120 bpm, 6/8 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:currulao",
+      "region:colombia",
+      "instrument:cununo",
+      "instrument:bombo",
+      "instrument:guasa",
+      "mood:rolling",
+      "meter:6-8"
+     ],
+     "cover": "Photograph of a woven palm-fiber textile with drum and river motifs from Colombia's Pacific coast, earth browns, black and natural straw, tight basketry texture under soft window light, no text",
+     "sample": false
+    },
+    {
+     "id": "tambores-barlovento",
+     "title": "Tambores de Barlovento",
+     "prompt": "Afro-Venezuelan tambores de Barlovento, culo e' puya drums interlocking, mina drum played with sticks, San Juan festival energy, outdoor, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:tambores-barlovento",
+      "region:venezuela",
+      "instrument:culo-e-puya",
+      "instrument:mina",
+      "mood:fiery",
+      "meter:4-4"
+     ],
+     "cover": "Oil pastel drawing of long drums decorated with ribbons and painted bands carried through a Venezuelan San Juan festival, raised hands and colored ribbons in the sun, waxy layered strokes in hot red, yellow and green, no text",
+     "sample": false
+    },
+    {
+     "id": "festejo",
+     "title": "Festejo",
+     "prompt": "Afro-Peruvian festejo, cajón driving six-eight, quijada jawbone rattle, cajita wooden box, hand claps, festive coastal celebration, 115 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:festejo",
+      "region:peru",
+      "instrument:cajon",
+      "instrument:quijada",
+      "instrument:cajita",
+      "mood:joyous",
+      "meter:6-8"
+     ],
+     "cover": "Painted ceramic tile mural of a cajón player and dancers in white on Peru's coast, cobalt blue and burnt orange glazes, crackled glaze surface and grout lines between the tiles, no text",
+     "sample": false
+    },
+    {
+     "id": "lando",
+     "title": "Landó",
+     "prompt": "Afro-Peruvian landó, slow twelve-eight on cajón, cajita accents, bongó, hand claps, deep and sensual, intimate, 85 bpm, 12/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 85,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:lando",
+      "region:peru",
+      "instrument:cajon",
+      "instrument:cajita",
+      "instrument:bongo",
+      "mood:sensual",
+      "meter:12-8"
+     ],
+     "cover": "Soft charcoal drawing of hands resting on a wooden cajón, sweeping smudged shadows, warm sepia paper tone, fine highlights lifted out with an eraser, quiet and intimate, no text",
+     "sample": false
+    },
+    {
+     "id": "chacarera",
+     "title": "Chacarera",
+     "prompt": "Argentine chacarera percussion, bombo legüero played on skin and wooden rim, six-eight against three-four, rural peña, percussion only, 160 bpm, 6/8 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 160,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:chacarera",
+      "region:argentina",
+      "instrument:bombo-leguero",
+      "mood:rustic",
+      "meter:6-8"
+     ],
+     "cover": "Wood engraving of a bombo legüero drum with goat-skin head and wooden sticks, set under a starry pampas sky with a lone ombú tree, dense crosshatched lines, black ink on cream paper, no text",
+     "sample": false
+    },
+    {
+     "id": "candombe",
+     "title": "Candombe",
+     "prompt": "Uruguayan candombe, cuerda of tambor chico, repique and piano drums, played with hand and stick, madera rhythm on the drum shells, street llamada procession in Montevideo, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:latin-america",
+      "style:candombe",
+      "region:uruguay",
+      "instrument:tambor-chico",
+      "instrument:tambor-repique",
+      "instrument:tambor-piano",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Watercolor of a candombe drum procession in a Montevideo street at dusk, drummers carrying tall drums slung on shoulders, colonial facades, smoke from a bonfire, loose washes of violet, gold and coral, no text",
+     "sample": true
+    }
+   ]
+  },
+  {
+   "name": "Brazil",
+   "slug": "brazil",
+   "description": "Surdos, pandeiros and alfaias: Brazil's endless rhythms, from the samba school to the sertão.",
+   "cover": "Cordel woodcut style print of samba drummers and dancers under a crescent moon, bold black carved figures on yellowed newsprint, rough edges where the ink skipped, folk storytelling look, no text",
+   "songs": [
+    {
+     "id": "capoeira",
+     "title": "Capoeira Angola",
+     "prompt": "capoeira angola bateria, three berimbaus (gunga, médio, viola) leading, pandeiro, atabaque, agogô and reco-reco, slow roda, berimbau is the only pitched sound, 70 bpm, percussion only with berimbau, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 70,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:capoeira",
+      "region:brazil",
+      "region:bahia",
+      "instrument:berimbau",
+      "instrument:pandeiro",
+      "instrument:atabaque",
+      "instrument:agogo",
+      "mood:hypnotic",
+      "meter:4-4"
+     ],
+     "cover": "Colorful naive acrylic painting of a capoeira roda under a mango tree in Bahia, three berimbaus with gourd resonators, a pandeiro and atabaque, two players mid-ginga, bright greens and whites, flat perspective, no text",
+     "sample": false
+    },
+    {
+     "id": "samba-de-roda",
+     "title": "Samba de Roda",
+     "prompt": "Bahian samba de roda, pandeiro, atabaque, hand claps, prato-e-faca (plate and knife scraping), circle dance, joyful and rustic, percussion only, 110 bpm, 2/4 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:samba-de-roda",
+      "region:brazil",
+      "region:bahia",
+      "instrument:pandeiro",
+      "instrument:atabaque",
+      "instrument:hand-claps",
+      "mood:joyful",
+      "meter:2-4"
+     ],
+     "cover": "Linocut print of women in white lace dresses dancing in a circle around a pandeiro player and a plate scraped with a knife, Recôncavo village houses behind, black and indigo inks on handmade paper, no text",
+     "sample": false
+    },
+    {
+     "id": "samba-batucada",
+     "title": "Samba Batucada",
+     "prompt": "Rio samba school batucada, thundering surdos, caixa snares, repinique calls, tamborim patterns, agogô bells, chocalho shakers, cuíca, carnival bateria in full flight, 100 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:samba-batucada",
+      "region:brazil",
+      "region:rio-de-janeiro",
+      "instrument:surdo",
+      "instrument:caixa",
+      "instrument:repinique",
+      "instrument:tamborim",
+      "instrument:agogo",
+      "mood:euphoric",
+      "meter:2-4"
+     ],
+     "cover": "Explosive color photograph of a samba school bateria in glittering costumes under stadium lights, rows of surdos and silver repiniques, confetti in the air, motion blur on drumsticks, gold and green, no text",
+     "sample": true
+    },
+    {
+     "id": "bossa-nova",
+     "title": "Bossa Nova Drums",
+     "prompt": "bossa nova drumming, brushes on snare, cross-stick bossa pattern, soft bass drum, intimate and cool, Rio apartment, 130 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:bossa-nova",
+      "region:brazil",
+      "instrument:drum-kit",
+      "instrument:brushes",
+      "mood:cool",
+      "meter:2-4"
+     ],
+     "cover": "Mid-century modernist illustration of Ipanema's wave-pattern promenade from above, a brushed snare drum and a nylon-string guitar resting on it, cool blues and sand, clean flat shapes and fine line detail, no text",
+     "sample": false
+    },
+    {
+     "id": "samba-reggae",
+     "title": "Samba-Reggae",
+     "prompt": "Salvador samba-reggae, bloco afro drum corps, interlocking surdo parts, repique leading breaks, caixa snares, Pelourinho street power, 98 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 98,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:samba-reggae",
+      "region:brazil",
+      "region:bahia",
+      "instrument:surdo",
+      "instrument:repique",
+      "instrument:caixa",
+      "mood:proud",
+      "meter:4-4"
+     ],
+     "cover": "Painterly oil sketch of a bloco afro drum corps marching through Pelourinho's sloping cobbled street, pastel colonial facades, drummers in matching tunics, thick confident strokes of yellow, red and green, no text",
+     "sample": false
+    },
+    {
+     "id": "ijexa",
+     "title": "Ijexá",
+     "prompt": "Bahian ijexá rhythm, agogô bell pattern, atabaque drums, xequerê gourd shakers, afoxé procession, gentle and swaying, 90 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:ijexa",
+      "region:brazil",
+      "region:bahia",
+      "instrument:agogo",
+      "instrument:atabaque",
+      "instrument:xequere",
+      "mood:serene",
+      "meter:4-4"
+     ],
+     "cover": "Embroidered textile of white flowers, cowrie shells and an agogô double bell, satin and chain stitch in white and gold thread on deep blue cloth, gently raised texture, soft side light, no text",
+     "sample": false
+    },
+    {
+     "id": "maracatu",
+     "title": "Maracatu de Baque Virado",
+     "prompt": "Pernambuco maracatu nação, deep alfaia rope drums, gonguê bell, caixa snares, abê gourd shakers, majestic procession, 90 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:maracatu",
+      "region:brazil",
+      "region:pernambuco",
+      "instrument:alfaia",
+      "instrument:gongue",
+      "instrument:caixa",
+      "instrument:abe",
+      "mood:majestic",
+      "meter:4-4"
+     ],
+     "cover": "Scratchboard illustration of maracatu drummers with large rope-tensioned alfaia drums and a towering crowned figure behind them, fine white lines scratched from black, touches of crimson ink, bold folk rhythm in the composition, no text",
+     "sample": true
+    },
+    {
+     "id": "frevo",
+     "title": "Frevo Drums",
+     "prompt": "frevo, frantic brass band with trumpets, trombones and saxophones racing in syncopated lines, rapid snare rolls, surdo, Recife carnival street, joyful chaos, 160 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 160,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:frevo",
+      "region:brazil",
+      "region:pernambuco",
+      "instrument:caixa",
+      "instrument:surdo",
+      "mood:frantic",
+      "meter:2-4"
+     ],
+     "cover": "Flat gouache pattern of dozens of small multicolored frevo umbrellas tumbling across the sheet, red, yellow, green and blue segments, crisp edges and slightly uneven hand-painted fills, no text",
+     "sample": false
+    },
+    {
+     "id": "coco",
+     "title": "Coco de Roda",
+     "prompt": "northeastern Brazilian coco de roda, ganzá shaker, pandeiro, zabumba, wooden clog stomping (tamanco), circle dance, 115 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:coco",
+      "region:brazil",
+      "instrument:ganza",
+      "instrument:pandeiro",
+      "instrument:zabumba",
+      "mood:rustic",
+      "meter:2-4"
+     ],
+     "cover": "Photograph of painted clay figurines of coco de roda dancers and a zabumba player in a circle, Caruaru folk-art style, terracotta, cream and blue glazes, soft daylight on a wooden shelf, no text",
+     "sample": false
+    },
+    {
+     "id": "baiao",
+     "title": "Baião",
+     "prompt": "baião percussion, zabumba bass drum with bacalhau stick, triangle ringing, northeastern dance groove, percussion only, no accordion, 105 bpm, 2/4 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 105,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:baiao",
+      "region:brazil",
+      "instrument:zabumba",
+      "instrument:triangle",
+      "mood:bright",
+      "meter:2-4"
+     ],
+     "cover": "Naive painting of a leather cangaceiro-style hat beside a zabumba drum and a triangle on a dusty yellow ground, mandacaru cactus and a white-hot sky, simple bold shapes and visible canvas weave, no text",
+     "sample": false
+    },
+    {
+     "id": "funk-carioca",
+     "title": "Funk Carioca (Tamborzão)",
+     "prompt": "Rio baile funk tamborzão beat, booming drum machine, atabaque samples, syncopated kick pattern, favela party energy, drums only, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:brazil",
+      "style:funk-carioca",
+      "region:brazil",
+      "region:rio-de-janeiro",
+      "instrument:drum-machine",
+      "instrument:atabaque",
+      "mood:wild",
+      "meter:4-4"
+     ],
+     "cover": "Spray-paint stencil art on a concrete wall of a stacked baile sound system with speakers glowing, a Rio hillside outline behind, neon green and hot pink overspray, drips and crisp stencil edges, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "West Africa",
+   "slug": "west-africa",
+   "description": "Djembe, dunun, talking drums and bells: the rhythms behind much of the world's music.",
+   "cover": "Handwoven kente cloth in gold, green and red stripes with a carved djembe resting on it, light raking across the narrow strip-woven bands and the drum's goatskin head, rich tactile texture, no text",
+   "songs": [
+    {
+     "id": "kuku",
+     "title": "Kuku",
+     "prompt": "Guinean djembe ensemble playing kuku, lead djembe soloing, accompanying djembes, dununba, sangban and kenkeni bass drums with bells, outdoor village celebration, 125 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 125,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:kuku",
+      "region:guinea",
+      "region:west-africa",
+      "instrument:djembe",
+      "instrument:dunun",
+      "mood:joyful",
+      "meter:4-4"
+     ],
+     "cover": "Bright gouache painting of djembe drummers and dancers under a baobab tree at sunset in Guinea, dust rising from stamping feet, orange sky and deep violet shadows, chalky matte color, no text",
+     "sample": true
+    },
+    {
+     "id": "dundunba",
+     "title": "Dundunba",
+     "prompt": "Guinean dundunba, three dunun bass drums with attached bells leading, djembes supporting, heavy twelve-eight, dance of the strong men, earthy, 115 bpm, 12/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:dundunba",
+      "region:guinea",
+      "region:west-africa",
+      "instrument:dunun",
+      "instrument:djembe",
+      "mood:powerful",
+      "meter:12-8"
+     ],
+     "cover": "Linocut print of three cylindrical dunun bass drums of different sizes standing upright, small iron bells mounted on top, bold carved black and warm ochre inks, rough fibrous paper, no text",
+     "sample": false
+    },
+    {
+     "id": "sabar",
+     "title": "Sabar",
+     "prompt": "Senegalese sabar drumming, sabar drums played with hand and stick, lead drum calling, fast intricate patterns, street dance party, Wolof tradition, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:sabar",
+      "region:senegal",
+      "instrument:sabar",
+      "instrument:mbeung-mbeung",
+      "instrument:thiol",
+      "mood:explosive",
+      "meter:4-4"
+     ],
+     "cover": "Photograph of Senegalese wax print fabric in cobalt blue and sunflower yellow with repeating sabar drum and stick motifs, crisp printed edges and a soft fabric sheen, no text",
+     "sample": false
+    },
+    {
+     "id": "kpanlogo",
+     "title": "Kpanlogo",
+     "prompt": "Ghanaian kpanlogo, Ga hand drums, gankogui bell, shekere shaker, call-and-response drum patterns, beach town gathering, 125 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 125,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:kpanlogo",
+      "region:ghana",
+      "instrument:kpanlogo-drum",
+      "instrument:gankogui",
+      "instrument:shekere",
+      "mood:playful",
+      "meter:4-4"
+     ],
+     "cover": "Collage of fishing boats and painted kpanlogo drums on an Accra beach, cut photographs layered with hand-painted paper in bold primary colors, fishing net textures and torn edges, no text",
+     "sample": false
+    },
+    {
+     "id": "agbekor",
+     "title": "Agbekor",
+     "prompt": "Ewe agbekor, atsimevu master drum leading, sogo, kidi and kagan supporting drums, gankogui double bell timeline, axatse rattle, twelve-eight polyrhythm, 115 bpm, 12/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:agbekor",
+      "region:ghana",
+      "region:togo",
+      "instrument:atsimevu",
+      "instrument:sogo",
+      "instrument:kidi",
+      "instrument:gankogui",
+      "instrument:axatse",
+      "mood:proud",
+      "meter:12-8"
+     ],
+     "cover": "Adinkra cloth hand-stamped with rhythmic black symbols on an ochre ground, a gankogui double bell and a carved master drum placed on top, natural light, slightly uneven stamp impressions, no text",
+     "sample": false
+    },
+    {
+     "id": "adowa",
+     "title": "Adowa",
+     "prompt": "Akan adowa, atumpan talking drums, apentemma hand drum, dawuro bell, graceful dance rhythm, dignified, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:adowa",
+      "region:ghana",
+      "instrument:atumpan",
+      "instrument:apentemma",
+      "instrument:dawuro",
+      "mood:dignified",
+      "meter:4-4"
+     ],
+     "cover": "Studio photograph of small lost-wax cast brass figures playing a pair of atumpan talking drums, in the manner of Akan goldweights, warm side light, green patina and fine casting detail, no text",
+     "sample": false
+    },
+    {
+     "id": "dundun-talking-drum",
+     "title": "Yoruba Talking Drums",
+     "prompt": "Yoruba dùndún talking drums, hourglass drums squeezed to bend pitch and speak, iya ilu lead drum, gangan accompaniment, praise rhythm, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:dundun-talking-drum",
+      "region:nigeria",
+      "instrument:dundun",
+      "instrument:gangan",
+      "mood:conversational",
+      "meter:4-4"
+     ],
+     "cover": "Batik painting of hourglass talking drums with their leather tension strings, the drummer's arm squeezing the cords, indigo dye crackled with wax lines on cotton, Yoruba adire patterns in the background, no text",
+     "sample": false
+    },
+    {
+     "id": "fuji",
+     "title": "Fuji",
+     "prompt": "Nigerian fuji percussion, sakara frame drums, talking drums, shekere, rolling percussion groove, Lagos party, percussion only, 120 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:fuji",
+      "region:nigeria",
+      "region:lagos",
+      "instrument:sakara",
+      "instrument:talking-drum",
+      "instrument:shekere",
+      "mood:energetic",
+      "meter:4-4"
+     ],
+     "cover": "Hand-painted West African barbershop-style sign showing sakara frame drums and talking drums on a stage with party lights, bright flat enamel colors, naive bold outlines, weathered plywood and peeling corners, no text",
+     "sample": false
+    },
+    {
+     "id": "highlife",
+     "title": "Highlife Rhythm Section",
+     "prompt": "highlife rhythm section, drum kit with light swing, congas, bell pattern, maracas, 1960s dance band, percussion only, 120 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:highlife",
+      "region:ghana",
+      "region:nigeria",
+      "instrument:drum-kit",
+      "instrument:congas",
+      "instrument:bell",
+      "mood:sunny",
+      "meter:4-4"
+     ],
+     "cover": "Faded 1960s color photograph of a West African dance band on a bandstand under palm trees, congas, drum kit and guitars, couples dancing in the foreground, warm yellowed tones and soft focus, no text",
+     "sample": false
+    },
+    {
+     "id": "afrobeat",
+     "title": "Afrobeat",
+     "prompt": "Afrobeat drumming, intricate drum kit with syncopated hi-hat and bass drum, congas, shekere, claves (sticks), hypnotic and relentless, Lagos 1970s, 115 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 115,
+     "tags": [
+      "kind:rhythm",
+      "family:west-africa",
+      "style:afrobeat",
+      "region:nigeria",
+      "instrument:drum-kit",
+      "instrument:congas",
+      "instrument:shekere",
+      "instrument:claves",
+      "mood:relentless",
+      "meter:4-4"
+     ],
+     "cover": "Bold 1970s Afrobeat album cover style painting of a packed Lagos dance hall, a drummer and horn players under a radiating sunburst, saturated red, yellow and green, thick black outlines and visible brushwork, no text",
+     "sample": true
+    }
+   ]
+  },
+  {
+   "name": "Central, East & Southern Africa",
+   "slug": "central-east-southern-africa",
+   "description": "Royal drums, gumboot stomps and the log drum: rhythm from the Great Lakes to the Cape.",
+   "cover": "Earth pigment painting on rough board of drums, dancers and hand prints in a rock-art inspired arrangement, ochre, chalk white and charcoal, mineral grit visible in the paint, warm and ancient feeling, no text",
+   "songs": [
+    {
+     "id": "burundi-ingoma",
+     "title": "Burundi Royal Drums",
+     "prompt": "Burundian royal drumming, many large ingoma drums played with sticks in unison, central inkiranya drum, leaping drummers, thunderous outdoor performance, 125 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 125,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:burundi-ingoma",
+      "region:burundi",
+      "instrument:ingoma",
+      "mood:thunderous",
+      "meter:4-4"
+     ],
+     "cover": "Dramatic photograph of a row of tall wooden ingoma drums painted red, white and green standing on a misty Burundian hillside, drummers in red and white cloth leaping mid-strike, low morning sun, no text",
+     "sample": true
+    },
+    {
+     "id": "baganda-drums",
+     "title": "Baganda Royal Drums",
+     "prompt": "Baganda drumming from Uganda, engalabi long drum, embuutu bass drum, fast interlocking patterns, royal court energy, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:baganda-drums",
+      "region:uganda",
+      "instrument:engalabi",
+      "instrument:embuutu",
+      "mood:regal",
+      "meter:4-4"
+     ],
+     "cover": "Ugandan barkcloth with rich terracotta texture, stamped with repeating drum motifs in dark umber, a long engalabi drum laid across it, the beaten fibers visible in soft daylight, no text",
+     "sample": false
+    },
+    {
+     "id": "soukous",
+     "title": "Soukous Drums",
+     "prompt": "Congolese soukous rhythm section, fast hi-hat, snare cracks, congas, sebene dance section energy, percussion only, 140 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:soukous",
+      "region:dr-congo",
+      "instrument:drum-kit",
+      "instrument:congas",
+      "mood:dancing",
+      "meter:4-4"
+     ],
+     "cover": "Flat color illustration of a Kinshasa sapeur dancer in a sharp bright pink suit and polished shoes, a drum kit and congas behind him on a stage, bold outlines, sky blue and tangerine background, no text",
+     "sample": false
+    },
+    {
+     "id": "eskista",
+     "title": "Eskista",
+     "prompt": "Ethiopian eskista shoulder-dance rhythm, kebero double-headed hand drum with deep and slapped strokes, rolling six-eight triplet swing, interlocking hand claps, festive Amhara gathering, 120 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:eskista",
+      "region:ethiopia",
+      "instrument:kebero",
+      "instrument:hand-claps",
+      "mood:swinging",
+      "meter:6-8"
+     ],
+     "cover": "Ethiopian illuminated manuscript style painting of a kebero drum and a dancer in white netela cloth mid shoulder-shake, geometric borders, gold, deep red and green pigments on parchment-toned ground, no text",
+     "sample": false
+    },
+    {
+     "id": "salegy",
+     "title": "Salegy",
+     "prompt": "Malagasy salegy rhythm section, fast six-eight drum kit groove, djembe, kaiamba bamboo tube shaker, hand claps, northwest coast dance hall energy, 130 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:salegy",
+      "region:madagascar",
+      "instrument:drum-kit",
+      "instrument:djembe",
+      "instrument:kaiamba",
+      "mood:energetic",
+      "meter:6-8"
+     ],
+     "cover": "Gouache painting of baobab trees along Madagascar's northwest coast at dusk, dancers in silhouette, a drum kit and a bamboo kaiamba shaker on a wooden stage, coral sky and deep teal shadows, no text",
+     "sample": false
+    },
+    {
+     "id": "kuduro",
+     "title": "Kuduro",
+     "prompt": "Angolan kuduro drums, hard electronic kick, rapid syncopated percussion, breakneck dance energy, Luanda street party, drums only, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:kuduro",
+      "region:angola",
+      "instrument:drum-machine",
+      "mood:wild",
+      "meter:4-4"
+     ],
+     "cover": "Glitch collage of Luanda at night, neon signs and a dancer frozen mid-jump in front of a speaker stack, sliced and offset digital strips, vivid magenta and electric green, scan lines and pixel noise, no text",
+     "sample": false
+    },
+    {
+     "id": "gumboot-dance",
+     "title": "Gumboot Dance",
+     "prompt": "South African gumboot dance, rubber boots stomped and slapped, ankle rattles, hand claps, mining-camp body percussion, troupe in unison, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:gumboot-dance",
+      "region:south-africa",
+      "instrument:gumboots",
+      "instrument:hand-slaps",
+      "mood:proud",
+      "meter:4-4"
+     ],
+     "cover": "Documentary black and white photograph of a gumboot dance troupe mid-stomp in a row, white rubber boots raised, dust rising from the ground, strong midday contrast and visible film grain, no text",
+     "sample": false
+    },
+    {
+     "id": "kwaito",
+     "title": "Kwaito",
+     "prompt": "South African kwaito drums, slowed-down house kick, crisp claps, shakers, township groove, laid back, drums only, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:kwaito",
+      "region:south-africa",
+      "instrument:drum-machine",
+      "mood:cool",
+      "meter:4-4"
+     ],
+     "cover": "Linocut print of a sunny Soweto street corner with a parked minibus taxi, bucket hats and a boombox on a low wall, two colors, tangerine and black, bold carved shapes and rough edges, no text",
+     "sample": false
+    },
+    {
+     "id": "gqom",
+     "title": "Gqom",
+     "prompt": "Durban gqom drums, broken off-kilter kick patterns avoiding four on the floor, heavy reverberant tom hits, sparse clicks and shakers, dark warehouse atmosphere, raw and minimal, 125 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 125,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:gqom",
+      "region:south-africa",
+      "region:durban",
+      "instrument:drum-machine",
+      "mood:dark",
+      "meter:4-4"
+     ],
+     "cover": "Charcoal drawing of a Durban taxi rank at night, taillights rendered as smudged glows, a lone figure under a shelter, deep blacks, gritty paper texture and eraser-lifted highlights, no text",
+     "sample": false
+    },
+    {
+     "id": "amapiano",
+     "title": "Amapiano",
+     "prompt": "amapiano drums, rolling log drum (deep pitched percussive bass hits), shakers, jazzy rim shots, laid-back groove, 113 bpm, percussion only with log drum, no melody, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 113,
+     "tags": [
+      "kind:rhythm",
+      "family:central-east-southern-africa",
+      "style:amapiano",
+      "region:south-africa",
+      "instrument:log-drum",
+      "instrument:shaker",
+      "instrument:drum-machine",
+      "mood:smooth",
+      "meter:4-4"
+     ],
+     "cover": "Soft pastel drawing of a Johannesburg rooftop party at golden hour, a DJ booth and small speaker stack, dancers in haze, jacaranda trees below, peach and lilac powdery strokes on toned paper, no text",
+     "sample": true
+    }
+   ]
+  },
+  {
+   "name": "North Africa & the Middle East",
+   "slug": "north-africa-middle-east",
+   "description": "Doum and tek: the darbuka, frame drum and iron castanet rhythms of the Arab world, Turkey and Iran.",
+   "cover": "Moroccan zellige mosaic of hand-cut glazed tiles in turquoise and cobalt star patterns, a darbuka with mother-of-pearl inlay set at its center, uneven glaze sheen and narrow grout lines, no text",
+   "songs": [
+    {
+     "id": "gnawa",
+     "title": "Gnawa Lila",
+     "prompt": "Moroccan gnawa, qraqeb iron castanets clattering in triplets, guembri bass lute vamp, hand claps, trance ceremony, 110 bpm, 6/8 time, percussion only with guembri, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:gnawa",
+      "region:morocco",
+      "instrument:qraqeb",
+      "instrument:guembri",
+      "instrument:hand-claps",
+      "mood:trance",
+      "meter:6-8"
+     ],
+     "cover": "Still life photograph of a gnawa musician's iron qraqeb castanets and a cowrie-shell embroidered hat on a red Moroccan rug, a guembri neck leaning nearby, candlelight and incense smoke, no text",
+     "sample": true
+    },
+    {
+     "id": "ahidous",
+     "title": "Ahidous",
+     "prompt": "Amazigh ahidous, many bendir frame drums with snare strings, hand claps, mountain village circle dance, communal, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:ahidous",
+      "region:morocco",
+      "instrument:bendir",
+      "instrument:hand-claps",
+      "mood:communal",
+      "meter:4-4"
+     ],
+     "cover": "Woven Amazigh rug with diamond and zigzag patterns in saffron, black and madder red, a circle of bendir frame drums woven into the center, thick wool pile and knotted fringe, no text",
+     "sample": false
+    },
+    {
+     "id": "maqsum",
+     "title": "Maqsum",
+     "prompt": "Egyptian darbuka playing maqsum rhythm, doum tek tek doum tek, riq tambourine, crisp ornaments, Cairo nightclub, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:maqsum",
+      "region:egypt",
+      "instrument:darbuka",
+      "instrument:riq",
+      "mood:seductive",
+      "meter:4-4"
+     ],
+     "cover": "Studio photograph of a golden ornate darbuka with mother-of-pearl inlay against a deep red velvet backdrop, single spotlight, polished brass reflections and soft fabric texture, no text",
+     "sample": true
+    },
+    {
+     "id": "baladi",
+     "title": "Baladi",
+     "prompt": "Egyptian baladi rhythm, heavy doubled doum doum at the start of each bar then tek doum tek, played on darbuka and deep tabla baladi, swaggering earthy street feel, slower and heavier than maqsum, 95 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 95,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:baladi",
+      "region:egypt",
+      "instrument:darbuka",
+      "instrument:tabla-baladi",
+      "mood:earthy",
+      "meter:4-4"
+     ],
+     "cover": "Gouache of a Cairo side street at dusk, laundry lines strung between balconies, a darbuka on a plastic chair outside a café, dusty pink and ochre walls, warm lamplight, no text",
+     "sample": false
+    },
+    {
+     "id": "saidi",
+     "title": "Saidi",
+     "prompt": "Egyptian saidi rhythm, doum tek then doubled doum doum tek with a skipping lilt, large tabla baladi drum played with stick and switch, darbuka fill-ins, Upper Egypt horse and stick dance energy, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:saidi",
+      "region:egypt",
+      "instrument:tabla-baladi",
+      "instrument:darbuka",
+      "mood:folk",
+      "meter:4-4"
+     ],
+     "cover": "Papyrus painting of tahtib stick dancers from Upper Egypt in galabiyas, a tabla baladi drummer beside them, ochre, black and earth red pigments on fibrous papyrus texture, no text",
+     "sample": false
+    },
+    {
+     "id": "ayoub",
+     "title": "Ayoub",
+     "prompt": "Egyptian ayoub rhythm, short insistent two-beat doum tek-doum cycle, darbuka and bendir, accelerating into trance, zar ceremony feel, hypnotic repetition, 120 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:ayoub",
+      "region:egypt",
+      "instrument:darbuka",
+      "mood:trance",
+      "meter:2-4"
+     ],
+     "cover": "Abstract painting of swirling amber and smoke-grey spirals suggesting a trance dance, layered translucent glazes, a darbuka rim emerging from the center, heavy brush texture, no text",
+     "sample": false
+    },
+    {
+     "id": "karsilama",
+     "title": "Karşılama",
+     "prompt": "Turkish karşılama in nine-eight grouped 2+2+2+3, darbuka with crisp tek ornaments, def frame drum, davul bass hits on the long beat, Thracian wedding dance energy, 130 bpm, 9/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:karsilama",
+      "region:turkey",
+      "instrument:darbuka",
+      "instrument:def",
+      "mood:lively",
+      "meter:9-8"
+     ],
+     "cover": "Ottoman miniature of a wedding procession with frame drums and dancers in a tiled courtyard, cypress trees, lapis blue and vermilion, gold leaf margins and fine brush detail, no text",
+     "sample": false
+    },
+    {
+     "id": "dabke",
+     "title": "Dabke",
+     "prompt": "Levantine dabke rhythm, big tabl drum played with stick, darbuka, stomping line dance, outdoor wedding, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:dabke",
+      "region:levant",
+      "instrument:tabl",
+      "instrument:darbuka",
+      "mood:celebratory",
+      "meter:4-4"
+     ],
+     "cover": "Palestinian tatreez cross-stitch embroidery in red and black on cream linen, rows of dancers linked arm in arm around a tabl drum motif, dense geometric stitching, soft fabric folds, no text",
+     "sample": false
+    },
+    {
+     "id": "khaleeji",
+     "title": "Khaleeji",
+     "prompt": "Gulf khaleeji rhythm, small mirwas hand drums, interlocking hand clapping in two groups, tabl bass drum, lilting swaying triple-feel swing, seaside celebration, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:khaleeji",
+      "region:gulf",
+      "instrument:mirwas",
+      "instrument:hand-claps",
+      "instrument:tabl",
+      "mood:swaying",
+      "meter:4-4"
+     ],
+     "cover": "Watercolor of a wooden dhow boat moored at sunset in a Gulf harbor, palm fronds and a small group with hand drums on the deck, gold and rose washes, salt-white paper showing through, no text",
+     "sample": false
+    },
+    {
+     "id": "kurdish-daf",
+     "title": "Sufi Daf",
+     "prompt": "Kurdish and Persian Sufi daf, large frame drums with jingling rings, many players in unison, ecstatic six-eight, building intensity, 100 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:kurdish-daf",
+      "region:kurdistan",
+      "region:iran",
+      "instrument:daf",
+      "mood:ecstatic",
+      "meter:6-8"
+     ],
+     "cover": "Etching of a circle of large daf frame drums with metal ring jingles held up by many hands, fine crosshatched lines, warm sepia ink wiped to leave lantern-like glow on the drum skins, no text",
+     "sample": false
+    },
+    {
+     "id": "persian-tombak",
+     "title": "Persian Tombak",
+     "prompt": "Persian tombak (zarb), goblet drum played with fingers, rolls, snaps and rim strokes, six-eight classical rhythmic phrases, solo virtuosic, 110 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:north-africa-middle-east",
+      "style:persian-tombak",
+      "region:iran",
+      "instrument:tombak",
+      "mood:virtuosic",
+      "meter:6-8"
+     ],
+     "cover": "Persian lacquer painting on a pen box of a musician playing a goblet-shaped tombak in a garden with cypress trees, glossy varnish over turquoise, gold and saffron, delicate floral scrolls, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "South Asia",
+   "slug": "south-asia",
+   "description": "Talas, dhols and temple drums: the cycles of Hindustani and Carnatic rhythm and the power of the festival drum.",
+   "cover": "Hand-painted South Asian truck art style panel of drums, peacocks and marigolds framed by mirrored scallops, vivid enamel reds, greens and yellows, glossy brushwork with chipped edges and tiny reflective inlays, no text",
+   "songs": [
+    {
+     "id": "tabla-teental",
+     "title": "Tabla Teental",
+     "prompt": "Hindustani tabla solo in teental (sixteen-beat cycle), dayan and bayan, crisp bols, kaida and tihai, gradually accelerating, concert hall, 90 bpm, 16-beat rhythmic cycle, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:tabla-teental",
+      "region:india",
+      "instrument:tabla",
+      "mood:meditative",
+      "meter:16-beat"
+     ],
+     "cover": "Mughal-style miniature painting of a pair of tabla drums on a woven carpet in a palace terrace, lotus border in gold leaf, deep green and lapis blue, fine single-hair brush detail, no text",
+     "sample": true
+    },
+    {
+     "id": "tabla-keherwa",
+     "title": "Tabla Keherwa",
+     "prompt": "light classical tabla in keherwa (eight-beat cycle), lilting groove, bayan pitch bends, folk and film feel, 110 bpm, 8-beat rhythmic cycle, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:tabla-keherwa",
+      "region:india",
+      "instrument:tabla",
+      "mood:light",
+      "meter:8-beat"
+     ],
+     "cover": "Hand-painted Bollywood film poster style image of tabla drums garlanded with marigolds against a glowing sunset, bold saturated oranges and pinks, dramatic painted highlights, slightly cracked poster paint, no text",
+     "sample": false
+    },
+    {
+     "id": "pakhawaj-chautaal",
+     "title": "Pakhawaj Chautaal",
+     "prompt": "Hindustani pakhawaj barrel drum in chautaal (twelve-beat cycle), deep open bass strokes, dhrupad style, majestic and resonant, 80 bpm, 12-beat rhythmic cycle, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 80,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:pakhawaj-chautaal",
+      "region:india",
+      "instrument:pakhawaj",
+      "mood:majestic",
+      "meter:12-beat"
+     ],
+     "cover": "Temple wall fresco style painting of a musician playing a long barrel pakhawaj drum in a pillared hall, faded vermilion and ochre pigments, plaster cracks and patches of lost paint, no text",
+     "sample": false
+    },
+    {
+     "id": "mridangam-adi-talam",
+     "title": "Mridangam Adi Talam",
+     "prompt": "Carnatic mridangam in adi talam (eight-beat cycle), intricate solkattu patterns, korvai, crisp strokes, concert, 100 bpm, 8-beat rhythmic cycle, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:mridangam-adi-talam",
+      "region:india",
+      "region:south-india",
+      "instrument:mridangam",
+      "mood:virtuosic",
+      "meter:8-beat"
+     ],
+     "cover": "Tanjore painting style illustration of a mridangam drum on a carved stand, raised gesso relief with gold leaf ornamentation and inset glass jewels, deep red and emerald background, no text",
+     "sample": false
+    },
+    {
+     "id": "kanjira",
+     "title": "Kanjira",
+     "prompt": "Carnatic kanjira solo, small lizard skin frame drum with single jingle, pitch bends with the fingers, intricate patterns, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:kanjira",
+      "region:india",
+      "region:south-india",
+      "instrument:kanjira",
+      "mood:nimble",
+      "meter:4-4"
+     ],
+     "cover": "Macro photograph of a small frame drum's single brass jingle and stretched lizard skin, temple lamp glow, shallow depth of field, warm amber highlights on the wooden rim, no text",
+     "sample": false
+    },
+    {
+     "id": "chenda-melam",
+     "title": "Chenda Melam",
+     "prompt": "Kerala chenda melam, many chenda drums played with sticks, elathalam cymbals, temple festival, building intensity, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:chenda-melam",
+      "region:india",
+      "region:kerala",
+      "instrument:chenda",
+      "instrument:elathalam",
+      "mood:overwhelming",
+      "meter:4-4"
+     ],
+     "cover": "Kerala mural painting style illustration of a temple festival with caparisoned elephants and rows of chenda drummers, rich ochre, green and red, bold black outlines and flowing lines, no text",
+     "sample": false
+    },
+    {
+     "id": "dhol-bhangra",
+     "title": "Dhol Bhangra",
+     "prompt": "Punjabi dhol playing bhangra chaal, booming bass side and sharp treble stick, harvest festival energy, multiple dhols, 150 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 150,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:dhol-bhangra",
+      "region:india",
+      "region:pakistan",
+      "region:punjab",
+      "instrument:dhol",
+      "mood:ecstatic",
+      "meter:4-4"
+     ],
+     "cover": "Phulkari embroidery textile in saturated pink, orange and yellow silk darning stitches, dhol drum motifs repeating among geometric flowers, glossy thread sheen on coarse cotton, no text",
+     "sample": true
+    },
+    {
+     "id": "dhak",
+     "title": "Dhak",
+     "prompt": "Bengali dhak, huge barrel drum slung and played with sticks, kasor gong, Durga Puja festival, rhythmic and festive, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:dhak",
+      "region:india",
+      "region:bengal",
+      "region:bangladesh",
+      "instrument:dhak",
+      "instrument:kasor",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Photograph of a Durga Puja pandal glowing with intricate light installations at night, dhak drummers with plumed drums silhouetted in front, gold and magenta light, festive haze, no text",
+     "sample": false
+    },
+    {
+     "id": "madal",
+     "title": "Madal",
+     "prompt": "Nepali madal, double-headed barrel hand drum, bass head with tuning paste and bright treble head, lilting folk patterns, hill village festival, warm and earthy, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:madal",
+      "region:nepal",
+      "instrument:madal",
+      "mood:folk",
+      "meter:4-4"
+     ],
+     "cover": "Painting inspired by Himalayan thangka border work, a small barrel madal drum in the foreground of snowy peaks and prayer flags, mineral blues and greens, fine gold detail and cloth mounting texture, no text",
+     "sample": false
+    },
+    {
+     "id": "geta-bera",
+     "title": "Kandyan Geta Bera",
+     "prompt": "Sri Lankan Kandyan geta bera, double-headed drum played by hand, Kandyan dance accompaniment, regal and fast, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:south-asia",
+      "style:geta-bera",
+      "region:sri-lanka",
+      "instrument:geta-bera",
+      "mood:regal",
+      "meter:4-4"
+     ],
+     "cover": "Sri Lankan batik of a Kandyan dancer in a silver headdress beside a geta bera drum, frangipani blossoms, saffron, maroon and indigo dyes with fine wax crackle lines on cotton, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "East Asia",
+   "slug": "east-asia",
+   "description": "Taiko thunder, samulnori storms and the clash of lion-dance cymbals.",
+   "cover": "Ukiyo-e woodblock print of a great curling wave with festival drums floating on its crest, muted indigo, cream and pale rose, fine keyblock lines, soft bokashi gradation and visible paper fibers, no text",
+   "songs": [
+    {
+     "id": "taiko",
+     "title": "Kumi-Daiko (Taiko Ensemble)",
+     "prompt": "Japanese kumi-daiko taiko ensemble, ōdaiko giant drum, nagadō-daiko, shime-daiko, kane bell, powerful unison strokes, festival courtyard, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:taiko",
+      "region:japan",
+      "instrument:taiko",
+      "instrument:odaiko",
+      "instrument:shime-daiko",
+      "mood:thunderous",
+      "meter:4-4"
+     ],
+     "cover": "Painting on a gold leaf folding screen of kumi-daiko drummers striking a huge barrel drum beneath cherry blossoms, strong diagonal arms and flying sleeves, crimson and ink black on shimmering gold panels, no text",
+     "sample": true
+    },
+    {
+     "id": "matsuri-bayashi",
+     "title": "Matsuri Bayashi",
+     "prompt": "Japanese festival matsuri bayashi drums, shime-daiko, ōdaiko, kane gong, shrine procession, cheerful, percussion only without flute, 110 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:matsuri-bayashi",
+      "region:japan",
+      "instrument:shime-daiko",
+      "instrument:odaiko",
+      "instrument:kane",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Watercolor of a summer matsuri at night, paper lanterns glowing over a portable shrine and a drum float in the street, washes of amber, indigo and red, soft blooms where colors meet, no text",
+     "sample": false
+    },
+    {
+     "id": "noh-tsuzumi",
+     "title": "Noh Tsuzumi",
+     "prompt": "Japanese Noh percussion, ko-tsuzumi shoulder drum, ō-tsuzumi hip drum, sparse sharp strokes and silence, austere stage, 60 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 60,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:noh-tsuzumi",
+      "region:japan",
+      "instrument:ko-tsuzumi",
+      "instrument:o-tsuzumi",
+      "mood:austere",
+      "meter:4-4"
+     ],
+     "cover": "Minimalist sumi-e ink painting of an hourglass tsuzumi drum with orange cords beside a pale Noh mask, wide empty white space, one red seal-shaped accent without characters, delicate wet-on-dry brushwork, no text",
+     "sample": false
+    },
+    {
+     "id": "eisa",
+     "title": "Eisa",
+     "prompt": "Okinawan eisa drumming, dancers playing paranku small hand drums and shime-daiko while moving, odaiko booming, summer Obon procession, joyful shouted rhythm, 125 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 125,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:eisa",
+      "region:japan",
+      "region:okinawa",
+      "instrument:paranku",
+      "instrument:shime-daiko",
+      "mood:joyful",
+      "meter:4-4"
+     ],
+     "cover": "Bright gouache of Okinawan eisa dancers with small paranku drums on a white sand beach at dusk, banners and red-tiled roofs, turquoise sea and coral sky, flat and joyful, no text",
+     "sample": false
+    },
+    {
+     "id": "samulnori",
+     "title": "Samulnori",
+     "prompt": "Korean samulnori, kkwaenggwari small gong leading, jing large gong, janggu hourglass drum, buk barrel drum, accelerating cycles, 130 bpm, 12/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:samulnori",
+      "region:korea",
+      "instrument:kkwaenggwari",
+      "instrument:jing",
+      "instrument:janggu",
+      "instrument:buk",
+      "mood:exhilarating",
+      "meter:12-8"
+     ],
+     "cover": "Korean minhwa folk painting of samulnori players with ribboned hats spinning streamers, a janggu hourglass drum and gongs, bold primary colors, flat perspective and charming naive detail on hanji paper, no text",
+     "sample": true
+    },
+    {
+     "id": "lion-dance",
+     "title": "Lion Dance Drums",
+     "prompt": "Chinese lion dance percussion, big drum, crashing cymbals, gong, lunar new year street celebration, energetic, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:lion-dance",
+      "region:china",
+      "instrument:dagu",
+      "instrument:cymbals",
+      "instrument:gong",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Chinese paper-cut art in red and gold of a lion dance head mid-leap above a big drum and cymbals, intricate lace-like cut patterns, layered over black paper for depth, no text",
+     "sample": false
+    },
+    {
+     "id": "peking-opera-percussion",
+     "title": "Peking Opera Percussion",
+     "prompt": "Peking opera percussion, bangu clapper drum leading, ban clapper, daluo and xiaoluo gongs, cymbals, dramatic stage cues, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:peking-opera-percussion",
+      "region:china",
+      "instrument:bangu",
+      "instrument:daluo",
+      "instrument:xiaoluo",
+      "mood:dramatic",
+      "meter:4-4"
+     ],
+     "cover": "Gongbi style painting of a Peking opera stage with an ornately costumed general and the percussion players at the side, fine line work, rich silk colors of crimson, gold and kingfisher blue, no text",
+     "sample": false
+    },
+    {
+     "id": "weifeng-gu",
+     "title": "Weifeng Gu (Majestic Drums)",
+     "prompt": "Shanxi weifeng gu, majestic drum and gong ensemble, dozens of big red barrel drums struck in unison, many crashing cymbals, gongs, rolling crescendos, massive outdoor village square, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:weifeng-gu",
+      "region:china",
+      "region:shanxi",
+      "instrument:dagu",
+      "instrument:cymbals",
+      "instrument:gong",
+      "mood:majestic",
+      "meter:4-4"
+     ],
+     "cover": "Documentary photograph of rows of red drums in a dusty Shanxi courtyard, drummers in yellow sashes with sticks raised, loess hills beyond, afternoon light and swirling dust, no text",
+     "sample": false
+    },
+    {
+     "id": "tibetan-cham",
+     "title": "Tibetan Cham Drums",
+     "prompt": "Tibetan Buddhist cham ritual percussion, large nga frame drums on poles struck with curved beaters, rolmo cymbals clashing in slow patterns, long pauses, monastery courtyard reverb, ritual and grave, 60 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 60,
+     "tags": [
+      "kind:rhythm",
+      "family:east-asia",
+      "style:tibetan-cham",
+      "region:tibet",
+      "instrument:nga",
+      "instrument:rolmo",
+      "mood:ritual",
+      "meter:4-4"
+     ],
+     "cover": "Thangka-style painting of a monastery courtyard during a cham festival, masked dancers in brocade, monks with long-handled nga drums, mineral pigments in lapis, malachite and cinnabar, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Southeast Asia & the Pacific",
+   "slug": "southeast-asia-pacific",
+   "description": "Interlocking kendang, chanting circles and Polynesian log drums across the islands.",
+   "cover": "Hand-drawn batik textile blending Balinese and Polynesian motifs, waves, frangipani and drum shapes, indigo and burnt orange dye with fine crackle lines from the wax resist, soft cotton folds, no text",
+   "songs": [
+    {
+     "id": "gamelan-kendang",
+     "title": "Balinese Kendang",
+     "prompt": "Balinese gong kebyar drumming, interlocking kendang lanang and wadon, ceng-ceng cymbals, kempli timekeeper, explosive tempo changes, 140 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:gamelan-kendang",
+      "region:indonesia",
+      "region:bali",
+      "instrument:kendang",
+      "instrument:ceng-ceng",
+      "instrument:kempli",
+      "mood:virtuosic",
+      "meter:4-4"
+     ],
+     "cover": "Balinese Kamasan style painting of gamelan musicians with two ornate kendang drums and cymbals before a carved split gate, flat figures in red, ochre and blue, fine black line work on cloth, no text",
+     "sample": true
+    },
+    {
+     "id": "baleganjur",
+     "title": "Baleganjur",
+     "prompt": "Balinese baleganjur procession, kendang drums, ceng-ceng kopyak crash cymbals, gongs, marching ceremony, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:baleganjur",
+      "region:indonesia",
+      "region:bali",
+      "instrument:kendang",
+      "instrument:ceng-ceng-kopyak",
+      "instrument:gong",
+      "mood:triumphant",
+      "meter:4-4"
+     ],
+     "cover": "Documentary photograph of a Balinese temple procession, crash cymbals raised high and gongs carried on poles, offering baskets and white umbrellas, bright sun and green rice terraces behind, no text",
+     "sample": false
+    },
+    {
+     "id": "kecak",
+     "title": "Kecak",
+     "prompt": "Balinese kecak, a circle of men chanting interlocking cak syllables as vocal percussion, no instruments, no melody, firelight ceremony, 120 bpm, vocal percussion only, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:kecak",
+      "region:indonesia",
+      "region:bali",
+      "instrument:voices",
+      "instrument:hand-claps",
+      "mood:trance",
+      "meter:4-4"
+     ],
+     "cover": "Firelit photograph of a kecak circle at night, dozens of seated men in checked sarongs with arms raised and fingers spread around a central flame, warm orange light and black sky, no text",
+     "sample": false
+    },
+    {
+     "id": "saman",
+     "title": "Saman Body Percussion",
+     "prompt": "Acehnese saman body percussion, kneeling rows clapping hands, slapping chests and thighs, synchronized and accelerating, no instruments, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:saman",
+      "region:indonesia",
+      "region:aceh",
+      "instrument:hand-claps",
+      "instrument:body-percussion",
+      "mood:synchronized",
+      "meter:4-4"
+     ],
+     "cover": "Ink drawing of kneeling Acehnese saman dancers in a long row, hands raised mid-clap in perfect unison, fine pen lines with black and gold washes, repetition forming a rhythmic pattern, no text",
+     "sample": false
+    },
+    {
+     "id": "klong-yao",
+     "title": "Klong Yao Long Drums",
+     "prompt": "Thai klong yao long drum procession, many long single-headed drums slung over the shoulder and played by hand, ching small cymbals keeping time, chap cymbals crashing, temple festival parade, outdoor and joyful, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:klong-yao",
+      "region:thailand",
+      "instrument:klong-yao",
+      "instrument:ching",
+      "instrument:chap",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Thai temple mural painting style illustration of musicians carrying long klong yao drums in a festival procession, gold leaf, vermilion and deep green, fine line detail and faded plaster texture, no text",
+     "sample": false
+    },
+    {
+     "id": "toere-otea",
+     "title": "Tahitian ʻŌteʻa",
+     "prompt": "Tahitian ʻōteʻa drumming, tōʻere slit log drums in rapid interlocking patterns, pahu bass drum, fast and exhilarating, 160 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 160,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:toere-otea",
+      "region:tahiti",
+      "region:french-polynesia",
+      "instrument:toere",
+      "instrument:pahu",
+      "mood:exhilarating",
+      "meter:4-4"
+     ],
+     "cover": "Vibrant gouache of Tahitian ʻōteʻa dancers in tall headdresses and fringed skirts on a beach, slit log drums played in the foreground, lagoon turquoise and hibiscus red, energetic brushwork, no text",
+     "sample": true
+    },
+    {
+     "id": "ipu-hula",
+     "title": "Hula with Ipu Heke",
+     "prompt": "Hawaiian ipu heke rhythm patterns alone, double gourd drum thumped down onto a pad for the deep tone and slapped with the palm for the bright tone, steady hula kahiko patterns, 90 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:ipu-hula",
+      "region:hawaii",
+      "instrument:ipu-heke",
+      "mood:graceful",
+      "meter:4-4"
+     ],
+     "cover": "Watercolor of a double-gourd ipu heke resting on a woven lauhala mat on a black lava rock beach at sunset, warm amber washes and deep teal surf, salt-white highlights, no text",
+     "sample": false
+    },
+    {
+     "id": "faataupati",
+     "title": "Faʻataupati (Slap Dance)",
+     "prompt": "Samoan faʻataupati slap dance, group of men slapping hands against thighs, chests and arms in fast unison patterns, sharp claps and shouts of breath, playful competitive energy, outdoor village, no instruments, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:faataupati",
+      "region:samoa",
+      "instrument:body-percussion",
+      "mood:playful",
+      "meter:4-4"
+     ],
+     "cover": "Siapo tapa cloth pattern in brown and black with stylized clapping figures and geometric bands, photographed flat, visible beaten bark fibers and natural dye texture, no text",
+     "sample": false
+    },
+    {
+     "id": "lali",
+     "title": "Lali Drums",
+     "prompt": "Fijian lali, large slit log drums carved from hardwood, beaten with two heavy sticks, deep resonant wooden booms and rolling calls, village ceremony by the sea, outdoor, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:lali",
+      "region:fiji",
+      "instrument:lali",
+      "mood:resonant",
+      "meter:4-4"
+     ],
+     "cover": "Relief carving in dark hardwood of a hollowed lali log drum with two heavy beaters, palm fronds and waves around it, oiled grain catching side light, chisel marks visible, no text",
+     "sample": false
+    },
+    {
+     "id": "kundu",
+     "title": "Kundu Drums",
+     "prompt": "Papua New Guinea kundu drums, hourglass hand drums with lizard skin heads, many drummers striking together, steady pulsing unison with accents, highland singsing gathering, open air, 120 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:southeast-asia-pacific",
+      "style:kundu",
+      "region:papua-new-guinea",
+      "instrument:kundu",
+      "mood:communal",
+      "meter:4-4"
+     ],
+     "cover": "Painted bark art style illustration of hourglass kundu drums surrounded by birds of paradise and spirals, earth red, white clay and black pigments on textured bark, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "European Folk",
+   "slug": "european-folk",
+   "description": "Bodhráns, tambourines, cajóns and clattering feet, from the Atlantic edge to the Balkans in odd meters.",
+   "cover": "Collage of folk textiles from across Europe, Galician lace, Balkan red embroidery and Irish wool, stitched together around a goatskin frame drum, visible seams and natural window light, no text",
+   "songs": [
+    {
+     "id": "bodhran-jig",
+     "title": "Bodhrán Jig",
+     "prompt": "Irish bodhrán playing a jig, goatskin frame drum struck with a double-ended tipper, left hand pressing the skin to change pitch, triplet rolls, lively pub session room, close and woody, 120 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:bodhran-jig",
+      "region:ireland",
+      "instrument:bodhran",
+      "mood:lively",
+      "meter:6-8"
+     ],
+     "cover": "Watercolor of a pub session table beside a turf fire, a bodhrán and tipper resting among pint glasses, a fiddle case open on a stool, soft greens, browns and firelight orange, loose wet edges, no text",
+     "sample": true
+    },
+    {
+     "id": "irish-hard-shoe",
+     "title": "Irish Hard Shoe",
+     "prompt": "Irish step dance hard shoe, treble jig rhythms clattered on a wooden stage, fiberglass tips and heels, trebles, clicks and stamps, rapid precise footwork, stage resonance, no other instruments, 113 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 113,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:irish-hard-shoe",
+      "region:ireland",
+      "instrument:hard-shoes",
+      "instrument:wood-floor",
+      "mood:virtuosic",
+      "meter:6-8"
+     ],
+     "cover": "Close-up stage photograph of black hard shoes mid-treble on a scuffed wooden stage, motion blur on the heels, warm spotlight, white socks and embroidered dress hem at the frame edge, no text",
+     "sample": false
+    },
+    {
+     "id": "muineira-pandeireta",
+     "title": "Muiñeira on Pandeireta",
+     "prompt": "Galician pandeireta, jingle frame drum shaken and struck, muiñeira six-eight rhythm, bombo bass drum, village romería festival outdoors, percussion only without bagpipes, 118 bpm, 6/8 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 118,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:muineira-pandeireta",
+      "region:spain",
+      "region:galicia",
+      "instrument:pandeireta",
+      "instrument:bombo",
+      "mood:joyful",
+      "meter:6-8"
+     ],
+     "cover": "Naive folk painting of a granite hórreo granary on green Galician hills, a jingle frame drum hanging from it, apple trees and grey sea mist, soft muted greens and stone greys, no text",
+     "sample": false
+    },
+    {
+     "id": "txalaparta",
+     "title": "Txalaparta",
+     "prompt": "Basque txalaparta, two players striking long wooden planks with vertical sticks, interlocking call and answer, galloping rhythms, dry rustic wood resonance, farmhouse, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:txalaparta",
+      "region:basque-country",
+      "instrument:txalaparta",
+      "mood:hypnotic",
+      "meter:4-4"
+     ],
+     "cover": "Documentary photograph of two pairs of hands striking long wooden planks resting on baskets in a Basque farmhouse barn, raw timber grain, hay dust in a shaft of window light, no text",
+     "sample": false
+    },
+    {
+     "id": "bulerias",
+     "title": "Bulerías",
+     "prompt": "flamenco bulerías, twelve-beat compás accented on 12, 3, 6, 8 and 10, palmas sordas and palmas claras, cajón, taconeo heel and toe footwork, jaleo atmosphere, fiery tablao, percussion only without guitar, 220 bpm, 12/8 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 220,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:bulerias",
+      "region:spain",
+      "region:andalusia",
+      "instrument:palmas",
+      "instrument:cajon",
+      "instrument:taconeo",
+      "mood:fiery",
+      "meter:12-8"
+     ],
+     "cover": "Expressive oil painting of a flamenco dancer's ruffled crimson skirt and stamping heels on wooden boards, hands clapping palmas in the shadows, thick impasto strokes, smoky ochre background, no text",
+     "sample": true
+    },
+    {
+     "id": "rumba-flamenca",
+     "title": "Rumba Flamenca",
+     "prompt": "rumba flamenca, Peruvian cajón groove, rapid palmas hand clapping, finger snaps, festive Gypsy party feel in a courtyard, percussion only without guitar, 110 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:rumba-flamenca",
+      "region:spain",
+      "instrument:cajon",
+      "instrument:palmas",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Risograph print of hands clapping around a cajón in a sunny Andalusian patio with geraniums in pots, red and ochre inks, grainy overlaps and slight misregistration, no text",
+     "sample": false
+    },
+    {
+     "id": "tarantella",
+     "title": "Tarantella",
+     "prompt": "southern Italian tarantella, large tamburello frame drum with jingles played with rolling wrist technique, driving six-eight, frenetic all-night dance, village square, 150 bpm, 6/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 150,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:tarantella",
+      "region:italy",
+      "instrument:tamburello",
+      "mood:frenetic",
+      "meter:6-8"
+     ],
+     "cover": "Folk-art tempera painting of dancers whirling in a southern Italian village square, a large painted tamburello with ribbons in the center, terracotta roofs and lemon trees, egg tempera matte finish, no text",
+     "sample": false
+    },
+    {
+     "id": "lesnoto-tapan",
+     "title": "Lesnoto in 7/8 (Tapan)",
+     "prompt": "Macedonian lesnoto in seven-eight grouped 3+2+2, tapan double-headed drum with heavy mallet on one side and thin switch on the other, village wedding procession, 130 bpm, 7/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:lesnoto-tapan",
+      "region:north-macedonia",
+      "instrument:tapan",
+      "mood:lively",
+      "meter:7-8"
+     ],
+     "cover": "Red and black Macedonian cross-stitch embroidery on coarse linen, a large tapan drum motif with mallet and switch in the center, geometric borders, raised thread texture in soft light, no text",
+     "sample": false
+    },
+    {
+     "id": "rachenitsa",
+     "title": "Rachenitsa",
+     "prompt": "Bulgarian rachenitsa in seven-sixteen grouped 2+2+3, tapan bass drum, tarambuka goblet drum, fast limping dance, Thracian wedding, 140 bpm, 7/16 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 140,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:rachenitsa",
+      "region:bulgaria",
+      "instrument:tapan",
+      "instrument:tarambuka",
+      "mood:racing",
+      "meter:7-16"
+     ],
+     "cover": "Felt appliqué panel in red, white and gold showing Bulgarian dancers in a fast line beside a tapan drum, hand-stitched outlines, layered wool felt shapes with soft shadows, no text",
+     "sample": false
+    },
+    {
+     "id": "lozhki",
+     "title": "Russian Lozhki Spoons",
+     "prompt": "Russian lozhki wooden spoons played in pairs and fans, rattling tremolos, struck on knees and palms, folk ensemble, playful, 120 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:european-folk",
+      "style:lozhki",
+      "region:russia",
+      "instrument:lozhki",
+      "mood:playful",
+      "meter:2-4"
+     ],
+     "cover": "Khokhloma painted wooden spoons with golden berries and red flourishes on black lacquer, fanned out on a linen cloth beside a samovar, glossy varnish reflecting warm candlelight, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Marching, Military & Street",
+   "slug": "marching-street",
+   "description": "Snare lines, pipe bands, stepping and second lines: rhythm that moves down the street.",
+   "cover": "Vintage enamel sign of crossed drumsticks over a marching snare drum, navy and gold vitreous enamel, chipped edges showing black steel beneath, rusted mounting holes and a faint sheen, no text",
+   "songs": [
+    {
+     "id": "basel-drumming",
+     "title": "Basel Fasnacht Drumming",
+     "prompt": "Basel Fasnacht drumming, Basler drums with tight rudiments, flams and drags, ensemble of tenor snares marching through narrow streets at four in the morning, precise and eerie, 100 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:basel-drumming",
+      "region:switzerland",
+      "instrument:snare-drum",
+      "mood:precise",
+      "meter:2-4"
+     ],
+     "cover": "Painterly oil scene of lantern-lit Basel lanes before dawn, masked drummers in long coats marching between tall houses, glowing painted lanterns, deep blues and warm lantern orange, loose impasto, no text",
+     "sample": false
+    },
+    {
+     "id": "pipe-band-snare",
+     "title": "Pipe Band Drum Corps",
+     "prompt": "Scottish pipe band drum corps, high-tension pipe band snares, crisp rudimental rolls and flourishes, tenor drums, bass drum, outdoor games field, percussion only without bagpipes, 120 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:pipe-band-snare",
+      "region:scotland",
+      "instrument:snare-drum",
+      "instrument:tenor-drum",
+      "instrument:bass-drum",
+      "mood:proud",
+      "meter:4-4"
+     ],
+     "cover": "Color photograph of pipe band drummers in tartan kilts and feather bonnets at a Highland games field, sun glinting off chrome snare shells, sticks crossed mid-flourish, green hills and grey sky, no text",
+     "sample": false
+    },
+    {
+     "id": "ancient-rudimental",
+     "title": "Ancient Rudimental Drumming",
+     "prompt": "fife and drum corps ancient style rudimental drumming, rope-tension wooden snare drums, open rolls, flams and ruffs, rope bass drum, colonial muster, percussion only without fife, 110 bpm, 2/4 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:ancient-rudimental",
+      "region:usa",
+      "instrument:rope-drum",
+      "instrument:bass-drum",
+      "mood:proud",
+      "meter:2-4"
+     ],
+     "cover": "Copperplate engraving style illustration of a rope-tension field drum painted with an eagle, crossed wooden sticks and a fife coat hanging on a post, fine hatching in sepia ink on laid paper, no text",
+     "sample": false
+    },
+    {
+     "id": "military-march",
+     "title": "Military March",
+     "prompt": "military parade march drums, field snare with rolls, bass drum and crash cymbals on the downbeats, brisk regular quickstep, parade ground acoustics, 120 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:military-march",
+      "region:worldwide",
+      "instrument:snare-drum",
+      "instrument:bass-drum",
+      "instrument:cymbals",
+      "mood:stately",
+      "meter:2-4"
+     ],
+     "cover": "Gouache illustration of a tin toy soldiers drum corps marching across a parade ground diorama, chipped red and blue paint on the figures, tiny snare and bass drums, warm toy-shop light and matte brushwork, no text",
+     "sample": false
+    },
+    {
+     "id": "drumline-cadence",
+     "title": "Drumline Cadence",
+     "prompt": "marching drumline cadence, high-tension snares, quad tenors sweeping, five tuned bass drums splitting a melody, cymbal line, stadium echo, powerful unison, 130 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 130,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:drumline-cadence",
+      "region:usa",
+      "instrument:snare-drum",
+      "instrument:quads",
+      "instrument:bass-drum",
+      "mood:powerful",
+      "meter:4-4"
+     ],
+     "cover": "Dramatic low-angle photograph of a marching drumline on a football field under stadium lights, snare sticks blurred, quad tenors and bass drums gleaming, breath vapor in cold night air, no text",
+     "sample": true
+    },
+    {
+     "id": "hbcu-drumline",
+     "title": "HBCU Drumline",
+     "prompt": "HBCU show-style marching band drum section, deep low-tension snares, heavy bass drums, cymbal crashes, swagger and crowd call-outs, stand battle energy, percussion only, 120 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:hbcu-drumline",
+      "region:usa",
+      "instrument:snare-drum",
+      "instrument:bass-drum",
+      "instrument:cymbals",
+      "mood:showy",
+      "meter:4-4"
+     ],
+     "cover": "Vibrant acrylic painting of an HBCU marching band drum section in plumed shakos high-stepping past the stands, purple and gold uniforms, cymbals flashing, energetic brushwork and bold color blocks, no text",
+     "sample": false
+    },
+    {
+     "id": "stepping",
+     "title": "Stepping",
+     "prompt": "stepping, synchronized stomps, hand claps and body slaps by a step team, call and response, gym floor echo, commanding unison, no instruments, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:stepping",
+      "region:usa",
+      "instrument:body-percussion",
+      "mood:commanding",
+      "meter:4-4"
+     ],
+     "cover": "Bold two-color screenprint of a step team silhouetted mid-stomp in a line, crimson and cream, sharp graphic shapes, slight ink spread and visible screen mesh texture, no text",
+     "sample": false
+    },
+    {
+     "id": "hambone",
+     "title": "Hambone (Juba Patting)",
+     "prompt": "hambone and Juba patting, slapping thighs, chest and cheeks in rhythm, porch storytelling feel, playful and rhythmic, no instruments, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:hambone",
+      "region:usa",
+      "instrument:body-percussion",
+      "mood:playful",
+      "meter:4-4"
+     ],
+     "cover": "Folk art painting on board of hands patting knees and chest on a wooden porch, a rocking chair and screen door behind, warm afternoon light, simple flat shapes and visible wood grain, no text",
+     "sample": false
+    },
+    {
+     "id": "second-line",
+     "title": "Second Line",
+     "prompt": "New Orleans second line street parade, brass band snare drum syncopations, bass drum with cymbal mounted on top, tambourines, swinging street feel, percussion only without horns, 110 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:second-line",
+      "region:usa",
+      "region:new-orleans",
+      "instrument:snare-drum",
+      "instrument:bass-drum",
+      "instrument:cymbal",
+      "mood:joyous",
+      "meter:4-4"
+     ],
+     "cover": "Colorful naive painting of a New Orleans second line parade, parasols and white handkerchiefs waving, a bass drum with a cymbal on top, shotgun houses in pastel colors, joyful crowded detail, no text",
+     "sample": true
+    },
+    {
+     "id": "mardi-gras-indians",
+     "title": "Mardi Gras Indian Rhythm",
+     "prompt": "New Orleans Black Masking Indians street rhythm, tambourines, hand drums, cowbells, Mardi Gras morning gathering, festive, 110 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 110,
+     "tags": [
+      "kind:rhythm",
+      "family:marching-street",
+      "style:mardi-gras-indians",
+      "region:usa",
+      "region:new-orleans",
+      "instrument:tambourine",
+      "instrument:hand-drums",
+      "mood:festive",
+      "meter:4-4"
+     ],
+     "cover": "Close-up of intricate hand-beaded patches on a Black Masking Indian suit, sequins and rhinestones forming a sunburst and feathers, vivid turquoise, gold and red, tiny glass beads catching light, no text",
+     "sample": false
+    }
+   ]
+  },
+  {
+   "name": "Orchestral & Theatre",
+   "slug": "orchestral-theatre",
+   "description": "Timpani thunder, snare ostinatos and the pit band: percussion for the concert hall, the stage and the screen.",
+   "cover": "Steel engraving of an opera house orchestra pit seen from the balcony, gleaming timpani and music stands, gilded tiers curving around, fine parallel lines and crisp detail on cream paper, no text",
+   "songs": [
+    {
+     "id": "timpani-rolls",
+     "title": "Timpani Rolls",
+     "prompt": "orchestral timpani, four copper kettle drums, thunderous rolls with crescendos, tuned fourths and fifths, accented strokes, grand concert hall reverb, symphonic drama, 80 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 80,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:timpani-rolls",
+      "region:europe",
+      "instrument:timpani",
+      "instrument:bass-drum",
+      "mood:dramatic",
+      "meter:4-4"
+     ],
+     "cover": "Chiaroscuro oil painting of four copper timpani gleaming in a dark concert hall, soft mallets resting on one drumhead, warm golden reflections in the bowls, deep brown shadows, no text",
+     "sample": false
+    },
+    {
+     "id": "bolero-snare",
+     "title": "Boléro Snare Ostinato",
+     "prompt": "orchestral snare drum ostinato in three-four, the Boléro rhythm repeated without change, starting pianissimo and slowly building, concert hall, percussion only, 72 bpm, 3/4 time, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 72,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:bolero-snare",
+      "region:france",
+      "instrument:snare-drum",
+      "mood:building",
+      "meter:3-4"
+     ],
+     "cover": "Minimalist Swiss-style poster of a single snare drum against a deep red ground, geometric shadow bars repeating in a three-beat rhythm, flat cream and black shapes, crisp grid, no text",
+     "sample": true
+    },
+    {
+     "id": "percussion-ensemble",
+     "title": "Contemporary Percussion Ensemble",
+     "prompt": "contemporary classical percussion ensemble, bass drums, tam-tam, woodblocks, temple blocks, bongos, siren swells, interlocking textures, modernist concert, 100 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 100,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:percussion-ensemble",
+      "region:worldwide",
+      "instrument:gong",
+      "instrument:woodblock",
+      "instrument:bass-drum",
+      "mood:experimental",
+      "meter:4-4"
+     ],
+     "cover": "Constructivist collage of drum, gong and woodblock shapes, circles and diagonal bars in primary red, yellow and black, cut paper and printed fragments on cream board, no text",
+     "sample": false
+    },
+    {
+     "id": "minimalist-clapping",
+     "title": "Minimalist Clapping Phase",
+     "prompt": "minimalist phasing piece for hand clapping, two clappers on a twelve-pulse pattern, one part shifting by one beat at a time, dry recital hall, no instruments, 170 bpm, 12/8 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 170,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:minimalist-clapping",
+      "region:usa",
+      "instrument:hand-claps",
+      "mood:hypnotic",
+      "meter:12-8"
+     ],
+     "cover": "Black and white double exposure photograph of two pairs of hands clapping against black, one slightly offset from the other, crisp edges and soft ghost images, fine grain, no text",
+     "sample": false
+    },
+    {
+     "id": "broadway-pit",
+     "title": "Broadway Pit Drums",
+     "prompt": "Broadway pit drum kit, show tune two-beat and swing, rimshot stings, cymbal swells, timpani hits, kicks for the dancers, theatrical, percussion only, 120 bpm, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 120,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:broadway-pit",
+      "region:usa",
+      "region:new-york",
+      "instrument:drum-kit",
+      "instrument:glockenspiel",
+      "mood:showy",
+      "meter:4-4"
+     ],
+     "cover": "Vintage color photograph of glowing Broadway marquee bulbs reflected on a wet street at night, no letters visible, warm yellow and red, rain streaks and taxi lights, no text",
+     "sample": false
+    },
+    {
+     "id": "circus-drums",
+     "title": "Circus Drums",
+     "prompt": "circus band drums, galloping snare, bass drum and crash cymbal on the downbeat, drum roll before the stunt and a cymbal crash, big top atmosphere, 160 bpm, 2/4 time, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 160,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:circus-drums",
+      "region:worldwide",
+      "instrument:snare-drum",
+      "instrument:bass-drum",
+      "instrument:cymbals",
+      "mood:playful",
+      "meter:2-4"
+     ],
+     "cover": "Vintage lithograph-style circus poster illustration of a striped big top and a drummer in a red jacket with a bass drum and cymbal, faded reds and creams, stone lithograph texture, no text",
+     "sample": false
+    },
+    {
+     "id": "burlesque",
+     "title": "Burlesque Bump and Grind",
+     "prompt": "burlesque drumming, slow strip-tease bump and grind, accented bass drum and rimshot on each hip move, tom swells, cymbal chokes, smoky theatre, 90 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:burlesque",
+      "region:usa",
+      "instrument:drum-kit",
+      "mood:sultry",
+      "meter:4-4"
+     ],
+     "cover": "Art deco illustration of a feather fan silhouette in a spotlight beside a drum kit's bass drum, black and rose gold, geometric rays and stylized curves, metallic ink sheen, no text",
+     "sample": false
+    },
+    {
+     "id": "epic-trailer",
+     "title": "Epic Trailer Percussion",
+     "prompt": "epic film trailer percussion, huge ensemble taiko and bass drums, orchestral toms, anvil strikes, rising hits and impacts, cinematic stadium reverb, 90 bpm, percussion only, no melody, no bass, no vocals, instrumental",
+     "duration": 40,
+     "lyrics": "[instrumental]",
+     "bpm": 90,
+     "tags": [
+      "kind:rhythm",
+      "family:orchestral-theatre",
+      "style:epic-trailer",
+      "region:worldwide",
+      "instrument:taiko",
+      "instrument:orchestral-percussion",
+      "mood:epic",
+      "meter:4-4"
+     ],
+     "cover": "Cinematic matte painting of a fortress on a cliff under storm clouds split by lightning, huge drums glowing on the battlements, steel blue and fiery orange, painterly epic scale, no text",
+     "sample": true
+    }
+   ]
+  }
+ ]
+}

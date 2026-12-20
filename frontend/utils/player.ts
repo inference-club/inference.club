@@ -16,7 +16,20 @@ export interface PlayerTrack {
   visibility?: string | null
   /** Detail-page link target; lets the player bar jump to the request. */
   requestId: string
+  /** Music-library labels (`facet:value`), shown in now-playing. */
+  tags?: string[]
+  bpm?: number | null
 }
+
+/** Where a queue came from ("Afro Cuban", an album), shown as
+ * "Playing from …" and linked back to. */
+export interface PlayContext {
+  label: string
+  to?: string
+}
+
+/** A song's page in the music library. */
+export const trackPath = (requestId: string | number) => `/dashboard/music/track/${requestId}`
 
 export function trackFromRequest(r: InferenceRequest): PlayerTrack | null {
   if (r.inference_type !== 'MUSIC' || !r.output_audio_url) return null
@@ -31,6 +44,8 @@ export function trackFromRequest(r: InferenceRequest): PlayerTrack | null {
     coverUrl: r.cover_image_url ?? null,
     owner: r.github_login || r.owner || null,
     visibility: r.visibility ?? null,
+    tags: r.tags ?? [],
+    bpm: r.bpm ?? null,
   }
 }
 

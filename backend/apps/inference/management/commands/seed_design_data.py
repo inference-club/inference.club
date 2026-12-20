@@ -210,6 +210,7 @@ class Command(BaseCommand):
         requests = self._seed_requests(user, provider, models)
         self._seed_curation(user, requests)
         self._seed_endless(user, provider, requests)
+        self._seed_music_library(user, provider, models)
         self._seed_artifact(user)
         self._seed_reimagining(user)
         self._print_verification(user)
@@ -1182,6 +1183,146 @@ class Command(BaseCommand):
         self.stdout.write(
             "Collections 'design-fixtures' / 'design-mixtape' / "
             "'design-video-playlist' + stars/bookmarks ready"
+        )
+
+    # --- music library: tagged tracks, two albums, one playlist ----------------
+
+    # (token, title, prompt, bpm, hue, tags). Short sine tones stand in for
+    # the audio; the tags follow the rhythm-atlas contract (music_tags.py).
+    MUSIC_LIBRARY = (
+        ("design-rhythm-guaguanco", "Rumba guaguancó",
+         "afro-cuban rumba guaguancó, three congas in conversation, palito sticks, clave 3-2, call and response",
+         100, 0.03,
+         ["kind:rhythm", "family:afro-cuban", "style:rumba-guaguanco", "region:cuba",
+          "instrument:congas", "instrument:claves", "meter:4-4", "mood:earthy"]),
+        ("design-rhythm-son-clave", "Son clave",
+         "cuban son groove, bongó martillo, tumbao bass on congas, son clave 2-3, maracas",
+         96, 0.08,
+         ["kind:rhythm", "family:afro-cuban", "style:son", "region:cuba",
+          "instrument:bongos", "instrument:congas", "instrument:claves", "meter:4-4", "mood:warm"]),
+        ("design-rhythm-bembe", "Bembé 6/8",
+         "afro-cuban bembé in 6/8, iron bell pattern, shekere, low drum improvising, ceremonial",
+         112, 0.12,
+         ["kind:rhythm", "family:afro-cuban", "style:bembe", "region:cuba",
+          "instrument:bell", "instrument:shekere", "meter:6-8", "mood:hypnotic"]),
+        ("design-rhythm-mozambique", "Mozambique",
+         "mozambique rhythm, cowbells and congas, driving street-party energy, timbales fills",
+         120, 0.16,
+         ["kind:rhythm", "family:afro-cuban", "style:mozambique", "region:cuba",
+          "instrument:congas", "instrument:cowbell", "instrument:timbales", "meter:4-4", "mood:festive"]),
+        ("design-rhythm-kuku", "Kuku",
+         "west african kuku, djembe ensemble with dundun, sangban and kenkeni, joyful harvest dance",
+         128, 0.30,
+         ["kind:rhythm", "family:west-african", "style:kuku", "region:guinea",
+          "instrument:djembe", "instrument:dundun", "meter:4-4", "mood:joyful"]),
+        ("design-rhythm-kpanlogo", "Kpanlogo",
+         "ga kpanlogo from ghana, kpanlogo drums and gankogui bell, castanet, laid-back highlife swing",
+         104, 0.36,
+         ["kind:rhythm", "family:west-african", "style:kpanlogo", "region:ghana",
+          "instrument:congas", "instrument:bell", "meter:4-4", "mood:laid-back"]),
+        ("design-rhythm-sunguru-bale", "Sunguru bani",
+         "sunguru bani in 12/8, djembe lead calls, dundun melodies, swinging triplet feel",
+         126, 0.42,
+         ["kind:rhythm", "family:west-african", "style:sunguru-bani", "region:mali",
+          "instrument:djembe", "instrument:dundun", "meter:12-8", "mood:hypnotic"]),
+        ("design-rhythm-matsuri", "Matsuri taiko",
+         "japanese matsuri taiko, o-daiko pulse, shime-daiko ostinato, kakegoe shouts, festival",
+         140, 0.62,
+         ["kind:rhythm", "family:japanese", "style:matsuri-bayashi", "region:japan",
+          "instrument:taiko", "meter:4-4", "mood:festive"]),
+    )
+
+    def _seed_music_library(self, user, provider, models):
+        tracks = []
+        for i, (token, title, prompt, bpm, hue, tags) in enumerate(self.MUSIC_LIBRARY):
+            cover = self._upsert_request(
+                user, provider, f"{token}-cover",
+                inference_type="IMAGE",
+                model_name=models["image"].name,
+                # cover_for keeps the art out of every list (see covers.py).
+                payload={"model": models["image"].name, "prompt": f"album art: {title}",
+                         "size": "512x512", "cover_for": None},
+                results={}, image_count=1, title=f"{title} (cover)",
+            )
+            (cover_asset,) = self._ensure_assets(
+                cover, MediaAsset.OUTPUT_IMAGE,
+                [("cover.png", make_png(hue), "image/png", None, None)],
+            )
+            cover.results = {"image_asset_ids": [cover_asset.id], "count": 1}
+            cover.save(update_fields=["results", "modified_on"])
+
+            seconds = 2.0
+            song = self._upsert_request(
+                user, provider, token,
+                inference_type="MUSIC",
+                model_name=models["music"].name,
+                payload={
+                    "model": models["music"].name, "prompt": prompt, "lyrics": "",
+                    "title": title, "tags": tags, "audio_duration": 40,
+                    "inference_steps": 8, "guidance_scale": 7.0, "seed": 1000 + i,
+                    "use_random_seed": False, "audio_format": "wav", "bpm": bpm,
+                    "key_scale": "",
+                },
+                results={}, latency_ms=21000 + 500 * i, audio_seconds=seconds,
+                title=title, tags=tags, cover_request=cover,
+            )
+            (asset,) = self._ensure_assets(
+                song, MediaAsset.OUTPUT_AUDIO,
+                [("song.wav", make_wav(seconds=seconds, freq=220.0 + 30 * i), "audio/wav", seconds, None)],
+            )
+            song.results = {"audio_asset_id": asset.id, "content_type": "audio/wav",
+                            "characters": len(prompt)}
+            song.save(update_fields=["results", "modified_on"])
+            # Point the art at its song without re-firing the cover signal.
+            InferenceRequest.objects.filter(id=cover.id).update(
+                payload={**cover.payload, "cover_for": song.id}
+            )
+            tracks.append(song)
+
+        # Fixed, older timestamps: deterministic order, and the newest-first
+        # request lists (whose first row the e2e routes resolve) keep leading
+        # with the per-modality fixtures above.
+        base = timezone.make_aware(timezone.datetime(2025, 1, 1, 12, 0))
+        for i, song in enumerate(tracks):
+            InferenceRequest.objects.filter(id__in=[song.id, song.cover_request_id]).update(
+                created_on=base + timezone.timedelta(minutes=i)
+            )
+
+        by_title = {t.title: t for t in tracks}
+        sets = (
+            ("design-album-cuba", "Rhythms of Cuba", Collection.KIND_ALBUM,
+             "Afro-Cuban rhythms from the rhythm atlas: rumba, son, bembé and mozambique.",
+             ["Rumba guaguancó", "Son clave", "Bembé 6/8", "Mozambique"]),
+            ("design-album-west-africa", "West African drums", Collection.KIND_ALBUM,
+             "Djembe and dundun ensembles from Guinea, Ghana and Mali.",
+             ["Kuku", "Kpanlogo", "Sunguru bani"]),
+            ("design-playlist-late-night", "Late-night grooves", Collection.KIND_PLAYLIST,
+             "Hand-picked: the hypnotic ones.",
+             ["Sunguru bani", "Bembé 6/8", "Matsuri taiko", "Kpanlogo"]),
+        )
+        for slug, name, kind, description, titles in sets:
+            col, _ = Collection.objects.update_or_create(
+                user=user, slug=slug,
+                defaults={"name": name, "kind": kind, "description": description,
+                          "visibility": "PUBLIC",
+                          "cover_request": by_title[titles[0]].cover_request},
+            )
+            CollectionItem.objects.filter(collection=col).exclude(
+                request__in=[by_title[t] for t in titles]
+            ).delete()
+            for position, t in enumerate(titles):
+                CollectionItem.objects.update_or_create(
+                    collection=col, request=by_title[t], defaults={"position": position},
+                )
+        # The older seeded mixtape is a hand-made playlist too.
+        Collection.objects.filter(user=user, slug="design-mixtape").update(
+            kind=Collection.KIND_PLAYLIST
+        )
+        Star.objects.get_or_create(user=user, request=by_title["Rumba guaguancó"])
+        by_title["Rumba guaguancó"].recount_stars()
+        self.stdout.write(
+            f"Music library: {len(tracks)} tagged tracks, albums 'Rhythms of Cuba' / "
+            "'West African drums', playlist 'Late-night grooves'"
         )
 
     # --- verification --------------------------------------------------------------

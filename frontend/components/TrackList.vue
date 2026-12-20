@@ -8,8 +8,9 @@
 import { computed, ref } from 'vue'
 import { Music, Play, Pause, Cpu, ImagePlus, AlertCircle, Loader2 } from 'lucide-vue-next'
 import type { InferenceRequest } from '@/types'
-import type { PlayerTrack } from '@/utils/player'
-import { formatTrackTime } from '@/utils/player'
+import type { PlayContext, PlayerTrack } from '@/utils/player'
+import { formatTrackTime, trackPath } from '@/utils/player'
+import { facetDot, headlineTags, splitTag, tagLabel, tagPath } from '@/utils/musicTags'
 import { usePlayerStore } from '@/stores/player'
 
 const props = withDefaults(
@@ -21,8 +22,19 @@ const props = withDefaults(
      * get star/bookmark quick actions + the overflow menu (rows without one,
      * e.g. a client-side recently-played strip, just omit them). */
     requests?: InferenceRequest[]
+    /** Show each track's headline tags (style / family) as links. */
+    showTags?: boolean
+    /** Hide the owner line (your own library: it is always you). */
+    hideOwner?: boolean
+    /** Where this list's queue comes from, for "Playing from …". */
+    context?: PlayContext | null
+    /** Row numbers start here (paged lists). */
+    startIndex?: number
   }>(),
-  { single: false, requests: undefined },
+  {
+    single: false, requests: undefined, showTags: false, hideOwner: false,
+    context: null, startIndex: 0,
+  },
 )
 
 const player = usePlayerStore()
@@ -46,7 +58,7 @@ const playRow = (i: number) => {
     return
   }
   if (props.single) player.playTrack(tr)
-  else player.playQueue(props.tracks, i)
+  else player.playQueue(props.tracks, i, { context: props.context })
 }
 
 // Single cover-art dialog instance, retargeted per row when the owner clicks an
@@ -90,7 +102,7 @@ const openCover = (tr: PlayerTrack) => {
         <template v-else>
           <span
             class="text-sm tabular-nums text-muted-foreground group-hover:hidden"
-          >{{ i + 1 }}</span>
+          >{{ startIndex + i + 1 }}</span>
           <Play class="hidden size-4 group-hover:block" />
         </template>
       </div>
@@ -123,7 +135,7 @@ const openCover = (tr: PlayerTrack) => {
       <!-- Title + owner / GPU -->
       <div class="min-w-0 flex-1">
         <NuxtLink
-          :to="`/dashboard/inference/requests/${tr.requestId}`"
+          :to="trackPath(tr.requestId)"
           class="block text-sm hover:underline"
           :class="isCurrent(tr.id) ? 'font-medium text-primary' : ''"
           :title="tr.title"
@@ -131,11 +143,26 @@ const openCover = (tr: PlayerTrack) => {
         >
           <MarqueeText :text="tr.title" />
         </NuxtLink>
-        <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <div class="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           <!-- Phones: duration lives here; the row has no room for its own column. -->
           <span class="shrink-0 tabular-nums sm:hidden">{{ formatTrackTime(tr.duration) }}</span>
           <span v-if="isFailed(tr.id)" class="truncate text-destructive">{{ t('player.loadFailed') }}</span>
-          <span v-else-if="tr.owner" class="truncate">{{ tr.owner }}</span>
+          <template v-else>
+            <span v-if="tr.owner && !hideOwner" class="truncate">{{ tr.owner }}</span>
+            <template v-if="showTags">
+              <NuxtLink
+                v-for="(tag, ti) in headlineTags(tr.tags)"
+                :key="tag"
+                :to="tagPath(tag)"
+                class="min-w-0 shrink items-center gap-1 truncate hover:text-foreground hover:underline"
+                :class="ti === 0 ? 'flex' : 'hidden sm:flex'"
+                @click.stop
+              >
+                <span class="size-1.5 shrink-0 rounded-full" :class="facetDot(splitTag(tag).facet)" aria-hidden="true" />
+                <span class="truncate">{{ tagLabel(tag) }}</span>
+              </NuxtLink>
+            </template>
+          </template>
           <span
             v-if="requestFor(tr)?.gpu_label"
             class="hidden shrink-0 items-center gap-1 rounded border px-1.5 py-px text-[10px] leading-none sm:inline-flex"
@@ -151,6 +178,10 @@ const openCover = (tr: PlayerTrack) => {
         v-if="requestFor(tr)"
         :request="requestFor(tr)!"
       />
+      <span
+        v-if="showTags"
+        class="hidden w-16 shrink-0 text-right text-xs tabular-nums text-muted-foreground md:inline"
+      >{{ tr.bpm ? t('music.bpm', { n: tr.bpm }) : '' }}</span>
       <span class="hidden shrink-0 text-xs tabular-nums text-muted-foreground sm:inline">
         {{ formatTrackTime(tr.duration) }}
       </span>

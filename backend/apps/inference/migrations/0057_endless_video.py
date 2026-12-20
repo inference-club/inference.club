@@ -8,7 +8,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('inference', '0055_reimagining'),
+        ('inference', '0056_music_tags_collection_kind'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 

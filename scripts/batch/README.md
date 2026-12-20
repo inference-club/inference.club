@@ -16,6 +16,25 @@ scripts/batch/run.py run first-night --instance homelab --only "Tiny Workers,Nig
 scripts/batch/run.py status first-night --instance homelab
 ```
 
+- `rhythm-atlas.json`: 178 percussion-only rhythms of the world (40 s each)
+  in 18 families, from jazz ride cymbals to Polynesian log drums.
+- `style-atlas.json`: 139 instrumental music styles (90 s each) in 18
+  families, from ragtime to dark ambient.
+
+Both are libraries for learning the vocabulary. Each entry is titled with the
+plain name of the rhythm or style, and a curated few are marked `sample`:
+
+```bash
+scripts/batch/run.py plan rhythm-atlas -I homelab --sample           # 36 rhythms, one or two per family
+scripts/batch/run.py run  rhythm-atlas -I homelab --sample --limit 4 # a quick test: 4 songs
+scripts/batch/run.py run  style-atlas  -I homelab --only "Brazil"
+```
+
+- `--sample` keeps only entries marked `"sample": true` (with their covers,
+  and the album cover of any album that still has a song).
+- `--limit N` keeps at most N songs, in manifest order, after `--sample` and
+  `--only`. Pictures, edits, videos and narrations are not counted or cut.
+
 ## How it stays safe to rerun
 
 - Every picture, cover and song is submitted with `async: true` and an
@@ -52,6 +71,21 @@ scripts/batch/run.py status first-night --instance homelab
 
 Ids must be unique across the manifest; they are what the state file tracks.
 
+Optional fields:
+
+- On an album: `cover` (an image prompt). The picture is made first and set
+  as the album collection's cover once the collection exists. `slug` names
+  it in the state file (`album-<slug>-cover`); `description` becomes the
+  collection's description.
+- On a song: `bpm` (integer; sent as the API's `bpm`, which ACE-Step uses as
+  a tempo hint), `tags` (an array of `facet:value` strings, sent as `tags`;
+  a server that does not know the field ignores it) and `sample` (true or
+  false, for `--sample`). The song's `title` is always sent.
+
+The atlases tag every song with `kind`, `family` (the album slug), `style`,
+`region`, `instrument`, `mood` and `meter`, lowercase and kebab-case, for
+example `region:cuba`, `instrument:congas`, `meter:6-8`.
+
 ## Short films
 
 A manifest can also hold picture-to-video work:
@@ -72,3 +106,8 @@ host, seed, frame size and count, file size, prompt.
 scripts/batch/run.py run short-films -I homelab
 scripts/batch/collect.py short-films -I homelab --out ~/some/folder --watch
 ```
+
+`"image_upsample": false` at the top of a manifest sends every picture and
+cover with `upsample: false`, so the image model paints the prompt as written.
+Use it when the prompts are already detailed, or when the language model the
+upsampler borrows is parked (each picture otherwise waits out a long timeout).

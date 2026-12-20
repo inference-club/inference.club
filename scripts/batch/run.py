@@ -23,7 +23,10 @@ What `run` does, repeatedly, until nothing is left:
   4. narrates the articles one at a time (they share one voice model)
 
 `--only` takes kinds (images, edits, music, narrations), collection or album
-names, or item ids, comma-separated.
+names, or item ids, comma-separated. `--sample` keeps only entries marked
+`"sample": true`; `--limit N` keeps the first N songs after the other filters.
+An album's own `cover` prompt becomes its collection's cover. A song's `bpm`
+and `tags` ride along in the music request.
 
 Deployments are the CLI's saved instances (ic.py instance add ...). State is
 kept in ~/.config/inference-club/batches/. Standard library only.
@@ -36,6 +39,7 @@ import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 
@@ -84,7 +88,7 @@ class Club:
                     time.sleep(wait)
                     continue
                 raise RuntimeError(f"{method} {path} -> {e.code}: {detail!r}") from None
-            except (urllib.error.URLError, TimeoutError) as e:
+            except OSError as e:  # URLError, timeouts, and resets while the server restarts
                 if attempt < 3:
                     time.sleep(10)
                     continue
@@ -111,9 +115,15 @@ def flatten(m):
         for i in col["images"]:
             out.append({**i, "kind": "image", "group": col["name"], "about": col.get("description", "")})
     for alb in m.get("albums", []):
+        if alb.get("cover"):  # the album's own picture, set as its collection's cover
+            out.append({"id": f"album-{alb.get('slug') or slug_id(alb['name'])}-cover", "kind": "cover",
+                        "group": alb["name"], "album_cover": True, "title": f"{alb['name']} (album cover)",
+                        "prompt": alb["cover"], "size": "1024x1024",
+                        "sample": any(s.get("sample") for s in alb["songs"])})
         for s in alb["songs"]:
             out.append({"id": f"{s['id']}-cover", "kind": "cover", "group": alb["name"],
-                        "title": f"{s['title']} (cover)", "prompt": s["cover"], "size": "1024x1024"})
+                        "title": f"{s['title']} (cover)", "prompt": s["cover"], "size": "1024x1024",
+                        **({"sample": s["sample"]} if "sample" in s else {})})
             out.append({**s, "kind": "song", "group": alb["name"], "about": alb.get("description", "")})
     eds = m.get("edits") or {}
     for e in eds.get("items", []):
@@ -166,20 +176,56 @@ KIND_WORDS = {"images": {"image"}, "edits": {"edit"}, "music": {"song", "cover"}
               "videos": {"video"}}
 
 
+def with_needs(keep, items):
+    """A song needs its cover, and an edit or video its source picture."""
+    ids = {i["id"] for i in keep}
+    for i in list(keep):
+        if i["kind"] == "song":
+            need = i.get("cover_of") or f"{i['id']}-cover"
+        else:
+            need = i.get("source") if i["kind"] in ("edit", "video") else None
+        if need and need not in ids:
+            dep = next((x for x in items if x["id"] == need), None)
+            if dep is not None:
+                keep.insert(0, dep)
+                ids.add(need)
+    return keep
+
+
 def wanted(items, only):
     if not only:
         return items
     picks = {s.strip().lower() for s in only.split(",") if s.strip()}
     kinds = set().union(*(KIND_WORDS[p] for p in picks if p in KIND_WORDS)) if picks & KIND_WORDS.keys() else set()
     keep = [i for i in items if i["kind"] in kinds or i["group"].lower() in picks or i["id"].lower() in picks]
-    # A song needs its cover, and an edit its source picture.
-    ids = {i["id"] for i in keep}
-    for i in list(keep):
-        need = f"{i['id']}-cover" if i["kind"] == "song" else i.get("source") if i["kind"] in ("edit", "video") else None
-        if need and need not in ids:
-            keep.insert(0, next(x for x in items if x["id"] == need))
-            ids.add(need)
-    return keep
+    return with_needs(keep, items)
+
+
+def sampled(items):
+    """`--sample`: only entries marked `"sample": true` (and what they need)."""
+    return with_needs([i for i in items if i.get("sample") is True], items)
+
+
+def limited(items, n):
+    """`--limit N`: the first N songs (in manifest order) and what they need;
+    album covers only for albums that still have a song. Other kinds are kept."""
+    all_songs = [i["id"] for i in items if i["kind"] == "song"]
+    keep_songs = set(all_songs[:n])
+    song_covers = {f"{s}-cover" for s in all_songs}
+    groups = {i["group"] for i in items if i["id"] in keep_songs}
+    out = []
+    for i in items:
+        if i["kind"] == "song":
+            ok = i["id"] in keep_songs
+        elif i.get("album_cover"):
+            ok = i["group"] in groups
+        elif i["id"] in song_covers:  # a song's own cover goes with its song
+            ok = i["id"][: -len("-cover")] in keep_songs
+        else:
+            ok = True
+        if ok:
+            out.append(i)
+    return with_needs(out, items)
 
 
 class State:
@@ -246,9 +292,15 @@ def submit(m, club, state, item):
         path, body = "/v1/music/generations", {
             "model": m["music_model"], "prompt": item["prompt"], "lyrics": item.get("lyrics") or "[instrumental]",
             "audio_duration": item["duration"], "title": item["title"], **common}
+        if isinstance(item.get("bpm"), int):  # ACE-Step takes a tempo hint
+            body["bpm"] = item["bpm"]
+        if item.get("tags"):  # facet:value strings; a server that doesn't know them ignores them
+            body["tags"] = list(item["tags"])
     else:
         path, body = "/v1/images/generations", {
             "model": m["image_model"], "prompt": item["prompt"], "size": item.get("size", "1024x1024"), **common}
+        if "image_upsample" in m:  # false = paint the prompt as written (no LLM rewrite)
+            body["upsample"] = bool(m["image_upsample"])
     r = club.call("POST", path, body, headers={"Idempotency-Key": key})
     job = r.get("job_id") or r.get("id") or r.get("request_id")
     if not job:
@@ -301,15 +353,55 @@ def run_edit(m, club, state, item):
     state.set(item["id"], status="done", request=rid, url=r["data"][0]["url"])
 
 
+def list_collections(club):
+    """All of the caller's collections. Today the endpoint returns a plain
+    list; if it is ever paginated (DRF {"results", "next"}), follow `next`."""
+    page, out, seen = club.call("GET", "/api/inference/collections/"), [], set()
+    while True:
+        if isinstance(page, list):
+            return out + page
+        out += page.get("results", [])
+        nxt = page.get("next")
+        if not nxt or nxt in seen:
+            return out
+        seen.add(nxt)
+        # The next link may name the host differently (proxy, http vs https);
+        # ask the same deployment for the same path so the key stays put.
+        u = urllib.parse.urlsplit(nxt)
+        page = club.call("GET", u.path + (f"?{u.query}" if u.query else ""))
+
+
 def describe_groups(m, club, items):
     """Give each collection its description (collections are created by the
     first request filed into them)."""
     about = {i["group"]: i.get("about") for i in items if i.get("about")}
-    cols = club.call("GET", "/api/inference/collections/")
-    cols = cols if isinstance(cols, list) else cols.get("results", [])
-    for c in cols:
+    for c in list_collections(club):
         if c["name"] in about and not c.get("description"):
             club.call("PATCH", f"/api/inference/collections/{c['slug']}/", {"description": about[c["name"]]})
+
+
+def attach_album_covers(club, state, items):
+    """An album's own cover picture becomes its collection's cover, once the
+    picture is done and the collection exists (made by its first song)."""
+    todo = [i for i in items if i.get("album_cover") and state.get(i["id"]).get("status") == "done"
+            and not state.get(i["id"]).get("attached")
+            and any(x["kind"] == "song" and x["group"] == i["group"] and state.get(x["id"]).get("status") == "done"
+                    for x in items)]
+    if not todo:
+        return
+    slugs = {c["name"]: c["slug"] for c in list_collections(club)}
+    for i in todo:
+        slug = slugs.get(i["group"])
+        if not slug:
+            continue
+        try:
+            club.call("PATCH", f"/api/inference/collections/{slug}/",
+                      {"cover_request_id": state.get(i["id"])["request"], "kind": "album"})
+            state.set(i["id"], attached=True)
+            say(f"  cover   album {i['group']}")
+        except RuntimeError as e:
+            say(f"  FAIL    album cover {i['group']}: {str(e)[:160]}")
+            state.set(i["id"], attached="failed")
 
 
 def reuse(m, items, state, instance):
@@ -394,6 +486,7 @@ def cmd_run(m, items, club, state):
         if not described and any(st(i) == "done" for i in items):
             describe_groups(m, club, items)
             described = True
+        attach_album_covers(club, state, items)
         # 4) narrations, one at a time
         talking = next((i for i in items if i["kind"] == "narration" and st(i) == "narrating"), None)
         if talking:
@@ -454,9 +547,16 @@ def main():
     ap.add_argument("manifest", help="A manifest name in scripts/batch/ or a path.")
     ap.add_argument("--instance", "-I", required=True)
     ap.add_argument("--only", default="", help="Kinds, collection/album names or ids, comma-separated.")
+    ap.add_argument("--sample", action="store_true", help='Only entries marked "sample": true (and their covers).')
+    ap.add_argument("--limit", type=int, default=None, metavar="N",
+                    help="At most N songs in all, in manifest order, after the other filters.")
     a = ap.parse_args()
     m = load_manifest(a.manifest)
-    items = wanted(flatten(m), a.only)
+    everything = flatten(m)
+    items = sampled(everything) if a.sample else everything
+    items = wanted(items, a.only)
+    if a.limit is not None:
+        items = limited(items, a.limit)
     club, state = Club(a.instance), State(a.instance, m["name"])
     if a.command in ("pause", "resume"):  # a running `run` notices within a few seconds
         flag = state.path + ".paused"

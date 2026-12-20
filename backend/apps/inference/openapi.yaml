@@ -911,10 +911,32 @@ paths:
                     bpm: { type: integer }
                     key_scale: { type: string, example: "C Major" }
                     vocal_language: { type: string, description: "Vocal language hint. Synchronous path only (not kept for async)." }
+                    title:
+                      type: string
+                      maxLength: 160
+                      description: >-
+                        The song's name, stored on the request as soon as it is
+                        created (queued jobs too). Omit it and a title is written
+                        by an LLM when the song finishes.
+                    tags:
+                      type: array
+                      maxItems: 32
+                      items: { type: string, maxLength: 64, pattern: "^[a-z][a-z0-9_-]*:.+$" }
+                      description: >-
+                        Library labels as `facet:value` strings, for example
+                        `family:afro-cuban`, `style:rumba-guaguanco`,
+                        `instrument:congas`, `meter:6-8`. Lowercased, inner spaces
+                        become `-`, duplicates dropped; anything not shaped
+                        `facet:value` is a 400. Facets the music library shows:
+                        kind, family, style, region, instrument, mood, meter (others
+                        are kept). Never forwarded to the model. Edit later with
+                        `PATCH /api/inference/requests/{id}/` `{"tags": [...]}`.
             example:
               model: acestep-v15-turbo
               prompt: "dreamy lo-fi hip-hop with mellow piano and soft vinyl crackle"
               audio_duration: 30
+              title: "Rumba guaguancó"
+              tags: ["kind:rhythm", "family:afro-cuban", "style:rumba-guaguanco", "instrument:congas"]
               async: auto
               delivery: url
       responses:
@@ -927,6 +949,56 @@ paths:
         "429": { $ref: "#/components/responses/RateLimitedOrAtCapacity" }
         "502": { $ref: "#/components/responses/UpstreamError" }
         "503": { $ref: "#/components/responses/AsyncDisabled" }
+
+  /music/tags:
+    get:
+      tags: [Music]
+      operationId: musicTagFacets
+      summary: Count music tags by facet
+      description: |
+        How many finished songs carry each tag, grouped by facet (the
+        vocabulary of a music library). `scope=mine` (default when
+        authenticated) counts your own songs; `scope=all` counts every song
+        you may list (public, plus members-only for members). Pass `tag`
+        (repeatable; all must match) or `search` to count within a subset,
+        e.g. the styles and instruments inside `family:afro-cuban`. The same
+        `tag`/`search` filters work on the request lists.
+      security: [{ bearerAuth: [] }, {}]
+      parameters:
+        - { name: scope, in: query, schema: { type: string, enum: [mine, all] } }
+        - { name: tag, in: query, schema: { type: array, items: { type: string } }, style: form, explode: true }
+        - { name: search, in: query, schema: { type: string } }
+      responses:
+        "200":
+          description: Tag counts.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  scope: { type: string, enum: [mine, all] }
+                  selected: { type: array, items: { type: string } }
+                  total: { type: integer, description: "Songs in the (filtered) set." }
+                  total_seconds: { type: number }
+                  facets:
+                    type: object
+                    description: "facet → values, most used first. Known facets first: kind, family, style, region, instrument, mood, meter."
+                    additionalProperties:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          value: { type: string }
+                          tag: { type: string }
+                          count: { type: integer }
+              example:
+                scope: mine
+                selected: ["family:afro-cuban"]
+                total: 12
+                total_seconds: 480.0
+                facets:
+                  style: [{ value: rumba-guaguanco, tag: "style:rumba-guaguanco", count: 4 }]
+                  instrument: [{ value: congas, tag: "instrument:congas", count: 9 }]
 
   # -------------------------------------------------------------------- 3D
   /3d/generations:
@@ -3055,6 +3127,9 @@ components:
         video_url: { type: [string, "null"], description: "VIDEO / RENDER output (MP4)." }
         video: { type: [object, "null"], description: "VIDEO stats: seconds, width, height, fps, num_frames, seed." }
         cover_image_url: { type: [string, "null"] }
+        title: { type: string, description: "Display name (a song's title). Blank when unnamed." }
+        tags: { type: array, items: { type: string }, description: "Lowercase facet:value labels (music library)." }
+        bpm: { type: [integer, "null"], description: "MUSIC only: the requested tempo." }
         prompt_preview: { type: string }
         response_preview: { type: string, description: "Truncated (280 chars); use output_text for the full text." }
         output_text: { type: [string, "null"], description: "Full LLM assistant text; null for non-text jobs." }
