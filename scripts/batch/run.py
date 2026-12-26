@@ -63,9 +63,9 @@ class Club:
             sys.exit(f"No saved instance '{name}'. Add it with ic.py instance add.")
         self.base, self.key = inst["base_url"].rstrip("/"), inst["api_key"]
 
-    def call(self, method, path, body=None, *, headers=None, data=None, raw=False, timeout=600):
+    def call(self, method, path, body=None, *, headers=None, data=None, raw=False, timeout=600, tries=8):
         url = path if path.startswith("http") else self.base + path
-        for attempt in range(8):
+        for attempt in range(tries):
             req = urllib.request.Request(url, method=method)
             if url.startswith(self.base):  # the key never leaves the deployment
                 req.add_header("Authorization", f"Bearer {self.key}")
@@ -82,17 +82,17 @@ class Club:
                 return blob if raw else (json.loads(blob) if blob else {})
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300]
-                if e.code == 429 and attempt < 7:  # rate limit or a busy GPU: wait as told
+                if e.code == 429 and attempt < tries - 1:  # rate limit or a busy GPU: wait as told
                     wait = min(120, int(e.headers.get("Retry-After") or 15))
                     say(f"    busy, waiting {wait}s")
                     time.sleep(wait)
                     continue
-                if e.code in (502, 503, 504) and attempt < 5:  # the server is restarting
+                if e.code in (502, 503, 504) and attempt < min(5, tries - 1):  # the server is restarting
                     time.sleep(15)
                     continue
                 raise RuntimeError(f"{method} {path} -> {e.code}: {detail!r}") from None
             except OSError as e:  # URLError, timeouts, and resets while the server restarts
-                if attempt < 3:
+                if attempt < min(3, tries - 1):
                     time.sleep(10)
                     continue
                 raise RuntimeError(f"{method} {path} -> {e}") from None
