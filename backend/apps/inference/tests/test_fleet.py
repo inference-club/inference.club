@@ -178,3 +178,12 @@ def test_a_missed_reading_keeps_the_last_picture(client, provider):
     assert data["live"] is False
     tower = next(m for m in data["machines"] if m["id"] == "tower")
     assert tower["online"] and tower["memory"]["used_gb"] == 14
+
+
+def test_unreachable_agent_is_not_dialed_on_every_load(client, provider, monkeypatch):
+    calls = []
+    cache.delete(f"cluster_state:{provider.id}")
+    monkeypatch.setattr("apps.inference.views._fetch_cluster_state", lambda p: calls.append(p.id))
+    assert client.get(URL).json()["live"] is False
+    assert client.get(URL).json()["live"] is False
+    assert len(calls) == 1

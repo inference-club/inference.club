@@ -6,7 +6,7 @@ import { describeService, type Creation, type FleetService } from '@/composables
 import { nowPlaying } from '@/lib/fleet/now-playing'
 
 type Item = Creation & { service: FleetService }
-const props = defineProps<{ items: Item[]; online: boolean }>()
+const props = defineProps<{ items: Item[]; online: boolean; bare?: boolean }>()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const lightbox = useImageLightbox()
@@ -97,7 +97,7 @@ const openFull = () => lightbox.open(item.value?.image_url, { title: brand.value
 </script>
 
 <template>
-  <div class="min-w-0">
+  <div class="min-w-0" :class="bare ? 'bare' : ''">
     <div class="relative rounded-xl border-[5px] border-[#1b1e26] bg-[#0b0d12] shadow-md dark:border-[#363c4a]">
       <div class="relative aspect-video overflow-hidden rounded-[7px]">
         <template v-if="item">
@@ -153,7 +153,7 @@ const openFull = () => lightbox.open(item.value?.image_url, { title: brand.value
     <div class="mx-auto h-2 w-10 bg-[#1b1e26] dark:bg-[#363c4a]" />
     <div class="mx-auto h-1.5 w-20 rounded-full bg-[#1b1e26] dark:bg-[#363c4a]" />
 
-    <div v-if="item" class="mt-1.5 flex items-center gap-1">
+    <div v-if="item && !bare" class="mt-1.5 flex items-center gap-1">
       <button v-if="items.length > 1" type="button" class="tv" :aria-label="t('fleet.screen.previous')" @click="go(-1)"><ChevronLeft class="size-4" /></button>
       <NuxtLink :to="localePath(`/dashboard/inference/requests/${item.request_id}`)" class="group/c min-w-0 flex-1 text-center" :title="caption">
         <span class="block truncate text-xs font-medium group-hover/c:underline">{{ caption }}</span>
@@ -165,6 +165,8 @@ const openFull = () => lightbox.open(item.value?.image_url, { title: brand.value
 </template>
 
 <style scoped>
+/* On the map the play button has to read from far away. */
+.bare .size-12 { scale: 1.35; }
 .tv { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 9999px; color: var(--muted-foreground); }
 .tv:hover { background: var(--muted); color: var(--foreground); }
 .wave { animation: wave 0.9s ease-in-out infinite alternate; }

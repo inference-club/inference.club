@@ -30,12 +30,12 @@ const sorted = computed(() => [...props.machines].sort((a, b) =>
   || a.id.localeCompare(b.id)))
 
 // Try each column count and keep the one that shows everything largest.
-const COLUMN = 456
+const COLUMN = 440
 const GAP = 36
 const height = (m: FleetMachine) => {
-  const rows = m.services.reduce((n, s) => n + (s.state === 'parked' ? 50 : 56), 0) + m.other.length * 42 + 60
-  const tank = (m.memory.total_gb ?? 0) * 3.3 + 70
-  return 90 + (m.services.some(s => s.latest.length) ? 210 + Math.max(rows, tank) : Math.max(rows, tank + 170))
+  const parked = m.services.filter(s => s.state === 'parked').length
+  const rows = (m.services.length - parked) * 70 + (m.other.length ? 52 : 0) + (parked ? 32 + Math.ceil(parked / 4) * 60 : 0)
+  return 280 + Math.max(rows, (m.memory.total_gb ?? 0) * 2.7 + 56)
 }
 const mapBox = ref<HTMLElement | null>(null)
 const { width: mapWidth, height: mapHeight } = useElementSize(mapBox)
@@ -110,8 +110,8 @@ const showParked = (m: FleetMachine, s: FleetService) => { chosen.value = { m, s
 
     <div v-if="view === 'map'" ref="mapBox" class="h-[calc(100dvh-13.5rem)] min-h-[440px]">
     <FleetMap ref="map" :columns="columns.length" class="size-full">
-      <div v-for="(col, i) in columns" :key="i" class="flex w-[456px] shrink-0 flex-col gap-9">
-        <FleetStation v-for="m in col" :id="`machine-${key(m)}`" :key="key(m)" :machine="m" @edit="edit(m)" @focus="jump(m)" @parked="showParked(m, $event)" />
+      <div v-for="(col, i) in columns" :key="i" class="flex w-[440px] shrink-0 flex-col gap-9">
+        <FleetMapStation v-for="m in col" :id="`machine-${key(m)}`" :key="key(m)" :machine="m" @edit="edit(m)" @focus="jump(m)" @parked="showParked(m, $event)" />
       </div>
     </FleetMap>
     </div>
