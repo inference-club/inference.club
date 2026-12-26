@@ -37,6 +37,7 @@ _COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
 
 
 # How long a machine keeps its last known picture after live readings stop.
+RETRY_AFTER = 45  # seconds before dialing an unreachable agent again
 LAST_STATE_TTL = 6 * 3600
 
 
@@ -307,13 +308,17 @@ class FleetView(APIView):
             parsed = manifest.parsed if manifest is not None and manifest.is_valid else {}
             state = None
             if (parsed or {}).get("discovery") == "kubernetes":
-                state = _fetch_cluster_state(provider)
                 key = f"fleet:last-state:{provider.id}"
+                missed = f"fleet:unreachable:{provider.id}"
+                if not cache.get(missed):
+                    state = _fetch_cluster_state(provider)
                 if state:
                     cache.set(key, state, LAST_STATE_TTL)
                 else:
                     # One missed poll must not turn every machine off on the
                     # map: keep the last picture and say it isn't live.
+                    # Dialing a dead agent takes seconds, so don't on every load.
+                    cache.add(missed, True, RETRY_AFTER)
                     state, live = cache.get(key), False
             for m in build_fleet(provider, state, request):
                 m["can_control"] = bool(

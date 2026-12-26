@@ -2,11 +2,7 @@
 // One machine: its cartoon, a screen with what it made, its memory tank, and a
 // row per program. A running model's row opens its playground.
 import { ChevronRight, Paintbrush } from 'lucide-vue-next'
-import { prettyGpuModel } from '@/composables/useMachineForm'
-import {
-  OTHER_COLOR, creationsOf, describeService, gb, lookFor, machineName, type FleetMachine, type FleetService,
-} from '@/composables/useFleet'
-import { brandFor, logoSrc } from '@/lib/fleet/brands'
+import { OTHER_COLOR, gb, machineName, type FleetMachine, type FleetService } from '@/composables/useFleet'
 
 const props = defineProps<{ machine: FleetMachine }>()
 const emit = defineEmits<{ edit: []; parked: [service: FleetService]; focus: [] }>()
@@ -14,38 +10,9 @@ const { t } = useI18n()
 const Link = resolveComponent('NuxtLink')
 const localePath = useLocalePath()
 
-const m = computed(() => props.machine)
-const look = computed(() => lookFor(m.value))
-const isGpu = computed(() => m.value.memory.kind === 'gpu')
-const active = ref<string | null>(null)
+const { m, look, active, up, parked, others, layers, items, memoryLabel, rest, subtitle, rows } = useStation(() => props.machine)
 const screen = ref<{ show: (id: string) => void } | null>(null)
 
-const size = (s: FleetService) => (isGpu.value ? s.memory_gb : s.ram_gb)
-const rows = computed(() => m.value.services.map(s => ({ s, ...describeService(s), size: size(s) })))
-const up = computed(() => rows.value.filter(r => r.s.state !== 'parked'))
-const parked = computed(() => rows.value.filter(r => r.s.state === 'parked'))
-const others = computed(() => m.value.other.map((o) => {
-  const b = brandFor(o.name)
-  return { ...o, title: b?.title || o.name, logo: b ? logoSrc(b.logo) : null }
-}))
-
-const layers = computed(() => {
-  const out = up.value
-    .filter(r => r.s.state === 'running' && r.size)
-    .map(r => ({ key: r.s.name, gb: r.size!, color: r.color, label: `${r.title}: ${gb(r.size)} GB` }))
-  for (const o of others.value)
-    out.push({ key: `other:${o.name}`, gb: o.memory_gb, color: OTHER_COLOR, label: `${o.title}: ${gb(o.memory_gb)} GB` })
-  const rest = (m.value.memory.used_gb ?? 0) - out.reduce((n, l) => n + l.gb, 0)
-  if (rest > 0.4) out.push({ key: 'rest', gb: rest, color: '#5d6678', label: `${t('fleet.system')}: ${gb(rest)} GB` })
-  return out
-})
-const items = computed(() => creationsOf(m.value))
-const memoryLabel = computed(() =>
-  t(isGpu.value ? (m.value.gpu?.unified ? 'fleet.sharedMemory' : 'fleet.gpuMemory') : 'fleet.ram'))
-const rest = computed(() => (m.value.online ? layers.value.find(l => l.key === 'rest') : undefined))
-
-const subtitle = computed(() =>
-  look.value.caption || (m.value.gpu ? prettyGpuModel(m.value.gpu.model) : t('fleet.cpuOnly')))
 const stateLabel = (s: FleetService) =>
   s.state === 'running' ? t(`fleet.type.${s.type || 'other'}`) : t(`fleet.state.${s.state}`)
 const preview = (s: FleetService) => {
@@ -67,13 +34,13 @@ const preview = (s: FleetService) => {
         </span>
         <span class="block truncate text-xs text-muted-foreground @[400px]:text-sm">{{ subtitle }}</span>
       </button>
-      <p v-if="m.online && m.memory.total_gb" class="shrink-0 text-right">
+      <p v-if="m.online && m.memory.free_gb !== null" class="shrink-0 text-right">
         <span class="block text-xl font-bold leading-tight tabular-nums @[400px]:text-2xl">{{ gb(m.memory.free_gb) }} GB</span>
         <span class="block text-xs text-muted-foreground">
           {{ t(m.memory.measured ? 'fleet.freeOf' : 'fleet.aboutFreeOf', { total: gb(m.memory.total_gb) }) }}
         </span>
       </p>
-      <p v-else class="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">{{ t('fleet.off') }}</p>
+      <p v-else-if="!m.online" class="shrink-0 rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">{{ t('fleet.off') }}</p>
       <button type="button" class="-mr-1 -mt-1 grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground" :aria-label="t('fleet.edit.open', { name: machineName(m) })" @click="emit('edit')">
         <Paintbrush class="size-4" />
       </button>

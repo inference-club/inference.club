@@ -15,6 +15,7 @@ const dragging = ref(false)
 const MIN = 0.2
 const MAX = 2.2
 const PAD = 20
+const FOOT = 60 // clear of the zoom buttons
 
 const clamp = (v: number, a: number, b: number) => Math.min(Math.max(v, a), b)
 // Always keep a good piece of the world in the frame.
@@ -41,8 +42,8 @@ function fit() {
   const f = frame.value
   const w = world.value
   if (!f || !w || !w.offsetWidth) return
-  const nk = clamp(Math.min((f.clientWidth - PAD * 2) / w.offsetWidth, (f.clientHeight - PAD * 2) / w.offsetHeight), MIN, 1)
-  settle((f.clientWidth - w.offsetWidth * nk) / 2, (f.clientHeight - w.offsetHeight * nk) / 2, nk)
+  const nk = clamp(Math.min((f.clientWidth - PAD * 2) / w.offsetWidth, (f.clientHeight - PAD - FOOT) / w.offsetHeight), MIN, 1)
+  settle((f.clientWidth - w.offsetWidth * nk) / 2, (f.clientHeight + PAD - FOOT - w.offsetHeight * nk) / 2, nk)
 }
 const reset = () => { touched = false; glide(fit) }
 const step = (factor: number) => {
