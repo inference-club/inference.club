@@ -60,7 +60,7 @@ onBeforeUnmount(() => el.value?.pause())
       :aria-label="`${playing ? t('request.pause') : t('request.play')}: ${title}`"
       @click="toggle"
     >
-      <img v-if="cover" :src="cover" alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
+      <img v-if="cover" :src="thumb(cover, 640)" alt="" loading="lazy" class="absolute inset-0 size-full object-cover" />
       <span class="absolute inset-0 flex items-center justify-center bg-black/35 text-white transition-colors group-hover:bg-black/50">
         <Pause v-if="playing" class="size-5" />
         <Play v-else class="size-5 translate-x-px" />

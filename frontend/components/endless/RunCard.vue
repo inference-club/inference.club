@@ -21,7 +21,7 @@ const live = computed(() => endlessIsActive(props.run))
   >
     <!-- Phones: a compact row (thumbnail left), so a screen holds several runs. -->
     <div class="relative aspect-video w-36 shrink-0 overflow-hidden bg-muted sm:w-auto">
-      <img v-if="run.cover_url" :src="run.cover_url" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
+      <img v-if="run.cover_url" :src="thumb(run.cover_url, 640)" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" loading="lazy">
       <div v-else class="flex h-full items-center justify-center bg-gradient-to-br from-muted via-muted to-primary/10">
         <Loader2 v-if="live" class="size-6 animate-spin text-muted-foreground" />
         <InfinityIcon v-else class="size-7 text-muted-foreground" />

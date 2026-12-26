@@ -53,7 +53,7 @@ const gridCols = computed(() =>
           <img
             v-for="(url, i) in inputs"
             :key="`in-${i}`"
-            :src="url"
+            :src="thumb(url, compact ? 160 : 640)"
             class="cursor-zoom-in rounded-lg border object-cover opacity-90 transition-opacity hover:opacity-100"
             :class="compact ? 'size-16' : 'max-h-40 w-auto'"
             loading="lazy"
@@ -75,7 +75,7 @@ const gridCols = computed(() =>
           <img
             v-for="(url, i) in (compact ? outputs.slice(0, 4) : outputs)"
             :key="`out-${i}`"
-            :src="url"
+            :src="compact ? thumb(url, 640) : url"
             class="cursor-zoom-in rounded-lg border transition-opacity hover:opacity-90"
             :class="compact ? 'h-full max-h-80 min-h-32 w-full object-cover' : 'max-h-[75vh] w-auto object-contain'"
             loading="lazy"

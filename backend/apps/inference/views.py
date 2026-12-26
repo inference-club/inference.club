@@ -3718,6 +3718,13 @@ def serve_media_asset(request, asset):
     if not asset.is_visible_to(request.user):
         raise PermissionDenied("Not your asset.")
 
+    # ?w=320 asks for a preview no wider than that instead of the original.
+    from .thumbs import can_thumb, pick_width, thumb_response
+
+    width = pick_width(request.GET.get("w"))
+    if width is not None and can_thumb(asset):
+        return thumb_response(request, asset, width)
+
     world_public = asset.is_world_public
     # Where the bytes physically live today (V0/V1 leave kind-based bucket
     # routing untouched — see PRD 17 §4.3; the physical move is later work).
@@ -3753,3 +3760,23 @@ class MediaAssetView(APIView):
 
     def get(self, request, ref):
         return serve_media_asset(request, _lookup_media_asset(ref))
+
+
+class MediaThumbView(APIView):
+    """``GET /api/inference/thumb/?key=<storage key>&w=<px>`` — a small preview of
+    media the browser only knows by its public-bucket URL. (Media on the gated
+    route takes ``?w=`` there instead.) The key must be a stored asset's, and
+    the asset's own audience check applies."""
+
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        from .thumbs import pick_width, thumb_response
+
+        width = pick_width(request.query_params.get("w"))
+        key = request.query_params.get("key") or ""
+        if width is None or not key:
+            raise Http404("key and w are required")
+        asset = get_object_or_404(
+            MediaAsset.objects.select_related("inference_request"), file=key)
+        return thumb_response(request, asset, width)

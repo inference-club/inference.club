@@ -21,11 +21,14 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
-// First-frame thumbnails need a <video preload="metadata"> — defer that
-// network hit until the card is near the viewport (same pattern as
-// InferenceRequestCard; <img> gets it natively via loading="lazy").
+// The fallback <video preload="metadata"> waits until the card is near the
+// viewport; <img> gets that natively via loading="lazy".
 const mediaEl = ref<HTMLElement | null>(null)
 const mediaInView = useInView(mediaEl)
+
+// A small still from the server; only if that fails does the card open the video.
+const still = computed(() => thumb(props.request.input_image_url || props.request.video_url, 640))
+const noStill = ref(false)
 
 const title = computed(() => {
   const payloadPrompt =
@@ -49,12 +52,13 @@ const to = computed(() => ({
         class="relative aspect-video w-full overflow-hidden rounded-xl border bg-black"
       >
         <img
-          v-if="request.input_image_url"
-          :src="request.input_image_url"
+          v-if="still && !noStill"
+          :src="still"
           class="size-full object-cover transition-transform group-hover:scale-[1.02]"
           loading="lazy"
           alt=""
-        />
+          @error="noStill = true"
+        >
         <video
           v-else-if="mediaInView && request.video_url"
           :src="request.video_url"

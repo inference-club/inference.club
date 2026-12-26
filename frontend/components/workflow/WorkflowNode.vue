@@ -217,7 +217,7 @@ v-for="(th, i) in otherThumbs.slice(0, 6)" :key="i" type="button"
                   :class="canOpen(th) ? 'cursor-pointer hover:ring-2 hover:ring-sky-400' : 'cursor-default'"
                   :title="canOpen(th) ? 'Click to view' : undefined"
                   @click.stop="openThumb(th)" @mousedown.stop>
-            <img v-if="th.type === 'image' && th.url" :src="th.url" class="h-full w-full object-cover" loading="lazy" alt="" >
+            <img v-if="th.type === 'image' && th.url" :src="thumb(th.url, 320)" class="h-full w-full object-cover" loading="lazy" alt="" >
             <div v-else-if="th.type === 'audio'" class="flex h-full items-center justify-center"><Music class="size-5 text-fuchsia-500" /></div>
           </button>
           <span v-if="otherThumbs.length > 6" class="self-center text-xs text-muted-foreground">+{{ otherThumbs.length - 6 }}</span>

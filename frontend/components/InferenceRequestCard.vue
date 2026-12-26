@@ -282,7 +282,7 @@ const hostLabel = computed(
         >
           <img
             v-if="track.coverUrl"
-            :src="track.coverUrl"
+            :src="thumb(track.coverUrl, 320)"
             class="size-full object-cover"
             :alt="track.title"
             loading="lazy"
@@ -356,11 +356,11 @@ const hostLabel = computed(
       <div v-if="props.request.video_url" class="relative" @click.stop>
         <video
           :src="whenInView(props.request.video_url)"
-          :poster="whenInView(props.request.input_image_url)"
+          :poster="whenInView(thumb(props.request.input_image_url || props.request.video_url, 640))"
           controls
           loop
           playsinline
-          preload="metadata"
+          preload="none"
           class="max-h-80 w-full rounded-lg border bg-black object-contain"
         />
         <NuxtLink

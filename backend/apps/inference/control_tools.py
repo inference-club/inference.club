@@ -528,6 +528,63 @@ def _services(outer, args):
                         "allowed_github_users": s.get("allowed_github_users") or []}}
 
 
+def _fleet(outer, args):
+    """The machine map in words, and the two switches on it: start and park."""
+    data = _ok(outer, "GET", "/api/inference/fleet/")
+    machines, target = [], None
+    want = str(args.get("program") or "").strip().lower()
+    for m in data["machines"]:
+        gpu = m["memory"]["kind"] == "gpu"
+        size = "memory_gb" if gpu else "ram_gb"
+        rows = []
+        for s in m["services"]:
+            models = [x["id"] for x in s["models"]]
+            row = {"name": s["name"], "does": s["type"] or "other", "state": s["state"],
+                   "memory_gb": s[size], "models": models}
+            if s["state"] == "parked":
+                row["fits_now"] = s["fits"]
+            rows.append(row)
+            names = {str(x).lower() for x in (s["name"], s["deployment"], *models) if x}
+            if want and want in names:
+                target = target or (m, s, row)
+        machines.append({
+            "machine": m["appearance"].get("label") or m["id"], "on": m["online"],
+            "gpu": (m["gpu"] or {}).get("model"), "memory_kind": m["memory"]["kind"],
+            "total_gb": m["memory"]["total_gb"], "used_gb": m["memory"]["used_gb"],
+            "free_gb": m["memory"]["free_gb"], "programs": rows,
+            "other_programs": m["other"]})
+    action = args.get("action")
+    if not action:
+        on = [m for m in machines if m["on"]]
+        return {"summary": f"{len(on)} of {len(machines)} machines on. " + "; ".join(
+            f"{m['machine']} {m['free_gb']} of {m['total_gb']} GB free" for m in on) + ".",
+            "machines": machines}
+    if action not in ("start", "park"):
+        raise ToolError("action is start or park.")
+    if not target:
+        raise ToolError(f"No program called “{args.get('program')}”. Call fleet with no "
+                        "arguments to see the names.")
+    m, s, row = target
+    if not s["deployment"]:
+        raise ToolError(f"“{s['name']}” is not managed here, so it can't be switched.")
+    if (action == "start") == (s["state"] != "parked"):
+        return {"summary": f"{s['name']} is already {s['state']}.", "program": row}
+    # Parking stops work in progress and a start that doesn't fit can take a
+    # machine down with it, so both wait for a yes. A start that fits does not.
+    risky = action == "park" or s["fits"] is not True
+    if risky and not _confirmed(outer, f"fleet:{action}:{s['deployment']}", args):
+        why = ("Parking stops it for everyone using it" if action == "park"
+               else f"It needs about {s['memory_gb'] or 'an unknown number of'} GB and "
+                    f"{m['id']} has {m['memory']['free_gb']} GB free")
+        return {"summary": f"Not done yet. {why} — ask the person, then call again with "
+                           "confirm: true.", "needs_confirmation": True, "program": row}
+    _ok(outer, "POST", "/api/inference/control/scale/", {
+        "provider_id": m["provider_id"], "deployment": s["deployment"],
+        "replicas": 1 if action == "start" else 0})
+    return {"summary": f"{'Starting' if action == 'start' else 'Parking'} {s['name']} on "
+                       f"{m['id']}.", "program": row}
+
+
 # --- playback and navigation (acted on by the web app; URLs for other clients)
 
 _PAGES = {
@@ -965,6 +1022,13 @@ CONTROL_TOOLS = [
                     "service's access (give service_id).",
      "inputSchema": _obj({"service_id": _I, "access_policy": _S,
                           "allowed_github_users": {"type": "array", "items": _S}})},
+    {"name": "fleet", "handler": _fleet,
+     "description": "The person's computers: which are on, what each one runs, how much memory "
+                    "every program takes, what is parked and whether it fits right now. With "
+                    "action start or park plus a program name, switch one on or off.",
+     "inputSchema": _obj({"action": {**_S, "enum": ["start", "park"]},
+                          "program": {**_S, "description": "Program name or model id."},
+                          "confirm": _B})},
     {"name": "play_music", "handler": _play_music,
      "description": "Play songs in the web app's player (other clients get the audio "
                     "URLs): by item_ids, a collection, or a search of your songs.",

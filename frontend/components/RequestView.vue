@@ -169,7 +169,7 @@ const answerJson = computed(() => {
           :aria-label="t('request.openImage')"
           @click="lightbox.open(req.cover_image_url)"
         >
-          <img :src="req.cover_image_url" :alt="title" class="aspect-square w-full rounded-xl border object-cover shadow-md" />
+          <img :src="thumb(req.cover_image_url, 640)" :alt="title" class="aspect-square w-full rounded-xl border object-cover shadow-md" />
         </button>
         <div class="min-w-0 flex-1">
           <template v-if="track">
@@ -213,7 +213,7 @@ const answerJson = computed(() => {
         <video
           v-if="req.video_url"
           :src="req.video_url"
-          :poster="req.input_image_url || undefined"
+          :poster="thumb(req.input_image_url || req.video_url, 1080)"
           controls
           loop
           playsinline
@@ -411,7 +411,7 @@ const answerJson = computed(() => {
           :aria-label="t('request.openImage')"
           @click="lightbox.openList(inputImages, i)"
         >
-          <img :src="src" alt="" class="size-16 rounded-lg border object-cover" loading="lazy" />
+          <img :src="thumb(src, 160)" alt="" class="size-16 rounded-lg border object-cover" loading="lazy" />
         </button>
         <span v-if="sourceName" class="inline-flex min-w-0 items-center gap-1.5 rounded-md border bg-muted/40 px-2 py-1 text-xs">
           <component :is="['STT', 'ENHANCE'].includes(type) ? FileAudio : FileImage" class="size-3.5 shrink-0 text-muted-foreground" />

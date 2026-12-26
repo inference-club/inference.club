@@ -298,6 +298,15 @@ class ServiceAction(BaseModel):
         return f"{self.action} {self.deployment} → {self.replicas} ({self.result})"
 
 
+def host_picture_upload_to(instance, filename: str) -> str:
+    """A machine's own picture. Shares the logos' public prefix: both are
+    marks shown on cards, never private media."""
+    import uuid
+
+    safe = (filename or "machine").rsplit("/", 1)[-1][:120]
+    return f"service_logo/{instance.provider_id}/{uuid.uuid4().hex}/{safe}"
+
+
 class Host(BaseModel):
     """A physical machine (node) in a provider's home cluster — long-lived, like
     the PC it represents. Mirrored from the manifest's ``hosts[]`` and keyed by
@@ -322,6 +331,14 @@ class Host(BaseModel):
         default=True,
         help_text="False once the host disappears from the latest manifest "
         "(kept for history rather than deleted).",
+    )
+    # How the machine map draws this machine: model, color, side panel, glow,
+    # label (see fleet.clean_appearance). Set in the UI, so a manifest upload
+    # never touches it. Empty = guessed from the GPU.
+    appearance = models.JSONField(default=dict, blank=True)
+    picture = models.ImageField(
+        upload_to=host_picture_upload_to, max_length=512, blank=True, null=True,
+        help_text="Optional picture, used when appearance.model is 'picture'.",
     )
     # Node-level access gate. Sits between the cluster (Provider) gate and the
     # per-service gate: locks a single physical machine (e.g. a DGX Spark) so a

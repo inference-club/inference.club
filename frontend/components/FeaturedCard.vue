@@ -44,7 +44,7 @@ const playPause = () => {
       <!-- IMAGE -->
       <img
         v-if="type === 'IMAGE' && item.image_urls?.length"
-        :src="item.image_urls[0]"
+        :src="thumb(item.image_urls[0], 640)"
         class="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         :alt="item.prompt_preview || 'Generated image'"
         loading="lazy"
@@ -54,7 +54,7 @@ const playPause = () => {
       <video
         v-else-if="type === 'VIDEO' && item.video_url"
         :src="item.video_url"
-        :poster="item.input_image_url ?? undefined"
+        :poster="thumb(item.input_image_url || item.video_url, 640)"
         muted
         loop
         autoplay
@@ -67,7 +67,7 @@ const playPause = () => {
       <div v-else-if="type === 'MUSIC'" class="relative size-full">
         <img
           v-if="item.cover_image_url"
-          :src="item.cover_image_url"
+          :src="thumb(item.cover_image_url, 640)"
           class="size-full object-cover"
           :alt="item.prompt_preview || 'Song cover'"
           loading="lazy"

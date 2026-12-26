@@ -64,7 +64,7 @@ const close = () => {
           <div class="flex items-center gap-4 sm:flex-col sm:items-stretch">
             <img
               v-if="current.coverUrl"
-              :src="current.coverUrl"
+              :src="thumb(current.coverUrl, 640)"
               :alt="current.title"
               class="size-24 shrink-0 rounded-lg border object-cover sm:size-auto sm:aspect-square sm:w-full"
             />
@@ -151,7 +151,7 @@ const close = () => {
               <button class="flex min-w-0 flex-1 items-center gap-2 text-left" @click="player.jumpTo(qi)">
                 <img
                   v-if="player.queue[qi]?.coverUrl"
-                  :src="player.queue[qi]?.coverUrl!"
+                  :src="thumb(player.queue[qi]?.coverUrl!, 160)"
                   alt=""
                   class="size-9 shrink-0 rounded border object-cover"
                   loading="lazy"

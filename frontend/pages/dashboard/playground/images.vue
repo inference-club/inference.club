@@ -364,7 +364,7 @@ onBeforeUnmount(() => {
                 :key="i"
                 class="group relative size-16 shrink-0 overflow-hidden rounded border"
               >
-                <img :src="s.url" :title="s.name" class="size-full object-cover" />
+                <img :src="thumb(s.url, 320)" :title="s.name" class="size-full object-cover" />
                 <button
                   type="button"
                   class="absolute right-0.5 top-0.5 rounded-full bg-black/60 p-0.5 text-white opacity-0 transition-opacity group-hover:opacity-100"

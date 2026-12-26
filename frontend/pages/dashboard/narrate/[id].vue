@@ -136,7 +136,7 @@ useHead(() => ({ title: item.value?.title }))
           :aria-label="t('request.openImage')"
           @click="lightbox.open(item.cover_image_url)"
         >
-          <img :src="item.cover_image_url" :alt="item.title" class="aspect-[7/4] w-full rounded-xl border object-cover" data-testid="narration-cover" />
+          <img :src="thumb(item.cover_image_url, 1080)" :alt="item.title" class="aspect-[7/4] w-full rounded-xl border object-cover" data-testid="narration-cover" />
         </button>
         <div v-else class="flex aspect-[7/4] w-full shrink-0 items-center justify-center rounded-xl border bg-muted sm:w-56">
           <Loader2 v-if="n?.models.cover && live" class="size-5 animate-spin text-muted-foreground" />

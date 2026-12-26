@@ -94,7 +94,7 @@ const pretty = (v: unknown) => JSON.stringify(v, null, 2)
               :aria-label="t('endless.trace.lookedAt')"
               @click="lightbox.open(lookedAt)"
             >
-              <img :src="lookedAt" :alt="t('endless.trace.lookedAt')" class="aspect-video w-full rounded-lg border object-cover" loading="lazy">
+              <img :src="thumb(lookedAt, 640)" :alt="t('endless.trace.lookedAt')" class="aspect-video w-full rounded-lg border object-cover" loading="lazy">
             </button>
             <div class="min-w-0 flex-1 space-y-2">
               <div v-if="quality !== null" class="min-w-0">
@@ -241,7 +241,7 @@ const pretty = (v: unknown) => JSON.stringify(v, null, 2)
                 :aria-label="t(`endless.trace.${f === 'start_frame' ? 'start' : 'last'}`)"
                 @click="lightbox.open(scene[f]?.url)"
               >
-                <img :src="scene[f]!.url" alt="" class="aspect-video w-full rounded-lg border object-cover" loading="lazy">
+                <img :src="thumb(scene[f]!.url, 640)" alt="" class="aspect-video w-full rounded-lg border object-cover" loading="lazy">
               </button>
               <span v-else class="block aspect-video w-full rounded-lg border border-dashed bg-muted/40" />
               <figcaption class="mt-1 text-xs text-muted-foreground">{{ t(`endless.trace.${f === 'start_frame' ? 'start' : 'last'}`) }}</figcaption>

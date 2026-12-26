@@ -212,7 +212,7 @@ const onDrop = async (i: number) => {
         <div class="relative size-36 shrink-0 sm:size-44">
           <img
             v-if="collection.cover_image_url"
-            :src="collection.cover_image_url"
+            :src="thumb(collection.cover_image_url, 640)"
             class="size-full rounded-xl border object-cover shadow-sm"
             :alt="collection.name"
           />
@@ -371,7 +371,7 @@ const onDrop = async (i: number) => {
           </div>
           <img
             v-if="tr.coverUrl"
-            :src="tr.coverUrl"
+            :src="thumb(tr.coverUrl, 160)"
             class="size-10 shrink-0 rounded-md border object-cover"
             :alt="tr.title"
             loading="lazy"

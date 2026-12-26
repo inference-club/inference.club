@@ -177,8 +177,8 @@ const STATUS_DONE = 'done'
         data-testid="reimagine-card"
       >
         <div class="grid aspect-[2/1] grid-cols-2 gap-px overflow-hidden bg-border">
-          <img :src="r.source_url" alt="" class="h-full w-full object-cover" loading="lazy">
-          <img v-if="r.output_url" :src="r.output_url" alt="" class="h-full w-full object-cover" loading="lazy">
+          <img :src="thumb(r.source_url, 640)" alt="" class="h-full w-full object-cover" loading="lazy">
+          <img v-if="r.output_url" :src="thumb(r.output_url, 640)" alt="" class="h-full w-full object-cover" loading="lazy">
           <div v-else class="flex h-full items-center justify-center bg-muted text-xs text-muted-foreground">
             {{ t(`reimagine.status.${r.status}`) }}
           </div>

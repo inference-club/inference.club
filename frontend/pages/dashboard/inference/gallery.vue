@@ -168,7 +168,7 @@ onMounted(() => {
             @click="openList(tileUrls, i)"
           >
             <img
-              :src="t.url"
+              :src="thumb(t.url, 640)"
               loading="lazy"
               class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
             />

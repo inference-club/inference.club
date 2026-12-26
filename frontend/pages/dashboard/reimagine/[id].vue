@@ -247,7 +247,7 @@ const promptWords = computed(() => round.value?.prompt.split(/\s+/).filter(Boole
         <ol class="flex w-max items-center gap-2">
           <li class="shrink-0">
             <span class="block w-20 text-center text-[11px] text-muted-foreground">
-              <img :src="chain[0].source_url" alt="" class="mb-1 aspect-square w-20 rounded-lg border object-cover">
+              <img :src="thumb(chain[0].source_url, 160)" alt="" class="mb-1 aspect-square w-20 rounded-lg border object-cover">
               {{ t('reimagine.original') }}
             </span>
           </li>
@@ -260,7 +260,7 @@ const promptWords = computed(() => round.value?.prompt.split(/\s+/).filter(Boole
             >
               <img
                 v-if="c.output_url"
-                :src="c.output_url"
+                :src="thumb(c.output_url, 160)"
                 alt=""
                 class="mb-1 aspect-square w-20 rounded-lg border object-cover"
                 :class="c.public_id === round.public_id ? 'ring-2 ring-primary' : ''"

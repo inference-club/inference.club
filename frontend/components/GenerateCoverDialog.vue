@@ -177,7 +177,7 @@ const onSave = async () => {
             :class="selected?.requestId === c.requestId ? 'border-primary' : 'border-transparent hover:border-muted-foreground/40'"
             @click="selected = c"
           >
-            <img :src="c.url" class="aspect-square w-full object-cover" alt="Cover candidate" />
+            <img :src="thumb(c.url, 320)" class="aspect-square w-full object-cover" alt="Cover candidate" />
           </button>
         </div>
       </div>

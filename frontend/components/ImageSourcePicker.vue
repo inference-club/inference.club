@@ -290,7 +290,7 @@ const showingCollectionList = computed(
               >
                 <img
                   v-if="col.cover_image_url"
-                  :src="col.cover_image_url"
+                  :src="thumb(col.cover_image_url, 320)"
                   class="size-full object-cover"
                   loading="lazy"
                 />
@@ -326,7 +326,7 @@ const showingCollectionList = computed(
             @click="pick(tile)"
           >
             <img
-              :src="tile.url"
+              :src="thumb(tile.url, 320)"
               loading="lazy"
               class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
