@@ -110,7 +110,7 @@ const openCover = (tr: PlayerTrack) => {
       <!-- Album art (empty art is clickable for the owner → cover-art modal) -->
       <img
         v-if="tr.coverUrl"
-        :src="tr.coverUrl"
+        :src="thumb(tr.coverUrl, 160)"
         class="size-10 shrink-0 rounded-md border object-cover"
         :alt="tr.title"
         loading="lazy"

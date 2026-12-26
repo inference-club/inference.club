@@ -39,7 +39,7 @@ const play = async () => {
         <div class="aspect-square overflow-hidden rounded-lg border bg-muted shadow-sm transition-shadow group-hover:shadow-md">
           <img
             v-if="album.cover_image_url"
-            :src="album.cover_image_url"
+            :src="thumb(album.cover_image_url, 640)"
             class="size-full object-cover"
             :alt="album.name"
             loading="lazy"

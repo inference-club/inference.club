@@ -2073,5 +2073,126 @@
     "options": "Options",
     "songDetails": "Titre, tags et paroles",
     "yourVideos": "Vos vidéos"
+  },
+  "fleet": {
+    "title": "Vos machines",
+    "summary": "{on} sur {all} allumées · {running} actifs · {parked} en pause",
+    "memorySummary": "· {used} sur {total} Go de mémoire GPU utilisés",
+    "notLive": "Aucune mesure en direct pour l'instant. Les tailles affichées sont les dernières connues.",
+    "make": "Créer",
+    "loadFailed": "Impossible de charger vos machines.",
+    "retry": "Réessayer",
+    "gbFree": "{gb} Go libres",
+    "goTo": "Aller à {name}",
+    "off": "Éteinte",
+    "freeOf": "libres sur {total} Go",
+    "aboutFreeOf": "libres env. sur {total} Go",
+    "cpuOnly": "CPU uniquement",
+    "system": "Système et autres",
+    "sharedMemory": "Mémoire partagée",
+    "gpuMemory": "Mémoire GPU",
+    "ram": "Mémoire",
+    "parked": "En pause ici",
+    "needs": "requiert {gb} Go",
+    "sizeUnknown": "taille inconnue",
+    "fits": "tient maintenant",
+    "noRoom": "pas de place",
+    "short": "il manque {gb} Go",
+    "nothing": "Rien ne tourne ici.",
+    "showLatest": "Voir le dernier résultat de {name}",
+    "none": {
+      "title": "Aucune machine pour l'instant",
+      "body": "Lancez inference-club-agent sur un ordinateur qui sert un modèle, avec votre jeton d'API. Il apparaîtra ici avec tout ce qu'il fait tourner.",
+      "guide": "Configurer une machine",
+      "token": "Obtenir votre jeton"
+    },
+    "view": {
+      "label": "Affichage",
+      "map": "Carte",
+      "cards": "Fiches",
+      "list": "Texte"
+    },
+    "map": {
+      "label": "Carte de vos machines. Glissez pour vous déplacer, pincez ou utilisez plus et moins pour zoomer.",
+      "in": "Zoomer",
+      "out": "Dézoomer",
+      "fit": "Tout afficher"
+    },
+    "state": {
+      "running": "Actif",
+      "starting": "Démarrage",
+      "parked": "En pause",
+      "offline": "Ne répond pas",
+      "external": "Hors du cluster"
+    },
+    "type": {
+      "llm": "Discussion",
+      "image": "Images",
+      "video": "Vidéo",
+      "music": "Musique",
+      "tts": "Voix",
+      "stt": "Transcription",
+      "mesh": "Modèles 3D",
+      "audio-enhance": "Nettoyage audio",
+      "scrape": "Lecteur web",
+      "render": "Montage vidéo",
+      "other": "Programme"
+    },
+    "screen": {
+      "untitled": "Sans titre",
+      "enlarge": "Voir en grand",
+      "play": "Lire",
+      "pause": "Pause",
+      "spin": "Ouvrir le modèle 3D",
+      "empty": "Rien créé ici pour l'instant",
+      "off": "Cette machine est éteinte",
+      "previous": "Précédent",
+      "next": "Suivant"
+    },
+    "list": {
+      "memory": "{used} sur {total} Go utilisés, {free} Go libres",
+      "copy": "Copier en texte",
+      "copied": "Copié"
+    },
+    "sheet": {
+      "fits": "Requiert environ {gb} Go. {name} a {free} Go libres : ça tient.",
+      "noFit": "Requiert environ {gb} Go et seuls {free} Go sont libres. Mettez d'abord autre chose en pause pour libérer {short} Go.",
+      "unknown": "Sa taille n'est pas encore connue. Elle sera mesurée au premier lancement.",
+      "start": "Lancer sur {name}",
+      "startAnyway": "Lancer quand même",
+      "started": "{name} démarre",
+      "failed": "Impossible de le lancer.",
+      "made": "Ses dernières créations"
+    },
+    "edit": {
+      "open": "Changer l'apparence de {name}",
+      "title": "Apparence de {name}",
+      "desc": "Reproduisez la vraie machine, ou utilisez sa photo.",
+      "shape": "Forme",
+      "models": {
+        "tower": "Tour",
+        "slab": "Boîtier",
+        "laptop": "Portable",
+        "mini": "Mini PC",
+        "rack": "Rack"
+      },
+      "panel": "Panneau latéral",
+      "panels": {
+        "glass": "Verre",
+        "open": "Ouvert",
+        "solid": "Plein"
+      },
+      "color": "Couleur du boîtier",
+      "glow": "Éclairage",
+      "name": "Nom sur la carte",
+      "caption": "Ligne sous le nom",
+      "picture": "Utiliser ma propre image",
+      "export": "Enregistrer la configuration",
+      "import": "Charger une configuration",
+      "save": "Enregistrer",
+      "saved": "Enregistré",
+      "imported": "Configuration chargée",
+      "failed": "Enregistrement impossible."
+    }
   }
 }

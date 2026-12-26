@@ -171,7 +171,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
 
               <div v-if="action.media.length" class="mt-2 grid grid-cols-2 gap-2">
                 <template v-for="m in action.media" :key="m.url">
-                  <img v-if="m.kind === 'image'" :src="m.url" class="rounded-md border" alt="" loading="lazy" />
+                  <img v-if="m.kind === 'image'" :src="thumb(m.url, 640)" class="rounded-md border" alt="" loading="lazy" />
                   <video v-else-if="m.kind === 'video'" :src="m.url" controls playsinline class="col-span-2 rounded-md border" />
                   <audio v-else-if="m.kind === 'audio'" :src="m.url" controls class="col-span-2 w-full" />
                 </template>
@@ -195,7 +195,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
                     </span>
                   </div>
                   <template v-for="m in job.media" :key="m.url">
-                    <img v-if="m.kind === 'image'" :src="m.url" class="mt-1.5 rounded-md border" alt="" loading="lazy" />
+                    <img v-if="m.kind === 'image'" :src="thumb(m.url, 640)" class="mt-1.5 rounded-md border" alt="" loading="lazy" />
                     <video v-else-if="m.kind === 'video'" :src="m.url" controls playsinline class="mt-1.5 w-full rounded-md border" />
                     <audio v-else-if="m.kind === 'audio'" :src="m.url" controls class="mt-1.5 w-full" />
                   </template>

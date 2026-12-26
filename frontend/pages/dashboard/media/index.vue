@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import {
-  FileText, Film, Image as ImageIcon, Loader2, Lock, Globe, Music, Trash2,
+  FileText, Film, Image as ImageIcon, Loader2, Lock, Globe, Music, Trash2, Play,
 } from 'lucide-vue-next'
 import { useUploads, type MediaFile } from '@/composables/useUploads'
 import { Button } from '@/components/ui/button'
@@ -17,6 +17,8 @@ const { listFiles, updateFile, deleteFile } = useUploads()
 
 const PAGE = 48
 const items = ref<MediaFile[]>([])
+// Files whose preview wouldn't load fall back to a plain icon tile.
+const broken = reactive(new Set<string>())
 const total = ref(0)
 const offset = ref(0)
 const loading = ref(false)
@@ -185,16 +187,20 @@ onMounted(() => load())
         @click="open(item)"
       >
         <img
-          v-if="isImage(item.kind)"
-          :src="item.url"
+          v-if="(isImage(item.kind) || isVideo(item.kind)) && !broken.has(item.public_id)"
+          :src="thumb(item.url, 320)"
           :alt="prettyKind(item.kind)"
           class="size-full object-cover"
           loading="lazy"
-        />
+          @error="broken.add(item.public_id)"
+        >
         <div v-else class="flex size-full flex-col items-center justify-center gap-2 p-2 text-center">
           <component :is="iconFor(item.kind)" class="size-7 text-muted-foreground" />
           <span class="text-[10px] uppercase tracking-wide text-muted-foreground">{{ prettyKind(item.kind) }}</span>
         </div>
+        <span v-if="isVideo(item.kind) && !broken.has(item.public_id)" class="absolute bottom-1 left-1 grid size-6 place-items-center rounded-full bg-black/60 text-white">
+          <Play class="size-3 translate-x-px fill-current" />
+        </span>
         <!-- visibility corner -->
         <span class="absolute right-1 top-1 rounded-full bg-background/80 p-1">
           <Globe v-if="isPublic(item.visibility)" class="size-3 text-emerald-600" />
@@ -221,7 +227,7 @@ onMounted(() => load())
 
           <div class="mt-4 space-y-4">
             <div class="overflow-hidden rounded-lg border bg-muted/40">
-              <img v-if="isImage(selected.kind)" :src="selected.url" :alt="prettyKind(selected.kind)" class="max-h-80 w-full object-contain" />
+              <img v-if="isImage(selected.kind)" :src="selected.url" :alt="prettyKind(selected.kind)" class="max-h-80 w-full object-contain" >
               <video v-else-if="isVideo(selected.kind)" :src="selected.url" controls class="max-h-80 w-full" />
               <audio v-else-if="isAudio(selected.kind)" :src="selected.url" controls class="w-full p-3" />
               <a v-else :href="selected.url" target="_blank" class="block p-6 text-center text-sm text-primary underline">Open document</a>

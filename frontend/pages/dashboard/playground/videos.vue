@@ -417,7 +417,7 @@ onBeforeUnmount(() => {
             @drop.prevent="onDrop"
           >
             <div v-if="source" class="flex items-center gap-3">
-              <img :src="source.url" class="size-16 rounded object-cover border" />
+              <img :src="thumb(source.url, 160)" class="size-16 rounded object-cover border" />
               <span class="text-xs text-muted-foreground flex-1 text-left truncate">
                 First frame: <strong>{{ source.name }}</strong>
               </span>
@@ -447,7 +447,7 @@ onBeforeUnmount(() => {
             <div v-if="has('keyframes')" class="flex flex-wrap items-center gap-2">
               <span class="w-full shrink-0 text-xs font-medium text-muted-foreground sm:w-24 sm:font-normal">End frame</span>
               <template v-if="endFrame">
-                <img :src="endFrame.url" class="size-12 rounded object-cover border" />
+                <img :src="thumb(endFrame.url, 160)" class="size-12 rounded object-cover border" />
                 <span class="text-xs truncate max-w-[12rem]">{{ endFrame.name }}</span>
                 <Button variant="ghost" size="icon" @click="endFrame = null"><X class="size-4" /></Button>
               </template>

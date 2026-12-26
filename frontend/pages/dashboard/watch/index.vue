@@ -122,7 +122,7 @@ useHead({ title: 'Videos' })
             :data-testid="`watch-endless-${r.id}`"
           >
             <div class="relative aspect-video overflow-hidden rounded-xl border bg-muted">
-              <img v-if="r.cover_url" :src="r.cover_url" alt="" class="size-full object-cover transition-transform group-hover:scale-[1.03]" loading="lazy">
+              <img v-if="r.cover_url" :src="thumb(r.cover_url, 640)" alt="" class="size-full object-cover transition-transform group-hover:scale-[1.03]" loading="lazy">
               <div v-else class="flex size-full items-center justify-center"><InfinityIcon class="size-6 text-muted-foreground" /></div>
               <span
                 v-if="r.film_url"
@@ -157,7 +157,7 @@ useHead({ title: 'Videos' })
             <div class="aspect-video overflow-hidden rounded-xl border bg-muted shadow-sm transition-shadow group-hover:shadow-md">
               <img
                 v-if="col.cover_image_url"
-                :src="col.cover_image_url"
+                :src="thumb(col.cover_image_url, 640)"
                 class="size-full object-cover transition-transform group-hover:scale-[1.03]"
                 :alt="col.name"
                 loading="lazy"

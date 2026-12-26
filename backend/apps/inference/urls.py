@@ -4,6 +4,7 @@ from .job_views import QueueSummaryView
 from .artifacts import ArtifactDetailView, ArtifactListCreateView
 from .reimagine import ReimaginingDetailView, ReimaginingListCreateView
 from .external_provider_views import ProviderModelsView, ProviderPinsView
+from .fleet import FleetMachineView, FleetSetupView, FleetView
 from .views import (
     AgentHeartbeatView,
     AgentManifestView,
@@ -37,6 +38,7 @@ from .views import (
     MusicTagFacetsView,
     LeaderboardView,
     MediaAssetView,
+    MediaThumbView,
     ModelCatalogView,
     NetworkStatusView,
     ProviderListView,
@@ -200,6 +202,7 @@ urlpatterns = [
     path("models/", ModelCatalogView.as_view(), name="model-catalog"),
     path("leaderboard/", LeaderboardView.as_view(), name="leaderboard"),
     path("usage/", RateLimitUsageView.as_view(), name="rate-limit-usage"),
+    path("thumb/", MediaThumbView.as_view(), name="media-thumb"),
     path("assets/<str:ref>/", MediaAssetView.as_view(), name="media-asset"),
     path(
         "voice-samples/",
@@ -275,5 +278,13 @@ urlpatterns = [
     ),
     # Cluster control center (PRD 21) — owner-only merged board.
     path("control/", ControlCenterView.as_view(), name="control-center"),
+    # The machine map: every machine, its services, memory and latest results.
+    path("fleet/", FleetView.as_view(), name="fleet"),
+    path("fleet/setup/", FleetSetupView.as_view(), name="fleet-setup"),
+    path(
+        "fleet/machines/<int:provider_id>/<str:host_id>/",
+        FleetMachineView.as_view(),
+        name="fleet-machine",
+    ),
     path("control/scale/", ControlScaleView.as_view(), name="control-scale"),
 ]

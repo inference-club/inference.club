@@ -81,7 +81,7 @@ onMounted(async () => {
     <template v-else>
       <header class="flex flex-col gap-5 sm:flex-row sm:items-end" data-testid="album-header">
         <div class="aspect-square w-44 shrink-0 overflow-hidden rounded-xl border bg-muted shadow-sm sm:w-56">
-          <img v-if="album.cover_image_url" :src="album.cover_image_url" :alt="album.name" class="size-full object-cover" />
+          <img v-if="album.cover_image_url" :src="thumb(album.cover_image_url, 640)" :alt="album.name" class="size-full object-cover" />
           <div v-else class="flex size-full items-center justify-center"><Disc3 class="size-12 text-muted-foreground" /></div>
         </div>
         <div class="min-w-0 flex-1 space-y-2">

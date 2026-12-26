@@ -13,7 +13,7 @@ defineProps<{ collection: Collection; to: string }>()
     <div class="aspect-[16/9] bg-muted/40 overflow-hidden flex items-center justify-center">
       <img
         v-if="collection.cover_image_url"
-        :src="collection.cover_image_url"
+        :src="thumb(collection.cover_image_url, 640)"
         class="h-full w-full object-cover transition-transform group-hover:scale-[1.02]"
         loading="lazy"
       />

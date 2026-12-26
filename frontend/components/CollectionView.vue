@@ -71,14 +71,14 @@ const hidden = computed(() => Math.max(0, props.collection.item_count - items.va
       <div class="mx-auto size-44 shrink-0 overflow-hidden rounded-2xl border bg-muted shadow-md sm:mx-0 sm:size-52">
         <img
           v-if="collection.cover_image_url"
-          :src="collection.cover_image_url"
+          :src="thumb(collection.cover_image_url, 640)"
           :alt="collection.name"
           class="size-full object-cover"
         />
         <div v-else-if="mosaic.length >= 4" class="grid size-full grid-cols-2">
-          <img v-for="u in mosaic" :key="u" :src="u" alt="" class="size-full object-cover" />
+          <img v-for="u in mosaic" :key="u" :src="thumb(u, 320)" alt="" class="size-full object-cover" />
         </div>
-        <img v-else-if="mosaic.length" :src="mosaic[0]" alt="" class="size-full object-cover" />
+        <img v-else-if="mosaic.length" :src="thumb(mosaic[0], 640)" alt="" class="size-full object-cover" />
         <div v-else class="flex size-full items-center justify-center">
           <Library class="size-12 text-muted-foreground" />
         </div>
@@ -153,7 +153,7 @@ const hidden = computed(() => Math.max(0, props.collection.item_count - items.va
           @click="openPicture(r)"
         >
           <img
-            :src="r.image_urls![0]"
+            :src="thumb(r.image_urls![0], 640)"
             :alt="r.title || r.prompt_preview || ''"
             class="size-full object-cover transition duration-300 group-hover:scale-105"
             loading="lazy"
@@ -175,10 +175,10 @@ const hidden = computed(() => Math.max(0, props.collection.item_count - items.va
         <figure v-for="r in videos" :key="r.id" class="min-w-0">
           <video
             :src="r.video_url!"
-            :poster="r.input_image_url || undefined"
+            :poster="thumb(r.input_image_url || r.video_url, 640)"
             controls
             playsinline
-            preload="metadata"
+            preload="none"
             class="aspect-video w-full rounded-xl border bg-black object-contain"
           />
           <figcaption v-if="r.title || r.prompt_preview" class="mt-1.5 line-clamp-2 text-sm text-muted-foreground">

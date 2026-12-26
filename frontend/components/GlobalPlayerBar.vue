@@ -145,7 +145,7 @@ const toggleMute = () => {
         >
           <img
             v-if="current.coverUrl"
-            :src="current.coverUrl"
+            :src="thumb(current.coverUrl, 160)"
             class="size-12 shrink-0 rounded-md border object-cover"
             :alt="current.title"
           />

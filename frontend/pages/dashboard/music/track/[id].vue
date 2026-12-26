@@ -186,7 +186,7 @@ useHead(() => ({ title: `${title.value} · ${t('media.musicTitle')}` }))
       <!-- Identity -->
       <header class="grid gap-6 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] sm:items-end" data-testid="track-header">
         <div class="mx-auto aspect-square w-full max-w-[16rem] overflow-hidden rounded-xl border bg-muted shadow-sm sm:mx-0">
-          <img v-if="song.cover_image_url" :src="song.cover_image_url" :alt="title" class="size-full object-cover" />
+          <img v-if="song.cover_image_url" :src="thumb(song.cover_image_url, 640)" :alt="title" class="size-full object-cover" />
           <div v-else class="flex size-full items-center justify-center"><Music class="size-12 text-muted-foreground" /></div>
         </div>
         <div class="min-w-0 space-y-3">

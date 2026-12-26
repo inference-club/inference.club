@@ -57,7 +57,7 @@ def test_tools_are_listed_with_schemas(user):
     tools = {t["name"]: t for t in r.json()["result"]["tools"]}
     for name in ("search_library", "update_item", "set_visibility_many", "delete_item",
                  "save_collection", "collection_items", "get_settings", "update_settings",
-                 "services", "play_music", "open_page", "make_song", "api_request"):
+                 "services", "fleet", "play_music", "open_page", "make_song", "api_request"):
         assert name in tools
         assert tools[name]["inputSchema"]["type"] == "object"
         assert "handler" not in tools[name]  # only JSON-able fields leave the server
@@ -244,3 +244,49 @@ def test_assistant_cannot_confirm_its_own_delete(user):
             "messages": [{"role": "user", "content": "delete my song"}]}, format="json")
     assert r.status_code == 200
     assert InferenceRequest.objects.filter(id=s.id).exists()  # two calls, one turn: kept
+
+
+FLEET = {"machines": [{
+    "id": "tower", "provider_id": 7, "online": True, "appearance": {"label": "Big one"},
+    "gpu": {"model": "RTX"}, "other": [],
+    "memory": {"kind": "gpu", "total_gb": 24, "used_gb": 10, "free_gb": 14},
+    "services": [
+        {"name": "pics", "deployment": "pics", "type": "image", "state": "running",
+         "memory_gb": 10, "ram_gb": None, "models": [{"id": "pics-1"}], "fits": None},
+        {"name": "songs", "deployment": "songs", "type": "music", "state": "parked",
+         "memory_gb": 8, "ram_gb": None, "models": [{"id": "songs-1"}], "fits": True},
+        {"name": "films", "deployment": "films", "type": "video", "state": "parked",
+         "memory_gb": 22, "ram_gb": None, "models": [], "fits": False}]}]}
+
+
+def _fleet_api(sent):
+    def fake(outer, method, path, body=None, query=None, **kw):
+        if method == "POST":
+            sent.append((path, body))
+            return {}
+        return FLEET
+    return patch("apps.inference.control_tools._ok", side_effect=fake)
+
+
+def test_fleet_says_what_runs_where(user):
+    with _fleet_api([]):
+        out, err, _ = _call(user, "fleet")
+    assert not err
+    assert "Big one 14 of 24 GB free" in out["summary"]
+    assert [p.get("fits_now") for p in out["machines"][0]["programs"]] == [None, True, False]
+
+
+def test_fleet_starts_what_fits_and_asks_about_the_rest(user):
+    sent = []
+    with _fleet_api(sent):
+        assert not _call(user, "fleet", action="start", program="songs-1")[1]
+        assert sent == [("/api/inference/control/scale/",
+                         {"provider_id": 7, "deployment": "songs", "replicas": 1})]
+        # Too big, or stopping something: nothing happens until a yes.
+        for args in ({"action": "start", "program": "films"}, {"action": "park", "program": "pics"}):
+            sent.clear()
+            assert _call(user, "fleet", **args)[0]["needs_confirmation"]
+            assert sent == []
+            _call(user, "fleet", **args, confirm=True)
+            assert len(sent) == 1
+        assert _call(user, "fleet", action="start", program="nope")[1]

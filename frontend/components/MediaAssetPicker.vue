@@ -80,7 +80,7 @@ const pick = (it: Item) => {
       </p>
       <div v-else class="grid gap-3" :class="kind === 'audio' ? 'grid-cols-1' : 'grid-cols-2 md:grid-cols-3'">
         <div v-for="it in items" :key="it.ref" class="rounded-md border p-2 space-y-2">
-          <img v-if="kind === 'image'" :src="it.url" :alt="it.label" class="aspect-square w-full rounded object-cover" loading="lazy">
+          <img v-if="kind === 'image'" :src="thumb(it.url, 320)" :alt="it.label" class="aspect-square w-full rounded object-cover" loading="lazy">
           <video v-else-if="kind === 'video'" :src="it.url" class="w-full rounded" muted preload="metadata" controls />
           <audio v-else :src="it.url" class="w-full" preload="none" controls />
           <div class="flex items-center justify-between gap-2">

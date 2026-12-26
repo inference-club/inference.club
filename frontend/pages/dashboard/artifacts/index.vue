@@ -98,7 +98,7 @@ const create = async (idea?: (typeof IDEAS)[number]) => {
         data-testid="artifact-card"
       >
         <div class="aspect-video overflow-hidden bg-muted">
-          <img v-if="a.cover_url" :src="a.cover_url" alt="" class="h-full w-full object-cover transition-transform group-hover:scale-[1.02]" loading="lazy">
+          <img v-if="a.cover_url" :src="thumb(a.cover_url, 640)" alt="" class="h-full w-full object-cover transition-transform group-hover:scale-[1.02]" loading="lazy">
           <div v-else class="flex h-full items-center justify-center bg-gradient-to-br from-primary/15 via-muted to-muted">
             <Shapes class="size-8 text-muted-foreground/60" />
           </div>

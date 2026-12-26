@@ -2073,5 +2073,126 @@
     "options": "オプション",
     "songDetails": "タイトル・タグ・歌詞",
     "yourVideos": "あなたの動画"
+  },
+  "fleet": {
+    "title": "あなたのマシン",
+    "summary": "{all}台中{on}台が稼働 · 実行中 {running} · 休止中 {parked}",
+    "memorySummary": "· GPUメモリ {total} GB中 {used} GB使用",
+    "notLive": "現在ライブ計測を受信していません。最後に確認したサイズを表示しています。",
+    "make": "何か作る",
+    "loadFailed": "マシンを読み込めませんでした。",
+    "retry": "再試行",
+    "gbFree": "空き {gb} GB",
+    "goTo": "{name}へ移動",
+    "off": "オフ",
+    "freeOf": "空き / {total} GB",
+    "aboutFreeOf": "空き(概算)/ {total} GB",
+    "cpuOnly": "CPUのみ",
+    "system": "システムその他",
+    "sharedMemory": "共有メモリ",
+    "gpuMemory": "GPUメモリ",
+    "ram": "メモリ",
+    "parked": "ここで休止中",
+    "needs": "{gb} GB必要",
+    "sizeUnknown": "サイズ不明",
+    "fits": "今入ります",
+    "noRoom": "今は空きなし",
+    "short": "{gb} GB不足",
+    "nothing": "ここでは何も動いていません。",
+    "showLatest": "{name}の最新作を表示",
+    "none": {
+      "title": "まだマシンがありません",
+      "body": "モデルを動かすコンピューターで、APIトークンを使って inference-club-agent を起動してください。実行中のものと一緒にここに表示されます。",
+      "guide": "マシンを設定",
+      "token": "トークンを取得"
+    },
+    "view": {
+      "label": "表示",
+      "map": "マップ",
+      "cards": "カード",
+      "list": "テキスト"
+    },
+    "map": {
+      "label": "マシンのマップ。ドラッグで移動、ピンチまたは＋/－で拡大縮小。",
+      "in": "拡大",
+      "out": "縮小",
+      "fit": "全体を表示"
+    },
+    "state": {
+      "running": "実行中",
+      "starting": "起動中",
+      "parked": "休止中",
+      "offline": "応答なし",
+      "external": "クラスター外で実行"
+    },
+    "type": {
+      "llm": "チャット",
+      "image": "画像",
+      "video": "動画",
+      "music": "音楽",
+      "tts": "音声",
+      "stt": "文字起こし",
+      "mesh": "3Dモデル",
+      "audio-enhance": "音声クリーンアップ",
+      "scrape": "ウェブ読み取り",
+      "render": "動画編集",
+      "other": "プログラム"
+    },
+    "screen": {
+      "untitled": "無題",
+      "enlarge": "原寸で表示",
+      "play": "再生",
+      "pause": "一時停止",
+      "spin": "3Dモデルを開く",
+      "empty": "まだ作品はありません",
+      "off": "このマシンはオフです",
+      "previous": "前へ",
+      "next": "次へ"
+    },
+    "list": {
+      "memory": "{total} GB中 {used} GB使用、空き {free} GB",
+      "copy": "テキストをコピー",
+      "copied": "コピーしました"
+    },
+    "sheet": {
+      "fits": "約 {gb} GB必要です。{name}の空きは {free} GBなので入ります。",
+      "noFit": "約 {gb} GB必要ですが、空きは {free} GBです。先に何かを休止して {short} GB空けてください。",
+      "unknown": "サイズはまだ不明です。初回の実行時に計測されます。",
+      "start": "{name}で起動",
+      "startAnyway": "それでも起動",
+      "started": "{name}を起動しています",
+      "failed": "起動できませんでした。",
+      "made": "最近の作品"
+    },
+    "edit": {
+      "open": "{name}の見た目を変更",
+      "title": "{name}の見た目",
+      "desc": "実物に合わせるか、写真を使えます。",
+      "shape": "形",
+      "models": {
+        "tower": "デスクトップ",
+        "slab": "小型ボックス",
+        "laptop": "ノートPC",
+        "mini": "ミニPC",
+        "rack": "ラック"
+      },
+      "panel": "サイドパネル",
+      "panels": {
+        "glass": "ガラス",
+        "open": "オープン",
+        "solid": "ソリッド"
+      },
+      "color": "ケースの色",
+      "glow": "ライト",
+      "name": "マップ上の名前",
+      "caption": "名前の下の説明",
+      "picture": "自分の画像を使う",
+      "export": "設定を保存",
+      "import": "設定を読み込む",
+      "save": "保存",
+      "saved": "保存しました",
+      "imported": "設定を読み込みました",
+      "failed": "保存できませんでした。"
+    }
   }
 }

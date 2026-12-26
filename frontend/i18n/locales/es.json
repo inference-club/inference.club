@@ -2073,5 +2073,126 @@
     "options": "Opciones",
     "songDetails": "Título, etiquetas y letra",
     "yourVideos": "Tus vídeos"
+  },
+  "fleet": {
+    "title": "Tus máquinas",
+    "summary": "{on} de {all} encendidas · {running} en marcha · {parked} en pausa",
+    "memorySummary": "· {used} de {total} GB de memoria GPU en uso",
+    "notLive": "Ahora no llegan lecturas en vivo. Se muestran los últimos tamaños conocidos.",
+    "make": "Crear algo",
+    "loadFailed": "No se pudieron cargar tus máquinas.",
+    "retry": "Reintentar",
+    "gbFree": "{gb} GB libres",
+    "goTo": "Ir a {name}",
+    "off": "Apagada",
+    "freeOf": "libres de {total} GB",
+    "aboutFreeOf": "libres aprox. de {total} GB",
+    "cpuOnly": "Solo CPU",
+    "system": "Sistema y otros",
+    "sharedMemory": "Memoria compartida",
+    "gpuMemory": "Memoria GPU",
+    "ram": "Memoria",
+    "parked": "En pausa aquí",
+    "needs": "necesita {gb} GB",
+    "sizeUnknown": "tamaño desconocido",
+    "fits": "cabe ahora",
+    "noRoom": "sin espacio ahora",
+    "short": "faltan {gb} GB",
+    "nothing": "Nada en marcha aquí.",
+    "showLatest": "Ver lo último de {name}",
+    "none": {
+      "title": "Aún no hay máquinas",
+      "body": "Ejecuta inference-club-agent en un equipo que sirva un modelo, con tu token de API. Aparecerá aquí con todo lo que ejecuta.",
+      "guide": "Configurar una máquina",
+      "token": "Obtener tu token"
+    },
+    "view": {
+      "label": "Vista",
+      "map": "Mapa",
+      "cards": "Tarjetas",
+      "list": "Texto"
+    },
+    "map": {
+      "label": "Mapa de tus máquinas. Arrastra para moverte; pellizca o usa más y menos para el zoom.",
+      "in": "Acercar",
+      "out": "Alejar",
+      "fit": "Ver todo"
+    },
+    "state": {
+      "running": "En marcha",
+      "starting": "Iniciando",
+      "parked": "En pausa",
+      "offline": "No responde",
+      "external": "Fuera del clúster"
+    },
+    "type": {
+      "llm": "Chat",
+      "image": "Imágenes",
+      "video": "Vídeo",
+      "music": "Música",
+      "tts": "Voz",
+      "stt": "Transcripción",
+      "mesh": "Modelos 3D",
+      "audio-enhance": "Limpieza de audio",
+      "scrape": "Lector web",
+      "render": "Montaje de vídeo",
+      "other": "Programa"
+    },
+    "screen": {
+      "untitled": "Sin título",
+      "enlarge": "Ver a tamaño completo",
+      "play": "Reproducir",
+      "pause": "Pausar",
+      "spin": "Abrir el modelo 3D",
+      "empty": "Aún no ha creado nada",
+      "off": "Esta máquina está apagada",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "list": {
+      "memory": "{used} de {total} GB usados, {free} GB libres",
+      "copy": "Copiar como texto",
+      "copied": "Copiado"
+    },
+    "sheet": {
+      "fits": "Necesita unos {gb} GB. {name} tiene {free} GB libres, así que cabe.",
+      "noFit": "Necesita unos {gb} GB y solo hay {free} GB libres. Pausa algo antes para liberar {short} GB.",
+      "unknown": "Aún no se conoce su tamaño. Se mide la primera vez que se ejecuta.",
+      "start": "Iniciar en {name}",
+      "startAnyway": "Iniciar de todos modos",
+      "started": "{name} se está iniciando",
+      "failed": "No se pudo iniciar.",
+      "made": "Lo último que hizo"
+    },
+    "edit": {
+      "open": "Cambiar el aspecto de {name}",
+      "title": "Aspecto de {name}",
+      "desc": "Haz que se parezca a la real o usa una foto.",
+      "shape": "Forma",
+      "models": {
+        "tower": "Torre",
+        "slab": "Caja pequeña",
+        "laptop": "Portátil",
+        "mini": "Mini PC",
+        "rack": "Rack"
+      },
+      "panel": "Panel lateral",
+      "panels": {
+        "glass": "Cristal",
+        "open": "Abierto",
+        "solid": "Opaco"
+      },
+      "color": "Color de la caja",
+      "glow": "Luces",
+      "name": "Nombre en el mapa",
+      "caption": "Línea bajo el nombre",
+      "picture": "Usar mi propia imagen",
+      "export": "Guardar configuración",
+      "import": "Cargar configuración",
+      "save": "Guardar",
+      "saved": "Guardado",
+      "imported": "Configuración cargada",
+      "failed": "No se pudo guardar."
+    }
   }
 }

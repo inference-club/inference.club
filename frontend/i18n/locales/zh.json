@@ -2073,5 +2073,126 @@
     "options": "选项",
     "songDetails": "标题、标签和歌词",
     "yourVideos": "你的视频"
+  },
+  "fleet": {
+    "title": "你的机器",
+    "summary": "{all} 台中 {on} 台在线 · 运行 {running} · 停用 {parked}",
+    "memorySummary": "· 显存已用 {used} / {total} GB",
+    "notLive": "暂时收不到实时数据，显示的是最后一次的大小。",
+    "make": "开始创作",
+    "loadFailed": "无法加载你的机器。",
+    "retry": "重试",
+    "gbFree": "空闲 {gb} GB",
+    "goTo": "前往 {name}",
+    "off": "离线",
+    "freeOf": "空闲 / {total} GB",
+    "aboutFreeOf": "约空闲 / {total} GB",
+    "cpuOnly": "仅 CPU",
+    "system": "系统及其他",
+    "sharedMemory": "共享内存",
+    "gpuMemory": "显存",
+    "ram": "内存",
+    "parked": "停用中",
+    "needs": "需要 {gb} GB",
+    "sizeUnknown": "大小未知",
+    "fits": "现在放得下",
+    "noRoom": "现在放不下",
+    "short": "差 {gb} GB",
+    "nothing": "这里没有运行任何程序。",
+    "showLatest": "显示 {name} 的最新作品",
+    "none": {
+      "title": "还没有机器",
+      "body": "在提供模型的电脑上用你的 API 令牌运行 inference-club-agent，它和它运行的一切就会出现在这里。",
+      "guide": "设置机器",
+      "token": "获取令牌"
+    },
+    "view": {
+      "label": "视图",
+      "map": "地图",
+      "cards": "卡片",
+      "list": "文本"
+    },
+    "map": {
+      "label": "机器地图。拖动可移动，双指捏合或用加减键缩放。",
+      "in": "放大",
+      "out": "缩小",
+      "fit": "显示全部"
+    },
+    "state": {
+      "running": "运行中",
+      "starting": "启动中",
+      "parked": "已停用",
+      "offline": "无响应",
+      "external": "在集群外运行"
+    },
+    "type": {
+      "llm": "聊天",
+      "image": "图像",
+      "video": "视频",
+      "music": "音乐",
+      "tts": "语音",
+      "stt": "转写",
+      "mesh": "3D 模型",
+      "audio-enhance": "音频增强",
+      "scrape": "网页读取",
+      "render": "视频合成",
+      "other": "程序"
+    },
+    "screen": {
+      "untitled": "无标题",
+      "enlarge": "查看原图",
+      "play": "播放",
+      "pause": "暂停",
+      "spin": "打开 3D 模型",
+      "empty": "这里还没有作品",
+      "off": "这台机器已离线",
+      "previous": "上一个",
+      "next": "下一个"
+    },
+    "list": {
+      "memory": "已用 {used} / {total} GB，空闲 {free} GB",
+      "copy": "复制为文本",
+      "copied": "已复制"
+    },
+    "sheet": {
+      "fits": "约需 {gb} GB。{name} 空闲 {free} GB，放得下。",
+      "noFit": "约需 {gb} GB，但只空闲 {free} GB。请先停用其他程序，腾出 {short} GB。",
+      "unknown": "大小尚未知，首次运行时会测量。",
+      "start": "在 {name} 上启动",
+      "startAnyway": "仍然启动",
+      "started": "{name} 正在启动",
+      "failed": "无法启动。",
+      "made": "最近的作品"
+    },
+    "edit": {
+      "open": "更改 {name} 的外观",
+      "title": "{name} 的外观",
+      "desc": "照着实物设置，或直接用照片。",
+      "shape": "外形",
+      "models": {
+        "tower": "台式机",
+        "slab": "小盒子",
+        "laptop": "笔记本",
+        "mini": "迷你主机",
+        "rack": "机架"
+      },
+      "panel": "侧板",
+      "panels": {
+        "glass": "玻璃",
+        "open": "敞开",
+        "solid": "实心"
+      },
+      "color": "机箱颜色",
+      "glow": "灯光",
+      "name": "地图上的名称",
+      "caption": "名称下的说明",
+      "picture": "使用自己的图片",
+      "export": "保存设置文件",
+      "import": "载入设置文件",
+      "save": "保存",
+      "saved": "已保存",
+      "imported": "设置已载入",
+      "failed": "无法保存。"
+    }
   }
 }

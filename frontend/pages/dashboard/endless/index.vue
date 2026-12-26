@@ -191,7 +191,7 @@ onMounted(() => {
       <!-- Optional start picture -->
       <div class="mt-3 flex min-w-0 flex-wrap items-center gap-2">
         <div v-if="start" class="flex min-w-0 items-center gap-2 rounded-lg border bg-muted/30 p-1 pr-2">
-          <img :src="start.url" alt="" class="h-10 w-16 shrink-0 rounded object-cover">
+          <img :src="thumb(start.url, 160)" alt="" class="h-10 w-16 shrink-0 rounded object-cover">
           <span class="min-w-0 truncate text-sm">{{ t('endless.form.startPicked') }}</span>
           <button type="button" class="shrink-0 rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground" :aria-label="t('endless.form.startClear')" @click="start = null">
             <X class="size-4" />

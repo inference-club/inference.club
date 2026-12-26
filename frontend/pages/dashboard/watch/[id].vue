@@ -138,7 +138,7 @@ useHead(() => ({
         <video
           :key="request.id"
           :src="request.video_url ?? undefined"
-          :poster="request.input_image_url ?? undefined"
+          :poster="thumb(request.input_image_url || request.video_url, 1080)"
           controls
           autoplay
           playsinline
@@ -258,7 +258,7 @@ useHead(() => ({
             <div class="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md border bg-black">
               <img
                 v-if="r.input_image_url"
-                :src="r.input_image_url"
+                :src="thumb(r.input_image_url, 320)"
                 class="size-full object-cover"
                 loading="lazy"
                 alt=""

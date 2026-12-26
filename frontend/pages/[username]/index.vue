@@ -328,7 +328,7 @@ console.log(resp.choices[0].message.content)`,
         <img
           v-for="(img, i) in imageTiles"
           :key="i"
-          :src="img.url"
+          :src="thumb(img.url, 640)"
           :alt="img.prompt"
           :title="img.prompt"
           loading="lazy"

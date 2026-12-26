@@ -2162,5 +2162,126 @@
     "options": "Options",
     "songDetails": "Title, tags and lyrics",
     "yourVideos": "Your videos"
+  },
+  "fleet": {
+    "title": "Your machines",
+    "summary": "{on} of {all} on · {running} running · {parked} parked",
+    "memorySummary": "· {used} of {total} GB GPU memory in use",
+    "notLive": "Live readings aren't coming in right now. Sizes shown are the last known ones.",
+    "make": "Make something",
+    "loadFailed": "Couldn't load your machines.",
+    "retry": "Try again",
+    "gbFree": "{gb} GB free",
+    "goTo": "Go to {name}",
+    "off": "Off",
+    "freeOf": "free of {total} GB",
+    "aboutFreeOf": "about free, of {total} GB",
+    "cpuOnly": "CPU only",
+    "system": "System and other",
+    "sharedMemory": "Shared memory",
+    "gpuMemory": "GPU memory",
+    "ram": "Memory",
+    "parked": "Parked here",
+    "needs": "needs {gb} GB",
+    "sizeUnknown": "size unknown",
+    "fits": "fits now",
+    "noRoom": "no room now",
+    "short": "{gb} GB short",
+    "nothing": "Nothing running here.",
+    "showLatest": "Show the latest from {name}",
+    "none": {
+      "title": "No machines yet",
+      "body": "Run inference-club-agent on a computer that serves a model, using your API token. It shows up here with everything it runs.",
+      "guide": "Set up a machine",
+      "token": "Get your token"
+    },
+    "view": {
+      "label": "View",
+      "map": "Map",
+      "cards": "Cards",
+      "list": "Text"
+    },
+    "map": {
+      "label": "Map of your machines. Drag to move, pinch or use plus and minus to zoom.",
+      "in": "Zoom in",
+      "out": "Zoom out",
+      "fit": "Show everything"
+    },
+    "state": {
+      "running": "Running",
+      "starting": "Starting",
+      "parked": "Parked",
+      "offline": "Not responding",
+      "external": "Runs outside the cluster"
+    },
+    "type": {
+      "llm": "Chat",
+      "image": "Images",
+      "video": "Video",
+      "music": "Music",
+      "tts": "Voice",
+      "stt": "Transcription",
+      "mesh": "3D models",
+      "audio-enhance": "Audio cleanup",
+      "scrape": "Web reader",
+      "render": "Video editing",
+      "other": "Program"
+    },
+    "screen": {
+      "untitled": "Untitled",
+      "enlarge": "View full size",
+      "play": "Play",
+      "pause": "Pause",
+      "spin": "Open the 3D model",
+      "empty": "Nothing made here yet",
+      "off": "This machine is off",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "list": {
+      "memory": "{used} of {total} GB used, {free} GB free",
+      "copy": "Copy as text",
+      "copied": "Copied"
+    },
+    "sheet": {
+      "fits": "Needs about {gb} GB. {name} has {free} GB free, so it fits.",
+      "noFit": "Needs about {gb} GB and only {free} GB is free. Park something first to make {short} GB of room.",
+      "unknown": "Its size isn't known yet. It gets measured the first time it runs.",
+      "start": "Start it on {name}",
+      "startAnyway": "Start it anyway",
+      "started": "{name} is starting",
+      "failed": "Couldn't start it.",
+      "made": "What it made last"
+    },
+    "edit": {
+      "open": "Change how {name} looks",
+      "title": "How {name} looks",
+      "desc": "Match the real thing, or use a picture of it.",
+      "shape": "Shape",
+      "models": {
+        "tower": "Desktop",
+        "slab": "Small box",
+        "laptop": "Laptop",
+        "mini": "Mini PC",
+        "rack": "Rack"
+      },
+      "panel": "Side panel",
+      "panels": {
+        "glass": "Glass",
+        "open": "Open, no panel",
+        "solid": "Solid"
+      },
+      "color": "Case color",
+      "glow": "Lights",
+      "name": "Name on the map",
+      "caption": "Line under the name",
+      "picture": "Use my own picture",
+      "export": "Save setup file",
+      "import": "Load setup file",
+      "save": "Save",
+      "saved": "Saved",
+      "imported": "Setup loaded",
+      "failed": "Couldn't save that."
+    }
   }
 }

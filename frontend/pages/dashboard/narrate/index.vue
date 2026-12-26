@@ -155,7 +155,7 @@ const remove = async (n: Narration) => {
           <NuxtLink :to="`/dashboard/narrate/${n.id}`" class="flex min-w-0 flex-1 items-center gap-3" :data-testid="`narration-${n.id}`">
             <img
               v-if="n.cover_image_url"
-              :src="n.cover_image_url"
+              :src="thumb(n.cover_image_url, 640)"
               alt=""
               class="h-14 w-24 shrink-0 rounded-lg border object-cover"
               loading="lazy"

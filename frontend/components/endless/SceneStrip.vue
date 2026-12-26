@@ -30,7 +30,7 @@ const stepOf = (s: EndlessScene): EndlessStepKind | null => {
   if (props.current?.scene === s.index && props.current.step) return props.current.step
   return null
 }
-const thumb = (s: EndlessScene) => s.start_frame?.url || s.last_frame?.url || ''
+const still = (s: EndlessScene) => s.start_frame?.url || s.last_frame?.url || ''
 
 const scroller = ref<HTMLElement | null>(null)
 watch(
@@ -65,7 +65,7 @@ watch(
               s.status === 'failed' ? 'border-destructive/50' : '',
             ]"
           >
-            <img v-if="thumb(s)" :src="thumb(s)" alt="" class="h-full w-full object-cover" loading="lazy">
+            <img v-if="still(s)" :src="thumb(still(s), 320)" alt="" class="h-full w-full object-cover" loading="lazy">
             <span v-else class="absolute inset-0 bg-gradient-to-br from-muted to-muted-foreground/10" />
             <span class="absolute left-1 top-1 rounded bg-black/60 px-1 text-[10px] font-medium tabular-nums text-white">{{ s.index + 1 }}</span>
             <span v-if="playing === s.index" class="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground">

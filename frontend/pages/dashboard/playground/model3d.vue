@@ -163,7 +163,7 @@ onBeforeUnmount(() => {
             @drop.prevent="onDrop"
           >
             <div v-if="source" class="flex items-center gap-3">
-              <img :src="source.url" class="size-16 rounded object-cover border" />
+              <img :src="thumb(source.url, 160)" class="size-16 rounded object-cover border" />
               <span class="text-xs text-muted-foreground flex-1 text-left truncate">
                 {{ t('model3d.willConvert') }} <strong>{{ source.name }}</strong>
               </span>
