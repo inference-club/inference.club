@@ -19,6 +19,18 @@ const PAGE = 48
 const items = ref<MediaFile[]>([])
 // Files whose preview wouldn't load fall back to a plain icon tile.
 const broken = reactive(new Set<string>())
+// A new preview can miss its first request; ask once more before giving up.
+const retried = new Set<string>()
+const retry = (e: Event, id: string) => {
+  if (retried.has(id)) {
+    broken.add(id)
+    return
+  }
+  retried.add(id)
+  const img = e.target as HTMLImageElement
+  const src = img.src
+  setTimeout(() => { img.src = `${src}${src.includes('?') ? '&' : '?'}again=1` }, 2500)
+}
 const total = ref(0)
 const offset = ref(0)
 const loading = ref(false)
@@ -192,7 +204,7 @@ onMounted(() => load())
           :alt="prettyKind(item.kind)"
           class="size-full object-cover"
           loading="lazy"
-          @error="broken.add(item.public_id)"
+          @error="retry($event, item.public_id)"
         >
         <div v-else class="flex size-full flex-col items-center justify-center gap-2 p-2 text-center">
           <component :is="iconFor(item.kind)" class="size-7 text-muted-foreground" />

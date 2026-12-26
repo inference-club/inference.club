@@ -108,3 +108,24 @@ def test_video_gives_a_frame(owner, tmp_path):
     a = make(owner, kind="OUTPUT_VIDEO", data=clip.read_bytes(), name="c.mp4")
     r = get(owner, f"/api/inference/assets/{a.public_id}/?w=320")
     assert Image.open(io.BytesIO(r.content)).size == (320, 180)
+
+
+def test_big_photos_decode_small_and_keep_their_orientation():
+    from types import SimpleNamespace
+
+    from apps.inference import thumbs
+
+    exif = Image.Exif()
+    exif[0x0112] = 6  # stored lying down, shown upright
+    buf = io.BytesIO()
+    Image.new("RGB", (4000, 3000), "teal").save(buf, "JPEG", exif=exif)
+    seen = []
+    real = thumbs.ImageOps.exif_transpose
+    asset = SimpleNamespace(kind="INPUT_IMAGE", file=SimpleNamespace(open=lambda mode: io.BytesIO(buf.getvalue())))
+    thumbs.ImageOps.exif_transpose = lambda im: (seen.append(im.size), real(im))[1]
+    try:
+        out = Image.open(io.BytesIO(thumbs._render(asset, 320)))
+    finally:
+        thumbs.ImageOps.exif_transpose = real
+    assert out.size == (320, 427)
+    assert max(seen[0]) <= 1000
