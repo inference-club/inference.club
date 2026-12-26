@@ -100,24 +100,36 @@ Rules:
 - When a machine says "I" or "my", it may only mention what is in its OWN entry. When it teases another machine, it says that machine's name and uses a fact from THAT machine's entry.
 - Each line answers the one before it. The last line is the punchline.
 - Each line is one sentence of 9 to 16 plain spoken words. Write numbers as words. Say model names the way a person would ("Mistral", "Flux"). No stage directions, no emoji.
-Before you answer, check every line against the facts and rewrite any line that gets one wrong or isn't funny.
 Reply with JSON only:
 {{"title": "...", "cast": [{{"name": "machine name exactly as above", "body": "what it physically looks like, e.g. black desktop tower PC", "trait": "one visible personality trait"}}],
  "lines": [{{"who": "machine name", "say": "..."}}]}}"""
-    for _ in range(3):
+    chat = [{"role": "user", "content": ask}]
+    best = None
+    for turn in range(5):
+        # Thinking stays off: the second look below does the same job in seconds.
         r = club.call("POST", "/v1/chat/completions", {
-            "model": model, "messages": [{"role": "user", "content": ask}],
-            "temperature": 0.8, "max_tokens": 9000})
+            "model": model, "messages": chat, "temperature": 0.8, "max_tokens": 1800,
+            "chat_template_kwargs": {"enable_thinking": False}})
         text = r["choices"][0]["message"].get("content") or ""
         found = re.search(r"\{.*\}", re.sub(r"<think>.*?</think>", "", text, flags=re.S), re.S)
         try:
             s = json.loads(found.group(0))
             cast = {c["name"] for c in s["cast"]}
-            if len(s["lines"]) == lines and all(x["who"] in cast and x["say"].strip() for x in s["lines"]):
-                return s
+            ok = len(s["lines"]) == lines and all(x["who"] in cast and x["say"].strip() for x in s["lines"])
         except (AttributeError, ValueError, KeyError, TypeError):
-            pass
-        say("  the script came back malformed, asking again")
+            ok = False
+        if ok and best:
+            return s
+        if ok:
+            best = s
+            chat += [{"role": "assistant", "content": text}, {"role": "user", "content":
+                "Now be the harsh editor. Check each line against the facts: does the speaker claim something that "
+                "belongs to another machine? Is it addressed to the right one? Is it actually funny, and does it answer "
+                "the line before? Rewrite every weak line and make the last one land. Same JSON, nothing else."}]
+        else:
+            say("  the script came back malformed, asking again")
+    if best:
+        return best
     sys.exit("The chat model did not return a usable script.")
 
 
@@ -130,11 +142,11 @@ def voices_for(club, tts, cast):
         except RuntimeError:
             continue
         v = [x if isinstance(x, str) else x.get("id") or x.get("name") for x in v]
-        english = [x for x in v if re.search(r"EN-US\.\w+$", x or "")] or [x for x in v if x]
+        english = [x for x in v if x and re.search(r"EN-US\.\w+$|^en[_-]|^a[fm]_", x)]
         if english:
             pools.append((m, english))
     if not pools:
-        sys.exit("No voice model with named voices is online.")
+        sys.exit("No voice model with English voices is online.")
     # The largest pool first: it is the one with room for several characters.
     pools.sort(key=lambda p: -len(p[1]))
     used, out = {}, {}
