@@ -106,6 +106,8 @@ $IC tool collection_items collection="Road trip" item_ids='[1115,1105]'
 $IC tool get_settings
 $IC tool update_settings default_visibility=PRIVATE default_collection="Road trip"
 $IC tool services                                      # hosted services + access
+$IC tool fleet                                         # machines, programs, memory, what fits
+$IC tool fleet action=start program=ace-step-1.5       # start or park one
 $IC tool make_song topic="first snow" duration_seconds=150 images=5
 $IC tool play_music query=rain                         # returns audio URLs
 ```
