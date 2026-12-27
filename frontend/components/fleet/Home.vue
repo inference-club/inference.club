@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The dashboard's front page for anyone with machines: a map you can move
-// around in, the same machines as cards, or plain text.
-import { AlignLeft, LayoutGrid, Map as MapIcon } from 'lucide-vue-next'
+// around in, the same thing in 3D, the machines as cards, or plain text.
+import { AlignLeft, Box, LayoutGrid, Map as MapIcon } from 'lucide-vue-next'
 import { useElementSize } from '@vueuse/core'
 import { lookFor, machineName, gb, type FleetMachine, type FleetService } from '@/composables/useFleet'
 
@@ -9,9 +9,9 @@ const props = defineProps<{ machines: FleetMachine[]; live: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
 const { t } = useI18n()
 
-type View = 'map' | 'cards' | 'list'
+type View = 'map' | 'space' | 'cards' | 'list'
 const VIEWS = [
-  { key: 'map', icon: MapIcon }, { key: 'cards', icon: LayoutGrid }, { key: 'list', icon: AlignLeft },
+  { key: 'map', icon: MapIcon }, { key: 'space', icon: Box }, { key: 'cards', icon: LayoutGrid }, { key: 'list', icon: AlignLeft },
 ] as const
 // Cards until we know the screen, so the first paint is right on a phone.
 const view = ref<View>('cards')
@@ -115,6 +115,7 @@ const showParked = (m: FleetMachine, s: FleetService) => { chosen.value = { m, s
       </div>
     </FleetMap>
     </div>
+    <LazyFleetSpace v-else-if="view === 'space'" :machines="sorted" class="h-[calc(100dvh-13.5rem)] min-h-[440px]" @parked="showParked" />
     <div v-else-if="view === 'cards'" class="grid items-start gap-5 md:grid-cols-2 2xl:grid-cols-3">
       <FleetStation v-for="m in sorted" :id="`machine-${key(m)}`" :key="key(m)" class="scroll-mt-16" :machine="m" @edit="edit(m)" @focus="jump(m)" @parked="showParked(m, $event)" />
     </div>

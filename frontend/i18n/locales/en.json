@@ -2198,6 +2198,7 @@
     "view": {
       "label": "View",
       "map": "Map",
+      "space": "3D",
       "cards": "Cards",
       "list": "Text"
     },
@@ -2206,6 +2207,14 @@
       "in": "Zoom in",
       "out": "Zoom out",
       "fit": "Show everything"
+    },
+    "space": {
+      "label": "Your machines in 3D. Drag to move, scroll or use plus and minus to zoom, right-drag to turn.",
+      "left": "Turn left",
+      "right": "Turn right",
+      "hint": "Drag to move · scroll to zoom · right-drag to turn",
+      "touchHint": "Drag to move · pinch to zoom · twist to turn",
+      "noWebgl": "This browser can't show 3D here. The map shows the same machines."
     },
     "state": {
       "running": "Running",
