@@ -1,5 +1,8 @@
 import { expect, test } from '@playwright/test'
 
+// Draw 3D on the graphics card where there is one; in software it crawls.
+test.use({ launchOptions: { args: ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] } })
+
 // The machine map. Needs `manage.py seed_design_data` and `seed_fleet_demo`.
 test.describe('machine map', () => {
   test.beforeEach(async ({ page, isMobile }) => {
@@ -49,5 +52,50 @@ test.describe('machine map', () => {
     await expect(page.getByTestId('station-ash').locator('video')).toBeVisible()
     await page.getByTestId('station-elm').getByRole('button', { name: 'Open the 3D model' }).click()
     await expect(page.getByTestId('station-elm').locator('canvas')).toBeVisible({ timeout: 20_000 })
+  })
+})
+
+// The same machines in 3D. Things live on a canvas, so the page tells us where.
+test.describe('machines in 3D', () => {
+  interface Spot { kind: string; tip: string; x: number; y: number }
+  type Page = import('@playwright/test').Page
+  const spots = (page: Page) =>
+    page.evaluate(() => (window as unknown as { fleetSpace: { spots: () => Spot[] } }).fleetSpace.spots())
+  const spot = async (page: Page, kind: string, tip: RegExp) => (await spots(page)).find(s => s.kind === kind && tip.test(s.tip))!
+
+  test.beforeEach(async ({ page, isMobile }) => {
+    test.skip(!!isMobile, 'mouse only')
+    await page.addInitScript(() => localStorage.setItem('fleet-view', 'space'))
+    await page.goto('/dashboard', { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(() => 'fleetSpace' in window, undefined, { timeout: 30_000 })
+    await page.waitForTimeout(800)
+  })
+
+  test('drags and zooms without opening anything, then fits again', async ({ page }) => {
+    const before = await spot(page, 'service', /Mistral/)
+    await page.mouse.move(before.x, before.y)
+    await page.mouse.down()
+    await page.mouse.move(before.x + 90, before.y + 40, { steps: 6 })
+    await page.mouse.up()
+    await page.waitForTimeout(600)
+    expect((await spot(page, 'service', /Mistral/)).x).toBeGreaterThan(before.x + 60)
+    await page.mouse.wheel(0, -300)
+    await expect(page.getByRole('button', { name: 'Show everything' })).not.toHaveText('100%')
+    expect(page.url()).toMatch(/\/dashboard$/)
+    await page.getByRole('button', { name: 'Show everything' }).click()
+    await page.waitForTimeout(900)
+    expect(Math.abs((await spot(page, 'service', /Mistral/)).x - before.x)).toBeLessThan(3)
+  })
+
+  test('a model opens in its playground', async ({ page }) => {
+    const s = await spot(page, 'service', /Mistral/)
+    await page.mouse.click(s.x, s.y)
+    await expect(page).toHaveURL(/\/dashboard\/playground\?model=/, { timeout: 30_000 })
+  })
+
+  test('a parked program opens its panel', async ({ page }) => {
+    const s = await spot(page, 'parked', /LTX/)
+    await page.mouse.click(s.x, s.y)
+    await expect(page.getByRole('dialog')).toContainText('LTX-2.5')
   })
 })

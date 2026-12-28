@@ -2109,6 +2109,7 @@
     "view": {
       "label": "Vista",
       "map": "Mapa",
+      "space": "3D",
       "cards": "Tarjetas",
       "list": "Texto"
     },
@@ -2117,6 +2118,14 @@
       "in": "Acercar",
       "out": "Alejar",
       "fit": "Ver todo"
+    },
+    "space": {
+      "label": "Tus máquinas en 3D. Arrastra para moverte, desplaza o usa más y menos para el zoom, arrastra con el botón derecho para girar.",
+      "left": "Girar a la izquierda",
+      "right": "Girar a la derecha",
+      "hint": "Arrastra para mover · desplaza para zoom · botón derecho para girar",
+      "touchHint": "Arrastra para mover · pellizca para zoom · gira con dos dedos",
+      "noWebgl": "Este navegador no puede mostrar 3D aquí. El mapa muestra las mismas máquinas."
     },
     "state": {
       "running": "En marcha",

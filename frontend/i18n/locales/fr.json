@@ -2109,6 +2109,7 @@
     "view": {
       "label": "Affichage",
       "map": "Carte",
+      "space": "3D",
       "cards": "Fiches",
       "list": "Texte"
     },
@@ -2117,6 +2118,14 @@
       "in": "Zoomer",
       "out": "Dézoomer",
       "fit": "Tout afficher"
+    },
+    "space": {
+      "label": "Vos machines en 3D. Glissez pour vous déplacer, défilez ou utilisez plus et moins pour zoomer, clic droit et glissez pour tourner.",
+      "left": "Tourner à gauche",
+      "right": "Tourner à droite",
+      "hint": "Glisser : déplacer · défiler : zoomer · clic droit : tourner",
+      "touchHint": "Glisser : déplacer · pincer : zoomer · pivoter : tourner",
+      "noWebgl": "Ce navigateur ne peut pas afficher la 3D ici. La carte montre les mêmes machines."
     },
     "state": {
       "running": "Actif",
